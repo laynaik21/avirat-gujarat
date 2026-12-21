@@ -32,7 +32,7 @@ Copy `.env.example` to `.env.local` for local work.
 
 ## Excel workbook for pledges and players (preferred)
 
-Every submission becomes a row in **Avirat Gujarat - Registrations.xlsx** on OneDrive:
+Every submission becomes a row in **Avirat Gujarat - Registration.xlsx** on OneDrive (Lay Naik's OneDrive):
 
 | Table (sheet) | Filled when |
 | --- | --- |
@@ -53,7 +53,7 @@ Do not rename the sheets, tables or column headers: the website writes to them b
 5. File location for the current workbook:
    - `MS_DRIVE_ID` = `b!2n_n7uzoVkaBWugkstJJ7wP4bDNOCXhJnXlTS4d6PfotKrUya90eT7CRWS0CLJI5`
    - `MS_ITEM_ID` = `013FYV6LGXCQBSTZY24VEJYFI4IOMXFC3X`
-6. Add all five variables in Vercel, redeploy, take a test pledge and check the Pledges sheet.
+6. `OTP_SECRET`, `MS_DRIVE_ID` and `MS_ITEM_ID` are already set in the Vercel project "avirat-gujarat" (Pravaah team). Add the other three, redeploy, take a test pledge and check the Pledges sheet.
 
 Renaming or moving the file keeps the same item ID. If the file is ever replaced by a new one, update `MS_ITEM_ID`.
 
