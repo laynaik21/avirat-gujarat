@@ -22,13 +22,42 @@ Node 20 or newer.
 | Name | Needed for | Notes |
 | --- | --- | --- |
 | `OTP_SECRET` | Always in production | Any long random string. Signs OTP challenges and phone tokens. |
-| `SHEETS_WEBHOOK_URL` | Saving pledges and players to a Google Sheet | The Apps Script web-app URL (see below). Without it, submissions are only logged. |
+| `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` | Saving to the Excel workbook (preferred) | From the Microsoft Entra app registration (see below). |
+| `MS_DRIVE_ID`, `MS_ITEM_ID` | Saving to the Excel workbook | Which file to write to (see below). |
+| `SHEETS_WEBHOOK_URL` | Alternative: a Google Sheet | The Apps Script web-app URL (see below). Used only if the Excel variables are not set. |
 | `SHEETS_WEBHOOK_SECRET` | Optional | A shared secret the Apps Script checks. |
 | `MSG91_AUTH_KEY`, `MSG91_TEMPLATE_ID` | Real SMS OTP | Without them the site runs in **demo mode**: the OTP is always `123456` and is shown on screen. **Do not launch publicly in demo mode.** |
 
 Copy `.env.example` to `.env.local` for local work.
 
-## Google Sheet for pledges and players
+## Excel workbook for pledges and players (preferred)
+
+Every submission becomes a row in **Avirat Gujarat - Registrations.xlsx** on OneDrive:
+
+| Table (sheet) | Filled when |
+| --- | --- |
+| `tblPledges` (Pledges) | someone takes the pledge |
+| `tblPlayers` (Players) | someone registers to share a game result |
+| `tblGames` (Game results) | someone shares a guess or match result |
+
+The **District reach** sheet counts all three by district with formulas, so it shows where reach is strong.
+Do not rename the sheets, tables or column headers: the website writes to them by name and column order.
+
+**One-time setup (needs a Microsoft 365 admin, about 10 minutes):**
+
+1. Go to [entra.microsoft.com](https://entra.microsoft.com) → **App registrations → New registration**. Name it "Avirat Gujarat website". Single tenant.
+2. Copy the **Application (client) ID** → `MS_CLIENT_ID`, and the **Directory (tenant) ID** → `MS_TENANT_ID`.
+3. **Certificates & secrets → New client secret**. Copy the value → `MS_CLIENT_SECRET`. Note its expiry date.
+4. **API permissions → Add → Microsoft Graph → Application permissions → `Files.ReadWrite.All`**, then **Grant admin consent**.
+   (Tighter option: `Sites.Selected`, then grant the app write access to only this OneDrive. Ask your IT admin.)
+5. File location for the current workbook:
+   - `MS_DRIVE_ID` = `b!2n_n7uzoVkaBWugkstJJ7wP4bDNOCXhJnXlTS4d6PfotKrUya90eT7CRWS0CLJI5`
+   - `MS_ITEM_ID` = `013FYV6LGXCQBSTZY24VEJYFI4IOMXFC3X`
+6. Add all five variables in Vercel, redeploy, take a test pledge and check the Pledges sheet.
+
+Renaming or moving the file keeps the same item ID. If the file is ever replaced by a new one, update `MS_ITEM_ID`.
+
+## Google Sheet (alternative)
 
 1. Create a Google Sheet, for example "Avirat Gujarat – registrations".
 2. **Extensions → Apps Script**, paste the script below, and save.
