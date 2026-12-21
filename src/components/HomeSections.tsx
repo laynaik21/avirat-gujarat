@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { type Lang, tr } from "@/lib/i18n";
 import { budgetGrowth, getPillar, gsdp, pillars, pulse } from "@/content/pillars";
+import { leaders } from "@/content/leaders";
 
 export function Hero({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
@@ -333,5 +334,40 @@ export function StoryAndProof({ lang }: { lang: Lang }) {
         </div>
       </section>
     </>
+  );
+}
+
+export function Leadership({ lang }: { lang: Lang }) {
+  const gu = lang === "gu";
+  return (
+    <section className="section" style={{ background: "var(--card)" }}>
+      <div className="wrap stack-lg">
+        <div className="stack" style={{ maxWidth: 680 }}>
+          <span className="eyebrow">{gu ? "નેતૃત્વનો સંદેશ" : "Message from the leadership"}</span>
+          <h2 className="h2">{gu ? "વિકાસનું વિઝન" : "The vision for growth"}</h2>
+        </div>
+        <div className="grid cols-auto-300">
+          {leaders.map((l) => (
+            <figure key={l.id} className="card" style={{ margin: 0, overflow: "hidden", display: "flex", flexWrap: "wrap", background: "var(--sand)" }}>
+              <div style={{ flex: "1 1 200px", minHeight: 280, position: "relative", background: "#e6d8c0", display: "grid", placeItems: "center" }}>
+                {l.photo ? (
+                  <Image src={l.photo} alt={`${l.role.en}`} fill sizes="(max-width: 700px) 100vw, 300px" style={{ objectFit: "cover" }} />
+                ) : (
+                  <span className="small muted" style={{ padding: 16, textAlign: "center" }}>{gu ? `[${l.role.gu}નો ફોટો]` : `[${l.role.en} photo]`}</span>
+                )}
+              </div>
+              <div style={{ flex: "1.4 1 240px", padding: 26, display: "flex", flexDirection: "column", gap: 12, justifyContent: "center" }}>
+                <blockquote style={{ margin: 0, fontFamily: "var(--font-head)", fontWeight: 600, fontSize: 20, lineHeight: 1.45 }}>“{tr(l.quote, lang)}”</blockquote>
+                <figcaption className="stack" style={{ gap: 2 }}>
+                  <b>{tr(l.name, lang)}</b>
+                  <span className="small muted">{tr(l.role, lang)}</span>
+                  <span className="src">{tr(l.source, lang)}</span>
+                </figcaption>
+              </div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

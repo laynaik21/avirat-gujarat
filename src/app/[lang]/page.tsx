@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLang } from "@/lib/i18n";
-import { FutureSection, GovernanceSection, GrowthSection, Hero, Heritage, PillarCards, Pulse, StoryAndProof, WelfareSection } from "@/components/HomeSections";
+import { FutureSection, GovernanceSection, GrowthSection, Hero, Heritage, Leadership, PillarCards, Pulse, StoryAndProof, WelfareSection } from "@/components/HomeSections";
 import DistrictExplorer from "@/components/DistrictExplorer";
 import GuessGame from "@/components/GuessGame";
 import PledgeSection from "@/components/PledgeSection";
@@ -14,6 +14,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <Hero lang={lang} />
       <Pulse lang={lang} />
+      <Leadership lang={lang} />
       <PillarCards lang={lang} />
       <GrowthSection lang={lang} />
       <WelfareSection lang={lang} />
