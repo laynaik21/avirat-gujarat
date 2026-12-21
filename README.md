@@ -1,36 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# અવિરત ગુજરાત · Avirat Gujarat
 
-## Getting Started
+The website on Gujarat's growth, governance and policy — every claim with its source. Gujarati first, with a full English version.
 
-First, run the development server:
+**What's in this first build**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Home page: hero, key numbers, the 4 pillars, a section per pillar, the interactive district map, heritage, stories, proof, pledge.
+- 4 pillar pages (`/gu/pillars/growth`, `welfare`, `future`, `governance`) with sectors, then-and-now bars, schemes and a district picker.
+- District pages for all 33 districts (`/gu/districts/kutch` is the fully written example; the others use the same template with placeholders).
+- Games (`/gu/play`): **અંદાજ લગાવો** (guess the number) and **જિલ્લો ઓળખો** (drag highlights onto the right district).
+- Pledge (`/gu/pledge`) with mobile OTP, email, district and taluka, and a shareable certificate.
+- Play first, register only to share: a 30-second OTP sign-up appears only when someone wants their result card with their name.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js (App Router) and plain CSS. Setup, environment variables, the Google Sheet script and where to edit content: see [docs/SETUP.md](docs/SETUP.md).
