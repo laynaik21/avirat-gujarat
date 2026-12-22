@@ -287,3 +287,34 @@ button { font: inherit; }
   .bingo-stamp { font-size: 9px; padding: 2px 4px; border-width: 1.5px; top: 4px; right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .bingo-toast, .bingo-stamp { animation: none; } .confetti { display: none; } .bingo-cell img { transition: none; } }
+
+/* District page */
+.identity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.identity-card { position: relative; min-height: 320px; border-radius: var(--radius); overflow: hidden; display: flex; align-items: flex-end; color: #fff; background: var(--ink); }
+.identity-card img { object-fit: cover; }
+.identity-card.no-photo { background: radial-gradient(circle at 25% 15%, #e8900c 0%, #b23a1e 55%, #5b1f2b 100%); }
+.identity-card .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,16,8,0) 30%, rgba(30,16,8,0.88) 100%); }
+.identity-card.no-photo .shade { background: linear-gradient(180deg, rgba(30,16,8,0) 40%, rgba(30,16,8,0.4) 100%); }
+.identity-card .txt { position: relative; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.state-strip { background: var(--ink); color: var(--on-dark); border-radius: var(--radius); padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+.state-strip-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.state-strip-items div { display: flex; flex-direction: column; gap: 2px; }
+.state-strip-items b { font-size: 24px; color: var(--gold-soft); }
+.state-strip .src { color: var(--on-dark-2); }
+.place-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.place-tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; display: flex; align-items: flex-end; }
+.place-tile img { object-fit: cover; }
+.place-tile .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,16,8,0) 40%, rgba(30,16,8,0.9) 100%); }
+.place-tile .txt { position: relative; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; color: #fff; }
+.quiz-q { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.quiz-opt { padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--card); font: 600 16px var(--font-body); color: var(--ink); text-align: left; cursor: pointer; }
+.quiz-opt:hover:not(:disabled) { border-color: var(--saffron); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.right { background: var(--green); border-color: var(--green); color: #fff; }
+.quiz-opt.wrong { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.quiz-opt.dim { opacity: 0.5; }
+.quiz-result { display: flex; gap: 16px; align-items: center; padding: 16px; border-radius: 14px; background: var(--sand); }
+.quiz-result.pass { background: #e7f1ee; }
+.quiz-stamp { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%; border: 4px double var(--terracotta); color: var(--terracotta); display: flex; align-items: center; justify-content: center; text-align: center; font: 800 15px/1.2 var(--font-head); transform: rotate(-12deg); animation: stamp 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@media (prefers-reduced-motion: reduce) { .quiz-stamp { animation: none; } }

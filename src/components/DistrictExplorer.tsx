@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import GujaratMap from "./GujaratMap";
-import { districtDetails, districtHighlights, getDistrict, sortedDistricts } from "@/content/districts";
+import { districtHighlights, getDistrict, sortedDistricts } from "@/content/districts";
+import { districtPages } from "@/content/districtPages";
 import type { Lang } from "@/lib/i18n";
 
 const regionImage: Record<string, { src: string; alt: string }> = {
@@ -19,7 +20,7 @@ export default function DistrictExplorer({ lang, initial = "kutch" }: { lang: La
   const [slug, setSlug] = useState(initial);
   const gu = lang === "gu";
   const dist = getDistrict(slug)!;
-  const detail = districtDetails[slug];
+  const detail = districtPages[slug];
   const img = detail ? { src: detail.heroImage, alt: detail.heroAlt } : regionImage[dist.region];
   const chips = Object.entries(districtHighlights).slice(0, 4);
   return (
