@@ -2,7 +2,7 @@ import { checkPhoneToken, isIndianMobile } from "@/lib/otp";
 import { saveSubmission, type Submission } from "@/lib/store";
 import { getDistrict } from "@/content/districts";
 
-const TYPES = new Set(["register", "pledge", "guess", "match", "budget", "bingo"]);
+const TYPES = new Set(["register", "pledge", "guess", "match", "budget", "bingo", "passport"]);
 const clean = (v: unknown, max = 120) => String(v ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, max);
 
 export async function POST(request: Request) {

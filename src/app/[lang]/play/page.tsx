@@ -27,7 +27,7 @@ export default async function PlayPage({ params }: { params: Promise<{ lang: str
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <a href="#guess" className="chip chip-dark">{gu ? "અંદાજ લગાવો" : "Guess the number"}</a>
             <a href="#match" className="chip chip-dark">{gu ? "જિલ્લો ઓળખો" : "Match the district"}</a>
-            <span className="chip chip-dark" style={{ opacity: 0.6 }}>{gu ? "યાત્રા પાસપોર્ટ · જલદી" : "Yatra passport · soon"}</span>
+            <a href={`/${lang}/play/passport`} className="chip chip-dark">{gu ? "યાત્રા પાસપોર્ટ" : "Yatra passport"}</a>
             <a href={`/${lang}/play/bingo`} className="chip chip-dark">{gu ? "મેં ફરેલું ગુજરાત" : "My Gujarat bingo"}</a>
             <a href={`/${lang}/play/budget`} className="chip chip-dark">{gu ? "તમે નાણામંત્રી" : "Be the finance minister"}</a>
           </div>

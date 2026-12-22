@@ -42,7 +42,7 @@ export default function DistrictExplorer({ lang, initial = "kutch" }: { lang: La
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "stretch" }}>
         <div className="card" style={{ flex: "1.5 1 520px", minWidth: 0, padding: 24, display: "flex", flexDirection: "column", gap: 14 }}>
-          <GujaratMap lang={lang} selected={slug} onSelect={setSlug} label={gu ? "ગુજરાતના 33 જિલ્લાનો નકશો" : "Map of Gujarat's 33 districts"} />
+          <GujaratMap lang={lang} selected={slug} onSelect={setSlug} label={gu ? "ગુજરાતના જિલ્લાનો નકશો" : "Map of Gujarat districts"} />
           <div className="row-between" style={{ alignItems: "center", gap: 12 }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {chips.map(([s, t]) => (
@@ -51,7 +51,7 @@ export default function DistrictExplorer({ lang, initial = "kutch" }: { lang: La
                 </button>
               ))}
             </div>
-            <span className="src">{gu ? "33 જિલ્લા · ઉપર માઉસ લઈ જાઓ, ક્લિક કરી ખોલો" : "33 districts · hover, then click to open"}</span>
+            <span className="src">{gu ? "34 જિલ્લા · ઉપર માઉસ લઈ જાઓ, ક્લિક કરી ખોલો" : "34 districts · hover, then click to open"}</span>
           </div>
         </div>
         <div className="card" style={{ flex: "1 1 340px", minWidth: 0, overflow: "hidden", display: "flex", flexDirection: "column" }} aria-live="polite">

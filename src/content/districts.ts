@@ -35,7 +35,7 @@ const d = (slug: string, mapName: string, gu: string, en: string, hqGu: string, 
   region,
 });
 
-/** All 33 districts as on the current map outlines. Vav-Tharad (2025) is still to be added with new outlines. */
+/** All 34 districts. Vav-Tharad (carved out of Banaskantha in 2025) has no outline of its own in the 2011 map data yet, so maps show it as a pin. */
 export const districts: DistrictBase[] = [
   d("ahmedabad", "Ahmadabad", "અમદાવાદ", "Ahmedabad", "અમદાવાદ", "Ahmedabad", "central"),
   d("amreli", "Amreli", "અમરેલી", "Amreli", "અમરેલી", "Amreli", "saurashtra"),
@@ -70,7 +70,11 @@ export const districts: DistrictBase[] = [
   d("dang", "The Dangs", "ડાંગ", "Dang", "આહવા", "Ahwa", "south"),
   d("vadodara", "Vadodara", "વડોદરા", "Vadodara", "વડોદરા", "Vadodara", "central"),
   d("valsad", "Valsad", "વલસાડ", "Valsad", "વલસાડ", "Valsad", "south"),
+  d("vav-tharad", "Vav-Tharad", "વાવ-થરાદ", "Vav-Tharad", "થરાદ", "Tharad", "north"),
 ];
+
+/** Districts with no outline in the map data, drawn as a pin instead (map coordinates). */
+export const mapPins: Record<string, { x: number; y: number }> = { "vav-tharad": { x: 583, y: 66 } };
 
 export function getDistrict(slug: string) {
   return districts.find((x) => x.slug === slug);
@@ -91,6 +95,7 @@ export const gujaratMap = {
 
 /** Short highlights shown on chips and on the home page district card. */
 export const districtHighlights: Record<string, T> = {
+  "vav-tharad": { gu: "નડાબેટ સીમા દર્શન અને નર્મદા કેનાલથી લીલો થયેલો રણકાંઠો", en: "The Nadabet border point and a desert edge turned green by Narmada canal water" },
   dang: { gu: "100% પ્રાકૃતિક ખેતી", en: "100% natural farming" },
   patan: { gu: "રાણકી વાવ", en: "Rani ki Vav" },
   kutch: { gu: "સફેદ રણ", en: "White Rann" },

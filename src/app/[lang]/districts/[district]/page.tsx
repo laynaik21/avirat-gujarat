@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LANGS, isLang, tr, type Lang } from "@/lib/i18n";
-import { districtHighlights, districts, getDistrict, gujaratMap } from "@/content/districts";
+import { districtHighlights, districts, getDistrict, gujaratMap, mapPins } from "@/content/districts";
 import { KIND_LABEL, STATE_SOURCE, STATE_STRIP, districtPages } from "@/content/districtPages";
 import { CATEGORIES, PLACES, photoOf } from "@/content/places";
 import { HomeButton, DistrictQuiz } from "@/components/DistrictBits";
@@ -34,6 +34,7 @@ function Locator({ slug, label }: { slug: string; label: string }) {
       {gujaratMap.shapes.map((s) => (
         <path key={s.slug} d={s.d} style={{ fill: s.slug === slug ? "#E8900C" : "rgba(255,255,255,0.28)", stroke: "rgba(42,27,18,0.5)", strokeWidth: 3 }} />
       ))}
+      {mapPins[slug] && <circle cx={mapPins[slug].x} cy={mapPins[slug].y} r={22} style={{ fill: "#E8900C", stroke: "#fff", strokeWidth: 5 }} />}
     </svg>
   );
 }
@@ -256,7 +257,7 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
         <section id="quiz" className="section" style={{ background: "var(--sand)" }}>
           <div className="wrap stack-lg" style={{ maxWidth: 820 }}>
             <div className="stack"><span className="eyebrow">{gu ? "તમારા જિલ્લાને ઓળખો" : "Know your district"}</span><h2 className="h2">{gu ? `3 સવાલ, ${d.name.gu}નો પાસપોર્ટ સ્ટેમ્પ` : `3 questions, one ${d.name.en} passport stamp`}</h2></div>
-            <DistrictQuiz slug={d.slug} lang={L} name={name} quiz={pg.quiz} />
+            <DistrictQuiz slug={d.slug} lang={L} name={name} quiz={pg.quiz} neighbours={pg.neighbours} />
           </div>
         </section>
       )}

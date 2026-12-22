@@ -318,3 +318,35 @@ button { font: inherit; }
 .quiz-result.pass { background: #e7f1ee; }
 .quiz-stamp { flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%; border: 4px double var(--terracotta); color: var(--terracotta); display: flex; align-items: center; justify-content: center; text-align: center; font: 800 15px/1.2 var(--font-head); transform: rotate(-12deg); animation: stamp 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
 @media (prefers-reduced-motion: reduce) { .quiz-stamp { animation: none; } }
+
+/* Yatra passport */
+.stamp-svg { display: block; overflow: visible; }
+.stamp-svg.empty { color: var(--ink); }
+.stamp-svg.thump { animation: thump 0.45s cubic-bezier(0.2, 1.5, 0.4, 1); }
+@keyframes thump { 0% { transform: scale(2.4) rotate(-14deg); opacity: 0; } 60% { opacity: 1; } }
+.pp-cover { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; padding: 34px; border-radius: 24px; color: #fff; background: radial-gradient(circle at 90% 0%, rgba(232,144,12,0.25), transparent 45%), #4A1822; box-shadow: inset 0 0 0 2px rgba(242,182,90,0.45), inset 0 0 0 9px #4A1822, inset 0 0 0 10px rgba(242,182,90,0.3); }
+.pp-cover > * { flex: 1 1 280px; }
+.pp-emblem { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--gold-soft); color: var(--gold-soft); font: 800 34px var(--font-head); }
+.pp-holder { font: 800 clamp(30px, 4.6vw, 44px)/1.1 var(--font-head); }
+.pp-ribbon { align-self: flex-start; background: var(--saffron); color: var(--ink); font-weight: 700; font-size: 14px; padding: 5px 14px 5px 12px; clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%); }
+.pp-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,0.15); overflow: hidden; }
+.pp-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--saffron), var(--gold-soft)); border-radius: 6px; transition: width 0.6s ease; }
+.pp-miles { display: flex; flex-wrap: wrap; gap: 6px; }
+.pp-miles span { font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.25); color: var(--on-dark-2); }
+.pp-miles span.on { background: var(--gold-soft); color: var(--ink); border-color: var(--gold-soft); font-weight: 700; }
+.pp-party { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 18px 22px; border-radius: 16px; background: #fdf0d8; border: 2px solid var(--saffron); }
+.pp-map { width: 100%; height: auto; display: block; max-height: 560px; }
+.pp-map path { cursor: pointer; transition: opacity 0.15s; }
+.pp-map path:hover, .pp-map path:focus-visible { opacity: 0.75; outline: none; }
+.pp-page { background: #FFFBF3; border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(42,27,18,0.04) 31px 32px); }
+.pp-set { font-size: 14px; font-weight: 700; padding: 4px 12px; border-radius: 99px; background: var(--sand); }
+.pp-set.on { background: var(--green); color: #fff; }
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; justify-items: center; }
+.pp-slot { position: relative; background: none; border: 0; padding: 6px; border-radius: 50%; cursor: pointer; }
+.pp-slot { transition: transform 0.15s; } .pp-slot:hover { transform: scale(1.06); }
+.pp-slot:focus-visible { outline: 3px solid var(--saffron); }
+.pp-home { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); background: var(--saffron); color: var(--ink); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.pp-sheet { max-width: 480px; }
+.pp-facts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+@media (max-width: 600px) { .pp-cover { padding: 24px; } .pp-grid { grid-template-columns: repeat(3, 1fr); } .pp-slot .stamp-svg { width: 96px; height: 96px; } }
+@media (prefers-reduced-motion: reduce) { .stamp-svg.thump { animation: none; } }

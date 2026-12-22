@@ -1,59 +1,38 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
+import Link from "next/link";
 import type { Lang, T } from "@/lib/i18n";
 import type { QuizQ } from "@/content/districtPages";
-
-const HOME = "ag_home_district";
-const STAMPS = "ag_quiz_stamps";
-const EV = "ag-district";
-
-function read(key: string) {
-  try {
-    return localStorage.getItem(key) || "";
-  } catch {
-    return "";
-  }
-}
-function write(key: string, v: string) {
-  try {
-    localStorage.setItem(key, v);
-  } catch {
-    /* storage unavailable */
-  }
-  window.dispatchEvent(new Event(EV));
-}
-function sub(cb: () => void) {
-  window.addEventListener(EV, cb);
-  window.addEventListener("storage", cb);
-  return () => {
-    window.removeEventListener(EV, cb);
-    window.removeEventListener("storage", cb);
-  };
-}
+import { getDistrict } from "@/content/districts";
+import { TOTAL, earnStamp, setHome, useHome, useStamps } from "@/lib/passport";
+import Stamp from "./Stamp";
+import Confetti from "./Confetti";
 
 /** "આ મારો જિલ્લો": marks the visitor's home district on this phone (used later by the passport and the scoreboard). */
 export function HomeButton({ slug, lang, name }: { slug: string; lang: Lang; name: string }) {
   const gu = lang === "gu";
-  const home = useSyncExternalStore(sub, () => read(HOME), () => "");
+  const home = useHome();
   const mine = home === slug;
   return (
-    <button type="button" className={`btn ${mine ? "btn-green" : "btn-saffron"}`} aria-pressed={mine} onClick={() => write(HOME, mine ? "" : slug)}>
+    <button type="button" className={`btn ${mine ? "btn-green" : "btn-saffron"}`} aria-pressed={mine} onClick={() => setHome(mine ? "" : slug)}>
       {mine ? (gu ? `✓ ${name} મારો જિલ્લો છે` : `✓ ${name} is my district`) : gu ? "આ મારો જિલ્લો" : "This is my district"}
     </button>
   );
 }
 
 /** "તમારા જિલ્લાને ઓળખો": 3 questions; 2 right earns the district's passport stamp (kept on this phone). */
-export function DistrictQuiz({ slug, lang, name, quiz }: { slug: string; lang: Lang; name: string; quiz: QuizQ[] }) {
+export function DistrictQuiz({ slug, lang, name, quiz, neighbours = [] }: { slug: string; lang: Lang; name: string; quiz: QuizQ[]; neighbours?: string[] }) {
   const gu = lang === "gu";
   const tt = (x: T) => x[lang];
-  const stamps = useSyncExternalStore(sub, () => read(STAMPS), () => "");
-  const has = stamps.split(",").includes(slug);
+  const stamps = useStamps();
+  const has = stamps.has(slug);
+  const [fresh, setFresh] = useState(false);
   const [picks, setPicks] = useState<(number | null)[]>(quiz.map(() => null));
   const done = picks.every((p) => p !== null);
   const right = picks.filter((p, i) => p === quiz[i].answer).length;
   const passed = done && right >= 2;
+  const nextDoor = neighbours.map((n) => getDistrict(n)).find((x) => x && !stamps.has(x.slug));
 
   function pick(qi: number, oi: number) {
     if (picks[qi] !== null) return;
@@ -61,7 +40,10 @@ export function DistrictQuiz({ slug, lang, name, quiz }: { slug: string; lang: L
     setPicks(next);
     const allDone = next.every((p) => p !== null);
     const score = next.filter((p, i) => p === quiz[i].answer).length;
-    if (allDone && score >= 2 && !has) write(STAMPS, [...stamps.split(",").filter(Boolean), slug].join(","));
+    if (allDone && score >= 2 && !has) {
+      earnStamp(slug);
+      setFresh(true);
+    }
   }
 
   return (
@@ -87,12 +69,16 @@ export function DistrictQuiz({ slug, lang, name, quiz }: { slug: string; lang: L
         <div className={`quiz-result ${passed ? "pass" : ""}`} aria-live="polite">
           {passed ? (
             <>
-              <span className="quiz-stamp" aria-hidden="true">{name}<br />✓</span>
-              <span>
+              <Stamp slug={slug} lang={lang} earned date={stamps.date(slug)} size={108} thump={fresh} />
+              <span className="stack" style={{ gap: 6 }}>
                 <b>{gu ? `${right}/3 સાચા! ${name}નો પાસપોર્ટ સ્ટેમ્પ મળ્યો.` : `${right}/3 right! You've earned the ${name} passport stamp.`}</b>
-                <br />
-                <span className="small">{gu ? "યાત્રા પાસપોર્ટ જલદી આવે છે: તમારો સ્ટેમ્પ આ ફોન પર સાચવેલો છે." : "The Yatra passport is coming soon: your stamp is saved on this phone."}</span>
+                <span className="small">{gu ? `તમારા પાસપોર્ટમાં હવે ${stamps.list.length}/${TOTAL} સ્ટેમ્પ છે.` : `Your passport now has ${stamps.list.length}/${TOTAL} stamps.`}{nextDoor ? (gu ? ` પડોશી ${nextDoor.name.gu} હજી ખાલી છે.` : ` Next door, ${nextDoor.name.en} is still empty.`) : ""}</span>
+                <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  <Link href={`/${lang}/play/passport`} className="btn btn-red" style={{ padding: "8px 14px", fontSize: 15 }}>{gu ? "મારો પાસપોર્ટ જુઓ →" : "See my passport →"}</Link>
+                  {nextDoor && <Link href={`/${lang}/districts/${nextDoor.slug}`} className="btn btn-ghost" style={{ padding: "8px 14px", fontSize: 15 }}>{nextDoor.name[lang]} →</Link>}
+                </span>
               </span>
+              {fresh && <Confetti />}
             </>
           ) : (
             <span>
