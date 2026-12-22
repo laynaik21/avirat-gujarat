@@ -7,18 +7,25 @@ import type { Lang, T } from "@/lib/i18n";
 
 /** Home banner: a cross-fading, slowly zooming slideshow of Gujarat, with a rotating fact card. */
 
-type Slide = { src: string; alt: string; place: T; line: T; href: string; kx: string; ky: string };
+type Move = "push" | "pull" | "panL" | "panR" | "rise";
+type Slide = { src: string; place: T; line: T; href: string; move: Move };
 
+/** An edit, not a gallery: places of Gujarat cut with the people its schemes reach. */
 const SLIDES: Slide[] = [
-  { src: "/images/hero.jpg", alt: "Modhera Sun Temple", place: { gu: "મોઢેરા સૂર્ય મંદિર, મહેસાણા", en: "Modhera Sun Temple, Mehsana" }, line: { gu: "દેશનું પહેલું 24x7 સૌર ગામ", en: "India's first 24x7 solar village" }, href: "districts/mehsana", kx: "-2%", ky: "-1%" },
-  { src: "/images/d_narmada.jpg", alt: "Statue of Unity", place: { gu: "સ્ટેચ્યુ ઓફ યુનિટી, નર્મદા", en: "Statue of Unity, Narmada" }, line: { gu: "દુનિયાની સૌથી ઊંચી પ્રતિમા, 182 મીટર", en: "The world's tallest statue, 182 m" }, href: "districts/narmada", kx: "2%", ky: "-2%" },
-  { src: "/images/rann.jpg", alt: "White Rann of Kutch", place: { gu: "સફેદ રણ, કચ્છ", en: "The White Rann, Kutch" }, line: { gu: "રણોત્સવ અને દુનિયાનો મોટો ઊર્જા પાર્ક", en: "Rann Utsav and one of the world's largest energy parks" }, href: "districts/kutch", kx: "-2%", ky: "1%" },
-  { src: "/images/d_gir-somnath.jpg", alt: "Somnath temple", place: { gu: "સોમનાથ, ગીર સોમનાથ", en: "Somnath, Gir Somnath" }, line: { gu: "પહેલું જ્યોતિર્લિંગ", en: "The first jyotirlinga" }, href: "districts/gir-somnath", kx: "1%", ky: "-2%" },
-  { src: "/images/atal.jpg", alt: "Atal Bridge, Sabarmati Riverfront", place: { gu: "અટલ બ્રિજ, અમદાવાદ", en: "Atal Bridge, Ahmedabad" }, line: { gu: "2030 કોમનવેલ્થ ગેમ્સનું યજમાન શહેર", en: "Host city of the 2030 Commonwealth Games" }, href: "districts/ahmedabad", kx: "-1%", ky: "-2%" },
-  { src: "/images/d_devbhumi-dwarka.jpg", alt: "Dwarkadhish temple", place: { gu: "દ્વારકાધીશ, દેવભૂમિ દ્વારકા", en: "Dwarkadhish, Devbhumi Dwarka" }, line: { gu: "સુદર્શન સેતુથી બેટ દ્વારકા સુધી", en: "Linked to Bet Dwarka by Sudarshan Setu" }, href: "districts/devbhumi-dwarka", kx: "2%", ky: "1%" },
-  { src: "/images/d_patan.jpg", alt: "Rani ki Vav", place: { gu: "રાણકી વાવ, પાટણ", en: "Rani ki Vav, Patan" }, line: { gu: "યુનેસ્કો વિશ્વ ધરોહર, ₹100ની નોટ પર", en: "A UNESCO site, on the ₹100 note" }, href: "districts/patan", kx: "-2%", ky: "-1%" },
-  { src: "/images/d_dang.jpg", alt: "Saputara hills", place: { gu: "સાપુતારા, ડાંગ", en: "Saputara, Dang" }, line: { gu: "100% પ્રાકૃતિક ખેતીનો જિલ્લો", en: "A 100% natural-farming district" }, href: "districts/dang", kx: "1%", ky: "2%" },
-  { src: "/images/d_vadodara.jpg", alt: "Laxmi Vilas Palace", place: { gu: "લક્ષ્મી વિલાસ પેલેસ, વડોદરા", en: "Laxmi Vilas Palace, Vadodara" }, line: { gu: "જ્યાં હવે વિમાન પણ બને છે", en: "Where aircraft are now built too" }, href: "districts/vadodara", kx: "-1%", ky: "1%" },
+  { src: "/images/hero.jpg", place: { gu: "મોઢેરા, મહેસાણા", en: "Modhera, Mehsana" }, line: { gu: "દેશનું પહેલું 24x7 સૌર ગામ", en: "India's first 24x7 solar village" }, href: "districts/mehsana", move: "push" },
+  { src: "/images/hero/farmers.jpg", place: { gu: "અન્નદાતા", en: "Our farmers" }, line: { gu: "16.88 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.88 lakh farmers on micro-irrigation" }, href: "pillars/welfare", move: "panR" },
+  { src: "/images/d_narmada.jpg", place: { gu: "સ્ટેચ્યુ ઓફ યુનિટી, નર્મદા", en: "Statue of Unity, Narmada" }, line: { gu: "દુનિયાની સૌથી ઊંચી પ્રતિમા, 182 મીટર", en: "The world's tallest statue, 182 m" }, href: "districts/narmada", move: "rise" },
+  { src: "/images/hero/meal.jpg", place: { gu: "શાળાએ જતાં બાળકો", en: "Children at school" }, line: { gu: "ભણતર અને પોષણ, સાથે સાથે", en: "Learning and nutrition, together" }, href: "pillars/future", move: "pull" },
+  { src: "/images/rann.jpg", place: { gu: "સફેદ રણ, કચ્છ", en: "The White Rann, Kutch" }, line: { gu: "રણોત્સવની ધરતી", en: "Home of Rann Utsav" }, href: "districts/kutch", move: "panL" },
+  { src: "/images/hero/home.jpg", place: { gu: "પોતાનું પાકું ઘર", en: "A pucca home of their own" }, line: { gu: "7.76 લાખ આવાસ પૂર્ણ", en: "7.76 lakh homes completed" }, href: "pillars/welfare", move: "push" },
+  { src: "/images/d_gir-somnath.jpg", place: { gu: "સોમનાથ", en: "Somnath" }, line: { gu: "પહેલું જ્યોતિર્લિંગ", en: "The first jyotirlinga" }, href: "districts/gir-somnath", move: "pull" },
+  { src: "/images/hero/skills.jpg", place: { gu: "યુવા અને કૌશલ્ય", en: "Youth and skills" }, line: { gu: "હાથમાં હુન્નર, આંખમાં સપનાં", en: "Skills in hand, dreams in sight" }, href: "pillars/future", move: "panR" },
+  { src: "/images/atal.jpg", place: { gu: "અટલ બ્રિજ, અમદાવાદ", en: "Atal Bridge, Ahmedabad" }, line: { gu: "2030 કોમનવેલ્થ ગેમ્સનું યજમાન શહેર", en: "Host city of the 2030 Commonwealth Games" }, href: "districts/ahmedabad", move: "panL" },
+  { src: "/images/hero/cwg.jpg", place: { gu: "કોમનવેલ્થ ગેમ્સ 2030", en: "Commonwealth Games 2030" }, line: { gu: "ગેમ્સનો ધ્વજ હવે ગુજરાતમાં", en: "The Games' flag is now with Gujarat" }, href: "pillars/future", move: "push" },
+  { src: "/images/hero/solar.jpg", place: { gu: "ઘરે ઘરે સૌર ઊર્જા", en: "Solar on every roof" }, line: { gu: "સ્વચ્છ ઊર્જા તરફ", en: "Towards clean energy" }, href: "pillars/growth", move: "rise" },
+  { src: "/images/d_devbhumi-dwarka.jpg", place: { gu: "દ્વારકાધીશ", en: "Dwarkadhish" }, line: { gu: "સુદર્શન સેતુથી બેટ દ્વારકા સુધી", en: "Linked to Bet Dwarka by Sudarshan Setu" }, href: "districts/devbhumi-dwarka", move: "pull" },
+  { src: "/images/hero/mother.jpg", place: { gu: "સશક્ત નારી", en: "Women" }, line: { gu: "3.32 લાખ દીકરીઓને વ્હાલી દીકરી યોજના", en: "3.32 lakh daughters under Vhali Dikri" }, href: "pillars/welfare", move: "panR" },
+  { src: "/images/d_patan.jpg", place: { gu: "રાણકી વાવ, પાટણ", en: "Rani ki Vav, Patan" }, line: { gu: "યુનેસ્કો વિશ્વ ધરોહર", en: "A UNESCO World Heritage Site" }, href: "districts/patan", move: "panL" },
 ];
 
 type Fact = { value: T; label: T; src: string };
@@ -34,8 +41,8 @@ const FACTS: Fact[] = [
   { value: { gu: "2,649", en: "2,649" }, label: { gu: "અમૃત સરોવર પૂર્ણ", en: "Amrit Sarovars completed" }, src: "CMO Gujarat" },
 ];
 
-const SLIDE_MS = 6400;
-const FACT_MS = SLIDE_MS / 2; // facts change on the half-beat of the photos, so the two land together
+const SLIDE_MS = 3400; // one cut every 3.4 s, like an edited film
+const FACT_MS = SLIDE_MS; // a new fact with every cut, so picture and number land together
 
 /** Counts the first number in a string up from zero, keeping what comes before and after it. */
 function CountUp({ text, run }: { text: string; run: number }) {
@@ -126,7 +133,7 @@ export default function HeroCarousel({ lang }: { lang: Lang }) {
       <div className="hero-slides" ref={bgRef} aria-hidden="true">
         {SLIDES.map((sl, i) =>
           near(i) ? (
-            <div key={sl.src} className={`hero-slide ${i === slide ? "on" : i === prev ? "off" : ""}`} style={{ ["--kx" as string]: sl.kx, ["--ky" as string]: sl.ky }}>
+            <div key={sl.src} className={`hero-slide mv-${sl.move} ${i === slide ? "on" : i === prev ? "off" : ""}`}>
               <Image src={sl.src} alt="" fill priority={i === 0} sizes="100vw" className="hero-img" />
             </div>
           ) : null,
