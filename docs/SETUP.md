@@ -37,8 +37,8 @@ Every submission becomes a row in **Avirat Gujarat - Registration.xlsx** on OneD
 | Table (sheet) | Filled when |
 | --- | --- |
 | `tblPledges` (Pledges) | someone takes the pledge |
-| `tblPlayers` (Players) | someone registers to share a game result |
-| `tblGames` (Game results) | someone shares a guess or match result |
+| `tblPlayers` (Players) | someone registers to share a game result. Last column: Age group (optional) |
+| `tblGames` (Game results) | someone shares a guess, match or budget result. Every play of તમે નાણામંત્રી is also saved here as `budget-guest`, with no name or number, for "the people's budget" |
 
 The **District reach** sheet counts all three by district with formulas, so it shows where reach is strong.
 Do not rename the sheets, tables or column headers: the website writes to them by name and column order.

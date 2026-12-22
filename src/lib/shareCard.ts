@@ -12,6 +12,8 @@ type CardInput = {
   cta: string;
   url: string;
   accent?: string;
+  /** optional ring chart drawn beside the name, e.g. a budget split */
+  donut?: { color: string; value: number }[];
 };
 
 function fontVar(name: string, fallback: string) {
@@ -91,6 +93,20 @@ export async function drawShareCard(c: CardInput): Promise<Blob> {
   wrap(ctx, c.bigLabel, 140, y + 320, 800, 58, 2);
   y += 520;
 
+  if (c.donut?.length) {
+    const total = c.donut.reduce((a, d) => a + d.value, 0) || 1;
+    const cx = W - 250, cy = y + 120, r = 120;
+    let start = -Math.PI / 2;
+    ctx.lineWidth = 64;
+    for (const d of c.donut) {
+      const end = start + (d.value / total) * Math.PI * 2;
+      ctx.strokeStyle = d.color;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, start, end);
+      ctx.stroke();
+      start = end;
+    }
+  }
   ctx.fillStyle = "#FFFFFF";
   ctx.font = `800 60px ${head}`;
   ctx.fillText(c.name, 90, y + 40);

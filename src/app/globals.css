@@ -226,3 +226,27 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* તમે નાણામંત્રી */
+.locked-block { background: var(--sand); border: 1.5px dashed var(--line-2); border-radius: 14px; padding: 16px 18px; }
+.budget-sticky { position: sticky; top: 72px; z-index: 2; display: flex; gap: 18px; align-items: center; background: var(--card); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.budget-left { font-size: 34px; }
+.budget-row { display: flex; flex-direction: column; gap: 2px; }
+.compare-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: center; }
+.bar { position: relative; height: 16px; background: var(--sand-2); border-radius: 8px; }
+.bar-fill { height: 100%; border-radius: 8px; transition: width 0.6s ease; }
+.bar-gov { background: var(--ink-2); opacity: 0.55; }
+.bar-val { position: absolute; right: 6px; top: -1px; font-size: 12px; font-weight: 600; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; }
+.key-you { background: var(--saffron); }
+.key-gov { background: var(--ink-2); opacity: 0.55; }
+.quip { background: var(--sand); border-left: 4px solid var(--saffron); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.quip-line { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin: 0; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (max-width: 560px) {
+  .compare-row { grid-template-columns: 1fr; gap: 4px; }
+  .budget-sticky { gap: 12px; padding: 8px 0; }
+  .budget-sticky svg { width: 64px; height: 64px; }
+  .budget-left { font-size: 22px; }
+  .budget-hint { display: none; }
+}

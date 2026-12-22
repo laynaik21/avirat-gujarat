@@ -11,12 +11,13 @@ import { getDistrict } from "@/content/districts";
  * With neither, submissions are only logged on the server.
  */
 export type Submission = {
-  type: "register" | "pledge" | "guess" | "match";
+  type: "register" | "pledge" | "guess" | "match" | "budget" | "budget-guest";
   name: string;
   phone: string;
   email?: string;
   district: string;
   taluka?: string;
+  age?: string;
   consent?: boolean;
   lang?: string;
   ref?: string;
@@ -56,7 +57,7 @@ function excelRow(s: Submission, at: string): { table: string; values: (string |
     return { table: "tblPledges", values: [at, s.name, s.phone, s.email ?? "", districtName, s.district, taluka, s.consent ? "Yes" : "No", lang, ref] };
   }
   if (s.type === "register") {
-    return { table: "tblPlayers", values: [at, s.name, s.phone, districtName, s.district, taluka, lang, ref] };
+    return { table: "tblPlayers", values: [at, s.name, s.phone, districtName, s.district, taluka, lang, ref, s.age ?? ""] };
   }
   const score = typeof s.data?.score === "number" ? (s.data.score as number) : "";
   return { table: "tblGames", values: [at, s.type, s.name, s.phone, districtName, s.district, taluka, score, s.data ? JSON.stringify(s.data) : ""] };
@@ -93,6 +94,6 @@ export async function saveSubmission(s: Submission) {
     await saveToSheet(s, at);
     return { stored: true };
   }
-  console.log("[submission:not-stored]", JSON.stringify({ ...s, at, phone: `xxxxxx${s.phone.slice(-4)}` }));
+  console.log("[submission:not-stored]", JSON.stringify({ ...s, at, phone: s.phone ? `xxxxxx${s.phone.slice(-4)}` : "" }));
   return { stored: false };
 }

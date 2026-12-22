@@ -2,7 +2,9 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
-export type Profile = { name: string; phone: string; district: string; taluka?: string; email?: string; token: string };
+export type Profile = { name: string; phone: string; district: string; taluka?: string; age?: string; email?: string; token: string };
+
+export const AGE_GROUPS = ["under-18", "18-25", "26-40", "41-60", "60+"] as const;
 
 const KEY = "ag_profile";
 const RESULTS = "ag_results";
@@ -92,7 +94,7 @@ export function refCode(p: Profile) {
   return p.token.replace(/[^A-Za-z0-9]/g, "").slice(-6);
 }
 
-export async function submit(type: "register" | "pledge" | "guess" | "match", p: Profile, extra: Record<string, unknown> = {}) {
+export async function submit(type: "register" | "pledge" | "guess" | "match" | "budget", p: Profile, extra: Record<string, unknown> = {}) {
   const ref = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("ref") || undefined : undefined;
   const res = await fetch("/api/submit", {
     method: "POST",

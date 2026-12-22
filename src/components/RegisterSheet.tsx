@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { sortedDistricts } from "@/content/districts";
 import type { Lang } from "@/lib/i18n";
-import { type Profile, getProfile, saveProfile, submit } from "@/lib/profile";
+import { AGE_GROUPS, type Profile, getProfile, saveProfile, submit } from "@/lib/profile";
 
 type Props = {
   lang: Lang;
@@ -26,6 +26,7 @@ export default function RegisterSheet({ lang, title, subtitle, withEmail, submit
   const [email, setEmail] = useState(prior?.email ?? "");
   const [district, setDistrict] = useState(prior?.district ?? "");
   const [taluka, setTaluka] = useState(prior?.taluka ?? "");
+  const [age, setAge] = useState(prior?.age ?? "");
   const [consent, setConsent] = useState(false);
   const [code, setCode] = useState("");
   const [challenge, setChallenge] = useState("");
@@ -85,7 +86,7 @@ export default function RegisterSheet({ lang, title, subtitle, withEmail, submit
         setError(msg.code);
         return;
       }
-      const p: Profile = { name: name.trim(), phone, district, taluka: taluka.trim() || undefined, email: email.trim() || undefined, token: j.token };
+      const p: Profile = { name: name.trim(), phone, district, taluka: taluka.trim() || undefined, age: age || undefined, email: email.trim() || undefined, token: j.token };
       saveProfile(p);
       await submit(submitType, p, { lang, consent: withEmail ? consent : undefined });
       onDone(p);
@@ -137,6 +138,13 @@ export default function RegisterSheet({ lang, title, subtitle, withEmail, submit
                 <label htmlFor="r-tal">{gu ? "તાલુકો" : "Taluka"}</label>
                 <input id="r-tal" className="input" value={taluka} onChange={(e) => setTaluka(e.target.value)} placeholder={gu ? "તાલુકાનું નામ" : "Taluka name"} />
               </div>
+            </div>
+            <div className="field">
+              <label htmlFor="r-age">{gu ? "ઉંમર (વૈકલ્પિક)" : "Age group (optional)"}</label>
+              <select id="r-age" className="input" value={age} onChange={(e) => setAge(e.target.value)}>
+                <option value="">{gu ? "કહેવું નથી" : "Rather not say"}</option>
+                {AGE_GROUPS.map((a) => <option key={a} value={a}>{a === "under-18" ? (gu ? "18થી ઓછી" : "Under 18") : a === "60+" ? (gu ? "60થી વધુ" : "Over 60") : a}</option>)}
+              </select>
             </div>
             {withEmail && (
               <label className="check">

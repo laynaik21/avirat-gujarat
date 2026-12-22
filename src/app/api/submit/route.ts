@@ -2,7 +2,7 @@ import { checkPhoneToken, isIndianMobile } from "@/lib/otp";
 import { saveSubmission, type Submission } from "@/lib/store";
 import { getDistrict } from "@/content/districts";
 
-const TYPES = new Set(["register", "pledge", "guess", "match"]);
+const TYPES = new Set(["register", "pledge", "guess", "match", "budget"]);
 const clean = (v: unknown, max = 120) => String(v ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, max);
 
 export async function POST(request: Request) {
@@ -27,6 +27,7 @@ export async function POST(request: Request) {
     email: email || undefined,
     district,
     taluka: clean(body.taluka, 60) || undefined,
+    age: ["under-18", "18-25", "26-40", "41-60", "60+"].includes(body.age) ? body.age : undefined,
     consent: body.consent === true,
     lang: clean(body.lang, 2),
     ref: clean(body.ref, 40) || undefined,
