@@ -144,3 +144,128 @@ export async function shareBlob(blob: Blob, text: string, filename = "avirat-guj
   }
   return "unsupported";
 }
+
+type BingoCardInput = {
+  eyebrow: string;
+  title: string;
+  count: string;
+  countLabel: string;
+  size: number;
+  cells: { label: string; ticked: boolean }[];
+  lines: number[][];
+  name: string;
+  district: string;
+  cta: string;
+  url: string;
+};
+
+function centeredLines(ctx: CanvasRenderingContext2D, text: string, maxW: number, maxLines: number) {
+  const words = text.split(/\s+/);
+  const out: string[] = [];
+  let line = "";
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > maxW && line) {
+      out.push(line);
+      line = w;
+    } else line = test;
+  }
+  if (line) out.push(line);
+  if (out.length > maxLines) {
+    out.length = maxLines;
+    out[maxLines - 1] = `${out[maxLines - 1]}…`;
+  }
+  return out;
+}
+
+/** A 1080×1920 story card of a bingo grid with the ticked squares filled. */
+export async function drawBingoCard(c: BingoCardInput): Promise<Blob> {
+  await document.fonts.ready;
+  const head = fontVar("--font-anek", "sans-serif");
+  const body = fontVar("--font-hind", "sans-serif");
+  const W = 1080, H = 1920;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#2A1B12";
+  ctx.fillRect(0, 0, W, H);
+  ["#E8900C", "#B23A1E", "#1E5E52", "#5B1F2B"].forEach((col, i) => {
+    ctx.fillStyle = col;
+    ctx.fillRect((W / 4) * i, 0, W / 4, 24);
+    ctx.fillRect((W / 4) * i, H - 24, W / 4, 24);
+  });
+  ctx.fillStyle = "#E8900C";
+  ctx.beginPath();
+  ctx.roundRect(90, 100, 88, 88, 20);
+  ctx.fill();
+  ctx.fillStyle = "#2A1B12";
+  ctx.font = `800 54px ${head}`;
+  ctx.textAlign = "center";
+  ctx.fillText("અ", 134, 165);
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `800 46px ${head}`;
+  ctx.fillText("અવિરત ગુજરાત", 198, 160);
+
+  ctx.fillStyle = "#F2B65A";
+  ctx.font = `600 34px ${body}`;
+  ctx.fillText(c.eyebrow, 90, 290);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `800 66px ${head}`;
+  ctx.fillText(c.title, 90, 370);
+
+  ctx.fillStyle = "#E8900C";
+  ctx.font = `800 120px ${head}`;
+  ctx.fillText(c.count, 90, 520);
+  const countW = ctx.measureText(c.count).width;
+  ctx.fillStyle = "#F3E7D3";
+  ctx.font = `500 38px ${body}`;
+  centeredLines(ctx, c.countLabel, 900 - countW - 40, 2).forEach((l, i) => ctx.fillText(l, 90 + countW + 34, 462 + i * 50));
+
+  // grid: ticked squares saffron, squares in a completed bingo line terracotta
+  const gx = 110, gy = 580, gw = 860, gap = 10;
+  const cell = (gw - gap * (c.size - 1)) / c.size;
+  const fs = c.size === 5 ? 27 : c.size === 4 ? 32 : 40;
+  const inLine = new Set(c.lines.flat());
+  c.cells.forEach((cl, i) => {
+    const x = gx + (i % c.size) * (cell + gap);
+    const y = gy + Math.floor(i / c.size) * (cell + gap);
+    const line = cl.ticked && inLine.has(i);
+    ctx.fillStyle = line ? "#B23A1E" : cl.ticked ? "#E8900C" : "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.roundRect(x, y, cell, cell, 16);
+    ctx.fill();
+    ctx.fillStyle = line ? "#FFFFFF" : cl.ticked ? "#2A1B12" : "#D9C9B4";
+    ctx.font = `${cl.ticked ? 800 : 600} ${fs}px ${head}`;
+    ctx.textAlign = "center";
+    const ls = centeredLines(ctx, cl.label, cell - 20, 3);
+    const lh = fs * 1.25;
+    ls.forEach((l, k) => ctx.fillText(l, x + cell / 2, y + cell / 2 - ((ls.length - 1) * lh) / 2 + k * lh + fs * 0.35));
+    ctx.textAlign = "left";
+  });
+
+  const gridBottom = gy + gw;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `800 54px ${head}`;
+  ctx.fillText(c.name, 90, gridBottom + 80);
+  ctx.fillStyle = "#D9C9B4";
+  ctx.font = `500 38px ${body}`;
+  ctx.fillText(c.district, 90, gridBottom + 135);
+
+  ctx.fillStyle = "#E8900C";
+  ctx.beginPath();
+  ctx.roundRect(90, H - 290, 900, 140, 70);
+  ctx.fill();
+  ctx.fillStyle = "#2A1B12";
+  ctx.font = `800 52px ${head}`;
+  ctx.textAlign = "center";
+  ctx.fillText(c.cta, W / 2, H - 202);
+  ctx.fillStyle = "#D9C9B4";
+  ctx.font = `500 32px ${body}`;
+  ctx.fillText(c.url, W / 2, H - 80);
+  ctx.textAlign = "left";
+
+  return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
+}

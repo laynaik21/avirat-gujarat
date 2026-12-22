@@ -250,3 +250,28 @@ button { font: inherit; }
   .budget-left { font-size: 22px; }
   .budget-hint { display: none; }
 }
+
+/* મેં ફરેલું ગુજરાત: bingo */
+.bingo { padding: 28px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+.bingo-hero { border: 2px solid var(--saffron); }
+.bingo-grid { display: grid; gap: 8px; }
+.bingo-cell { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink); font: 600 15px/1.25 var(--font-head); cursor: pointer; transition: background 0.15s, transform 0.1s; }
+.bingo-cell:hover { border-color: var(--saffron); }
+.bingo-cell:active { transform: scale(0.96); }
+.bingo-cell:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.bingo-cell.on { background: var(--saffron); border-color: var(--saffron); color: var(--ink); font-weight: 800; }
+.bingo-cell.line { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.bingo-tick { position: absolute; top: 4px; right: 7px; font-size: 14px; }
+.bingo-badge { display: inline-block; margin-left: 10px; padding: 4px 10px; border-radius: 999px; background: var(--terracotta); color: #fff; font-size: 14px; vertical-align: middle; }
+.bingo-toast { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); background: var(--ink); color: #fff; padding: 16px 26px; border-radius: 16px; font: 800 26px var(--font-head); box-shadow: 0 12px 40px rgba(0,0,0,0.25); pointer-events: none; animation: pop 0.3s ease; text-align: center; }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(0.7); opacity: 0; } }
+.chip-btn { border: 0; cursor: pointer; font-family: inherit; }
+.chip-on { background: var(--ink); color: #fff; }
+@media (max-width: 560px) {
+  .bingo { padding: 16px; }
+  .bingo-grid { gap: 5px; }
+  .bingo-cell { font-size: 11.5px; padding: 4px; border-radius: 9px; }
+  .bingo-hero .bingo-cell { font-size: 11px; line-height: 1.15; }
+  .bingo-tick { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bingo-toast { animation: none; } }

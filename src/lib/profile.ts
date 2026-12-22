@@ -94,7 +94,7 @@ export function refCode(p: Profile) {
   return p.token.replace(/[^A-Za-z0-9]/g, "").slice(-6);
 }
 
-export async function submit(type: "register" | "pledge" | "guess" | "match" | "budget", p: Profile, extra: Record<string, unknown> = {}) {
+export async function submit(type: "register" | "pledge" | "guess" | "match" | "budget" | "bingo", p: Profile, extra: Record<string, unknown> = {}) {
   const ref = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("ref") || undefined : undefined;
   const res = await fetch("/api/submit", {
     method: "POST",
