@@ -96,7 +96,7 @@ const byId = new Map(PLACES.map((p) => [p.id, p]));
 export const getPlace = (id: string) => byId.get(id);
 
 /** Places still waiting for a government-sourced photo: their tile shows the category art instead. */
-const NO_PHOTO = new Set(["p005", "p085", "p086", "p104", "p148", "p150", "p160", "p162", "p165", "p166"]);
+const NO_PHOTO = new Set(["p085", "p086", "p104", "p165", "p166"]);
 export const photoOf = (id: string) => (NO_PHOTO.has(id) ? null : `/places/${id}.webp`);
 export const iconOf = (id: string) => CATEGORIES.find((c) => c.id === byId.get(id)?.cat)?.icon ?? "📍";
 
