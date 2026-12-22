@@ -7,6 +7,9 @@ import { districtHighlights, districts, getDistrict, gujaratMap, mapPins } from 
 import { KIND_LABEL, STATE_SOURCE, STATE_STRIP, districtPages } from "@/content/districtPages";
 import { CATEGORIES, PLACES, photoOf } from "@/content/places";
 import { HomeButton, DistrictQuiz } from "@/components/DistrictBits";
+import { JJM_SOURCE, jjm } from "@/content/jjm";
+
+const lakh = (n: number, gu: boolean) => (n >= 100000 ? `${(n / 100000).toFixed(2)} ${gu ? "લાખ" : "lakh"}` : n.toLocaleString("en-IN"));
 
 export function generateStaticParams() {
   return LANGS.flatMap((lang) => districts.map((d) => ({ lang, district: d.slug })));
@@ -57,6 +60,11 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
   const places = PLACES.filter((p) => p.district === d.slug && photoOf(p.id));
   const neighbours = pg ? pg.neighbours : districts.filter((x) => x.region === d.region && x.slug !== d.slug).slice(0, 5).map((x) => x.slug);
   const tagline = pg ? pg.tagline[L] : districtHighlights[d.slug]?.[L];
+  const w = jjm[d.slug];
+  const changes = [
+    ...(w ? [{ value: { gu: "100%", en: "100%" }, label: { gu: `ગામડાંનાં ${lakh(w.homes, true)} ઘરોમાં નળથી પાણી${w.from2019 < 99.5 ? `; 2019માં ${w.from2019.toFixed(0)}% હતું` : ""}${d.slug === "banaskantha" ? " (વાવ-થરાદ સહિત)" : ""}`, en: `of ${lakh(w.homes, false)} rural homes have tap water${w.from2019 < 99.5 ? `; it was ${w.from2019.toFixed(0)}% in 2019` : ""}${d.slug === "banaskantha" ? " (incl. Vav-Tharad)" : ""}` }, source: JJM_SOURCE }] : []),
+    ...(pg ? pg.changes : []),
+  ];
 
   const tabs: [string, string][] = [
     ...(pg ? [["identity", gu ? "ઓળખ" : "Identity"] as [string, string]] : []),
@@ -127,9 +135,9 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
       <section id="changes" className="section" style={{ background: "var(--sand)" }}>
         <div className="wrap stack-lg">
           <div className="stack"><span className="eyebrow">{gu ? "4 વર્ષમાં શું બદલાયું" : "4 years of change"}</span><h2 className="h2">{gu ? `${d.name.gu}માં અને આખા ગુજરાતમાં` : `In ${d.name.en} and across Gujarat`}</h2></div>
-          {pg && pg.changes.length > 0 && (
+          {changes.length > 0 && (
             <div className="grid cols-auto-260">
-              {pg.changes.map((c) => (
+              {changes.map((c) => (
                 <div key={c.label.en} className="card stack" style={{ padding: 24, gap: 8, borderTop: "5px solid var(--saffron)" }}>
                   <span className="num" style={{ fontSize: 40, color: "var(--saffron-text)" }}>{tr(c.value, L)}</span>
                   <span>{tr(c.label, L)}</span>

@@ -207,7 +207,7 @@ export const centralPages: Record<string, DistrictPage> = {
       { kind: "nature", title: t("રૈયોલી ડાયનાસોર પાર્ક", "Raiyoli Dinosaur Park"), body: t("બાલાસિનોર પાસે ડાયનાસોરનાં ઈંડાંના અવશેષો.", "Fossil dinosaur eggs near Balasinor."), image: "/places/p073.webp", alt: "Raiyoli Dinosaur Fossil Park" },
       { kind: "heritage", title: t("માનગઢ ધામ", "Mangadh Dham"), body: t("1913માં ગોવિંદ ગુરુ સાથે શહીદ થયેલા આદિવાસીઓનું સ્મારક.", "A memorial to the tribal people killed with Govind Guru in 1913."), image: "/places/p087.webp", alt: "Mangadh Dham" },
       { kind: "nature", title: t("કડાણા ડેમ", "Kadana Dam"), body: t("મહી નદી પરનો મોટો બંધ.", "A big dam on the Mahi river.") },
-      { kind: "nature", title: t("મહી નદી", "The Mahi"), body: t("જિલ્લાનું નામ અને જીવાદોરી.", "The river that gives the district its name and life.") },
+      { kind: "nature", title: t("મહીસાગર વન", "Mahisagar Van"), body: t("વન વિભાગનું હરિયાળું વન.", "A green forest park of the Forest Department."), image: "/images/topics/mahisagar-van.jpg", alt: "Gate of Mahisagar Van" },
       { kind: "farming", title: t("ખેતી", "Farming"), body: t("મકાઈ, ડાંગર અને ઘઉં.", "Maize, paddy and wheat.") },
     ],
     changes: [],

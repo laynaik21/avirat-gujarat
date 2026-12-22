@@ -19,8 +19,8 @@ export const leaders: Leader[] = [
   {
     id: "cm",
     role: { gu: "મુખ્યમંત્રી, ગુજરાત", en: "Chief Minister of Gujarat" },
-    name: { gu: "[નામ]", en: "[Name]" },
-    photo: null,
+    name: { gu: "ભૂપેન્દ્ર પટેલ", en: "Bhupendra Patel" },
+    photo: "/images/leaders/cm.jpg",
     quote: { gu: "[મુખ્યમંત્રીનું ચાર વર્ષના વિકાસ વિશેનું પ્રકાશિત વિધાન]", en: "[The Chief Minister's published words on four years of growth]" },
     source: { gu: "[સ્ત્રોત, તારીખ]", en: "[Source, date]" },
   },

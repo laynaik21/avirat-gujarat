@@ -64,7 +64,7 @@ export const pillars: Pillar[] = [
       { title: { gu: "અર્થતંત્ર અને બજેટ", en: "Economy and budget" }, desc: { gu: "GSDP, બજેટ, મૂડી ખર્ચ અને આત્મનિર્ભર નાણાં.", en: "GSDP, budget, capital spending and self-reliant finances." }, stat: { gu: "₹4.08 લાખ કરોડ બજેટ, 2026-27", en: "₹4.08 lakh cr budget, 2026-27" }, image: "/images/metro.jpg", alt: "Ahmedabad metro track" },
       { title: { gu: "ઉદ્યોગ અને MSME", en: "Industry and MSMEs" }, desc: { gu: "ઉદ્યોગ, ઉત્પાદન, MSME અને નિકાસ.", en: "Industry, manufacturing, MSMEs and exports." }, stat: { gu: "30 લાખ+ MSME (+265%)", en: "30 lakh+ MSMEs (+265%)" }, image: "/images/threads.jpg", alt: "Dyed yarn drying on racks" },
       { title: { gu: "સ્ટાર્ટઅપ અને ગિફ્ટ સિટી", en: "Startups and GIFT City" }, desc: { gu: "DPIIT સ્ટાર્ટઅપ્સ, IFSC અને નાણાકીય સેવાઓ.", en: "DPIIT startups, IFSC and financial services." }, stat: { gu: "19,000+ સ્ટાર્ટઅપ્સ · USD 111 bn", en: "19,000+ startups · USD 111 bn" }, image: "/images/giftcity.jpg", alt: "GIFT City towers" },
-      { title: { gu: "ઊર્જા", en: "Energy" }, desc: { gu: "સૌર, પવન અને પુનઃપ્રાપ્ય ઊર્જા ક્ષમતા.", en: "Solar, wind and renewable capacity." }, stat: ph("00 GW પુનઃપ્રાપ્ય ક્ષમતા", "00 GW renewable capacity"), image: "/images/k_wind.jpg", alt: "Wind turbines on dry grassland" },
+      { title: { gu: "ઊર્જા", en: "Energy" }, desc: { gu: "સૌર, પવન અને પુનઃપ્રાપ્ય ઊર્જા ક્ષમતા.", en: "Solar, wind and renewable capacity." }, stat: ph("00 GW પુનઃપ્રાપ્ય ક્ષમતા", "00 GW renewable capacity"), image: "/images/topics/solar.jpg", alt: "Rooftop solar panels on a home" },
       { title: { gu: "રસ્તા, બંદર અને માળખું", en: "Roads, ports and infrastructure" }, desc: { gu: "માર્ગ-મકાન, બંદરો અને લોજિસ્ટિક્સ.", en: "Roads and buildings, ports and logistics." }, stat: { gu: "માર્ગ-મકાન બજેટ +147%", en: "Roads and buildings budget +147%" }, image: "/images/k_port.jpg", alt: "Container ship at a port" },
       { title: { gu: "શહેરી વિકાસ", en: "Urban development" }, desc: { gu: "શહેરો, મેટ્રો, આવાસ અને રિવરફ્રન્ટ.", en: "Cities, metro, housing and riverfronts." }, stat: { gu: "બજેટનો 8.1%: રાજ્યોમાં નંબર 1", en: "8.1% of budget: No. 1 among states" }, image: "/images/atal.jpg", alt: "Atal footbridge on the Sabarmati riverfront" },
       { title: { gu: "પ્રવાસન", en: "Tourism" }, desc: { gu: "વારસો, પ્રવાસીઓ અને ઉત્સવો.", en: "Heritage, visitors and festivals." }, stat: ph("00 કરોડ પ્રવાસીઓ, 2025", "00 crore visitors, 2025"), image: "/images/sou.jpg", alt: "Statue of Unity, Ekta Nagar" },
@@ -103,11 +103,11 @@ export const pillars: Pillar[] = [
       { value: { gu: "3.32 લાખ", en: "3.32 lakh" }, label: { gu: "દીકરીઓ વ્હાલી દીકરી યોજનામાં", en: "Daughters under Vhali Dikri" } },
     ],
     sectors: [
-      { title: { gu: "ગરીબ કલ્યાણ", en: "The poor" }, desc: { gu: "આવાસ, અનાજ, શ્રમિકો.", en: "Homes, food grain, workers." }, stat: { gu: "75.60 લાખ પરિવારોને મફત અનાજ", en: "Free grain for 75.60 lakh families" }, image: "/images/loom.jpg", alt: "A weaver at his loom" },
-      { title: { gu: "અન્નદાતા", en: "Farmers" }, desc: { gu: "ટેકાના ભાવ, સિંચાઈ, બજાર.", en: "MSP, irrigation, markets." }, stat: { gu: "16.88 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.88 lakh farmers on micro-irrigation" }, image: "/images/kites.jpg", alt: "Kites over a Gujarat neighbourhood" },
-      { title: { gu: "સશક્ત નારી", en: "Women" }, desc: { gu: "દીકરીઓ, માતૃશક્તિ, સુરક્ષા.", en: "Daughters, mothers, safety." }, stat: { gu: "19 લાખ+ મહિલાઓને હેલ્પલાઇન સહયોગ", en: "19 lakh+ women helped by the helpline" }, image: "/images/school.jpg", alt: "Girl students in a classroom" },
-      { title: { gu: "આરોગ્ય", en: "Health" }, desc: { gu: "આયુષ્માન કાર્ડ, હોસ્પિટલ, કવચ.", en: "Ayushman cards, hospitals, cover." }, stat: { gu: "3 કરોડ+ આયુષ્માન કાર્ડ", en: "3 crore+ Ayushman cards" }, image: "/images/metro.jpg", alt: "City infrastructure" },
-      { title: { gu: "આદિજાતિ કલ્યાણ", en: "Tribal welfare" }, desc: { gu: "આદિજાતિ વિસ્તારો માટે ખાસ યોજના.", en: "A special plan for tribal areas." }, stat: { gu: "₹2 લાખ કરોડ યોજના, 2026–30", en: "₹2 lakh cr plan, 2026–30" }, image: "/images/k_road.jpg", alt: "A road across open land" },
+      { title: { gu: "ગરીબ કલ્યાણ", en: "The poor" }, desc: { gu: "આવાસ, અનાજ, શ્રમિકો.", en: "Homes, food grain, workers." }, stat: { gu: "75.60 લાખ પરિવારોને મફત અનાજ", en: "Free grain for 75.60 lakh families" }, image: "/images/topics/homes.jpg", alt: "A family outside their new pucca home" },
+      { title: { gu: "અન્નદાતા", en: "Farmers" }, desc: { gu: "ટેકાના ભાવ, સિંચાઈ, બજાર.", en: "MSP, irrigation, markets." }, stat: { gu: "16.88 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.88 lakh farmers on micro-irrigation" }, image: "/images/topics/farmers.jpg", alt: "Farmers in a green field" },
+      { title: { gu: "સશક્ત નારી", en: "Women" }, desc: { gu: "દીકરીઓ, માતૃશક્તિ, સુરક્ષા.", en: "Daughters, mothers, safety." }, stat: { gu: "19 લાખ+ મહિલાઓને હેલ્પલાઇન સહયોગ", en: "19 lakh+ women helped by the helpline" }, image: "/images/topics/women.jpg", alt: "A mother with her child at home" },
+      { title: { gu: "આરોગ્ય", en: "Health" }, desc: { gu: "આયુષ્માન કાર્ડ, હોસ્પિટલ, કવચ.", en: "Ayushman cards, hospitals, cover." }, stat: { gu: "3 કરોડ+ આયુષ્માન કાર્ડ", en: "3 crore+ Ayushman cards" }, image: "/images/topics/health.jpg", alt: "A patient with a nurse at a clinic" },
+      { title: { gu: "આદિજાતિ કલ્યાણ", en: "Tribal welfare" }, desc: { gu: "આદિજાતિ વિસ્તારો માટે ખાસ યોજના.", en: "A special plan for tribal areas." }, stat: { gu: "₹2 લાખ કરોડ યોજના, 2026–30", en: "₹2 lakh cr plan, 2026–30" }, image: "/images/topics/tribal.jpg", alt: "A folk artist painting a village wall" },
       { title: { gu: "ગ્રામ વિકાસ", en: "Villages" }, desc: { gu: "પંચાયત અને ગ્રામ્ય માળખું.", en: "Panchayats and rural infrastructure." }, stat: { gu: "પંચાયત બજેટ +64%", en: "Panchayat budget +64%" }, image: "/images/rann.jpg", alt: "Rann of Kutch" },
     ],
     beforeAfter: [
@@ -162,8 +162,8 @@ export const pillars: Pillar[] = [
     ],
     sectors: [
       { title: { gu: "શિક્ષણ", en: "Education" }, desc: { gu: "શાળા, શિષ્યવૃત્તિ, વિજ્ઞાન.", en: "Schools, scholarships, science." }, stat: { gu: "શિક્ષણ બજેટ ₹63,184 કરોડ (+81%)", en: "Education budget ₹63,184 cr (+81%)" }, image: "/images/school.jpg", alt: "Girl students in a government school" },
-      { title: { gu: "યુવા અને કૌશલ્ય", en: "Youth and skills" }, desc: { gu: "MYSY, કૌશલ્યા યુનિવર્સિટી, રોજગાર.", en: "MYSY, Kaushalya University, jobs." }, stat: { gu: "કૌશલ્યા – ધ સ્કિલ યુનિવર્સિટી", en: "Kaushalya – The Skill University" }, image: "/images/giftcity.jpg", alt: "GIFT City" },
-      { title: { gu: "રમતગમત", en: "Sports" }, desc: { gu: "રમત સંકુલ, ખેલાડીઓ, એવોર્ડ.", en: "Sports complexes, athletes, awards." }, stat: { gu: "34 જિલ્લા રમત સંકુલ", en: "34 district sports complexes" }, image: "/images/atal.jpg", alt: "Riverfront" },
+      { title: { gu: "યુવા અને કૌશલ્ય", en: "Youth and skills" }, desc: { gu: "MYSY, કૌશલ્યા યુનિવર્સિટી, રોજગાર.", en: "MYSY, Kaushalya University, jobs." }, stat: { gu: "કૌશલ્યા – ધ સ્કિલ યુનિવર્સિટી", en: "Kaushalya – The Skill University" }, image: "/images/topics/skills.jpg", alt: "Trainees at a skills workshop" },
+      { title: { gu: "રમતગમત", en: "Sports" }, desc: { gu: "રમત સંકુલ, ખેલાડીઓ, એવોર્ડ.", en: "Sports complexes, athletes, awards." }, stat: { gu: "34 જિલ્લા રમત સંકુલ", en: "34 district sports complexes" }, image: "/images/topics/sports-cwg.jpg", alt: "The Commonwealth Games flag arrives in Gujarat" },
       { title: { gu: "વન અને પર્યાવરણ", en: "Forests and environment" }, desc: { gu: "વન, વન્યજીવ, સ્વચ્છ ઊર્જા.", en: "Forests, wildlife, clean energy." }, stat: ph("00 લાખ વૃક્ષો વાવ્યાં", "00 lakh trees planted"), image: "/images/lion.jpg", alt: "Asiatic lion in Gir" },
     ],
     beforeAfter: [
@@ -196,7 +196,7 @@ export const pillars: Pillar[] = [
     ],
     sectors: [
       { title: { gu: "ઐતિહાસિક નિર્ણયો અને 11 નીતિઓ", en: "Landmark decisions and 11 policies" }, desc: { gu: "નવી નીતિઓ અને તેની અસર.", en: "New policies and their impact." }, stat: ph("11 નવી નીતિઓ", "11 new policies"), image: "/images/hero.jpg", alt: "Modhera Sun Temple" },
-      { title: { gu: "ડિજિટલ સેવા અને મહેસૂલ સુધારા", en: "Digital services and revenue reform" }, desc: { gu: "ઓનલાઇન સેવાઓ, જમીન રેકોર્ડ.", en: "Online services, land records." }, stat: ph("00 સેવાઓ ઓનલાઇન", "00 services online"), image: "/images/metro.jpg", alt: "Metro" },
+      { title: { gu: "ડિજિટલ સેવા અને મહેસૂલ સુધારા", en: "Digital services and revenue reform" }, desc: { gu: "ઓનલાઇન સેવાઓ, જમીન રેકોર્ડ.", en: "Online services, land records." }, stat: ph("00 સેવાઓ ઓનલાઇન", "00 services online"), image: "/images/topics/digital.jpg", alt: "Officials reviewing records on a computer" },
       { title: { gu: "રેન્કિંગ અને એવોર્ડ", en: "Rankings and awards" }, desc: { gu: "રાષ્ટ્રીય રેન્કિંગમાં ગુજરાત.", en: "Gujarat in national rankings." }, stat: { gu: "આત્મનિર્ભર નાણાંમાં નંબર 1", en: "No. 1 in self-reliant finances" }, image: "/images/ranikivav.jpg", alt: "Rani ki Vav" },
     ],
     beforeAfter: [
