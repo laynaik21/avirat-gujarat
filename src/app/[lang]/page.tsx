@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLang } from "@/lib/i18n";
-import { FutureSection, GovernanceSection, GrowthSection, Hero, Heritage, Leadership, PillarCards, Pulse, StoryAndProof, WelfareSection } from "@/components/HomeSections";
+import { FutureSection, GovernanceSection, GrowthSection, Heritage, Leadership, PillarCards, Pulse, StoryAndProof, WelfareSection } from "@/components/HomeSections";
 import DistrictExplorer from "@/components/DistrictExplorer";
 import GuessGame from "@/components/GuessGame";
 import PledgeSection from "@/components/PledgeSection";
+import HeroCarousel from "@/components/HeroCarousel";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -12,7 +13,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const gu = lang === "gu";
   return (
     <>
-      <Hero lang={lang} />
+      <HeroCarousel lang={lang} />
       <Pulse lang={lang} />
       <Leadership lang={lang} />
       <PillarCards lang={lang} />

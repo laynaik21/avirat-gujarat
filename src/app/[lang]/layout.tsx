@@ -5,6 +5,7 @@ import "../globals.css";
 import { LANGS, isLang, ui } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollFX from "@/components/ScrollFX";
 
 const anek = Anek_Gujarati({ subsets: ["gujarati", "latin"], variable: "--font-anek", display: "swap" });
 const hind = Hind_Vadodara({ subsets: ["gujarati", "latin"], weight: ["400", "500", "600", "700"], variable: "--font-hind", display: "swap" });
@@ -32,6 +33,7 @@ export default async function LangLayout({ children, params }: { children: React
         <a href="#main" className="visually-hidden">Skip to content</a>
         <Header lang={lang} />
         <main id="main">{children}</main>
+        <ScrollFX />
         <Footer lang={lang} />
       </body>
     </html>
