@@ -22,7 +22,17 @@ export function HomeButton({ slug, lang, name }: { slug: string; lang: Lang; nam
 }
 
 /** "તમારા જિલ્લાને ઓળખો": 3 questions; 2 right earns the district's passport stamp (kept on this phone). */
-export function DistrictQuiz({ slug, lang, name, quiz, neighbours = [] }: { slug: string; lang: Lang; name: string; quiz: QuizQ[]; neighbours?: string[] }) {
+/** Three questions from the pool: the first three on a first visit, a fresh draw after each try. */
+function draw(pool: number, last: number[]): number[] {
+  const ids = Array.from({ length: pool }, (_, i) => i);
+  const fresh = ids.filter((i) => !last.includes(i)).sort(() => Math.random() - 0.5);
+  const rest = ids.filter((i) => last.includes(i)).sort(() => Math.random() - 0.5);
+  return [...fresh, ...rest].slice(0, 3);
+}
+
+export function DistrictQuiz({ slug, lang, name, quiz: pool, neighbours = [] }: { slug: string; lang: Lang; name: string; quiz: QuizQ[]; neighbours?: string[] }) {
+  const [set, setSet] = useState<number[]>(() => [0, 1, 2].filter((i) => i < pool.length));
+  const quiz = set.map((i) => pool[i]);
   const gu = lang === "gu";
   const tt = (x: T) => x[lang];
   const stamps = useStamps();
@@ -49,7 +59,7 @@ export function DistrictQuiz({ slug, lang, name, quiz, neighbours = [] }: { slug
   return (
     <div className="card stack" style={{ padding: 28, gap: 22 }}>
       {quiz.map((q, qi) => (
-        <fieldset key={qi} className="quiz-q">
+        <fieldset key={`${set[qi]}-${qi}`} className="quiz-q">
           <legend className="h3" style={{ fontSize: 20 }}>{qi + 1}. {tt(q.q)}</legend>
           <div className="quiz-opts">
             {q.options.map((o, oi) => {
@@ -83,7 +93,7 @@ export function DistrictQuiz({ slug, lang, name, quiz, neighbours = [] }: { slug
           ) : (
             <span>
               <b>{gu ? `${right}/3 સાચા.` : `${right}/3 right.`}</b> {gu ? "પાનું ફરી વાંચો અને ફરી પ્રયાસ કરો." : "Read the page again and try once more."}{" "}
-              <button type="button" className="btn btn-ghost" style={{ padding: "6px 12px", marginLeft: 6 }} onClick={() => setPicks(quiz.map(() => null))}>{gu ? "ફરી રમો" : "Try again"}</button>
+              <button type="button" className="btn btn-ghost" style={{ padding: "6px 12px", marginLeft: 6 }} onClick={() => { setSet(draw(pool.length, set)); setPicks([null, null, null]); }}>{gu ? "ફરી રમો" : "Try again"}</button>
             </span>
           )}
         </div>

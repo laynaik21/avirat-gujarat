@@ -48,7 +48,7 @@ function DistrictSheet({ slug, lang, onClose }: { slug: string; lang: Lang; onCl
             {pg && (
               <div className="stack" style={{ gap: 6 }}>
                 <b>{gu ? "ક્વિઝમાં શીખ્યા" : "What you learned"}</b>
-                <ul className="pp-facts">{pg.quiz.map((q, i) => <li key={i}>{q.why[lang]}</li>)}</ul>
+                <ul className="pp-facts">{pg.quiz.slice(0, 3).map((q, i) => <li key={i}>{q.why[lang]}</li>)}</ul>
               </div>
             )}
           </>

@@ -1,4 +1,8 @@
 import type { T } from "@/lib/i18n";
+import { northPages } from "./districtPages.north";
+import { centralPages } from "./districtPages.central";
+import { saurashtraPages } from "./districtPages.saurashtra";
+import { southPages } from "./districtPages.south";
 
 /**
  * District pages, one entry per district, following the agreed template
@@ -31,7 +35,7 @@ export type DistrictPage = {
   neighbours: string[];
 };
 
-const t = (gu: string, en: string): T => ({ gu, en });
+export const t = (gu: string, en: string): T => ({ gu, en });
 
 export const KIND_LABEL: Record<IdentityKind, T> = {
   heritage: t("વારસો", "Heritage"),
@@ -52,7 +56,7 @@ export const STATE_STRIP: { value: T; label: T }[] = [
 ];
 export const STATE_SOURCE = "CMO Gujarat, ચાર વર્ષ, એક વિઝન (2022–2026)";
 
-export const districtPages: Record<string, DistrictPage> = {
+const pilotPages: Record<string, DistrictPage> = {
   kutch: {
     tagline: t("સફેદ રણ અને સૂર્ય ઊર્જાનો જિલ્લો", "The land of the White Rann and the sun's energy"),
     heroImage: "/images/k_road.jpg",
@@ -102,7 +106,7 @@ export const districtPages: Record<string, DistrictPage> = {
       { q: t("UN Tourismએ 2023માં કચ્છના કયા ગામને શ્રેષ્ઠ પ્રવાસન ગામ જાહેર કર્યું?", "Which Kutch village did UN Tourism name a Best Tourism Village in 2023?"), options: [t("ધોરડો", "Dhordo"), t("નિરોણા", "Nirona"), t("હોડકા", "Hodka"), t("ખાવડા", "Khavda")], answer: 0, why: t("ધોરડો, સફેદ રણના કાંઠે, જ્યાં રણોત્સવ થાય છે.", "Dhordo, on the edge of the White Rann, where the Rann Utsav is held.") },
       { q: t("રોગાન કળા માટે જાણીતું ગામ કયું?", "Which village is known for Rogan art?"), options: [t("અજરખપુર", "Ajrakhpur"), t("ભુજોડી", "Bhujodi"), t("નિરોણા", "Nirona"), t("માંડવી", "Mandvi")], answer: 2, why: t("નિરોણા (નખત્રાણા તાલુકો): દિવેલના તેલમાંથી બનતા રંગથી કાપડ પર ચિત્ર.", "Nirona (Nakhatrana taluka): painting on cloth with a paint made from castor oil.") },
     ],
-    neighbours: ["banaskantha", "patan", "surendranagar", "morbi"],
+    neighbours: ["vav-tharad", "banaskantha", "patan", "surendranagar", "morbi"],
   },
 
   dang: {
@@ -156,7 +160,7 @@ export const districtPages: Record<string, DistrictPage> = {
     heroAlt: "Dumas beach, Surat",
     facts: [
       { value: t("સુરત", "Surat"), label: t("જિલ્લા મથક", "Headquarters") },
-      { value: t("10", "10"), label: t("તાલુકા", "Talukas") },
+      { value: t("12", "12"), label: t("તાલુકા", "Talukas") },
       { value: t("60.81 લાખ", "60.81 lakh"), label: t("વસ્તી (2011)", "Population (2011)") },
       { value: t("ડાયમંડ સિટી", "Diamond City"), label: t("ઓળખ", "Known as") },
     ],
@@ -196,6 +200,8 @@ export const districtPages: Record<string, DistrictPage> = {
       { name: t("માંડવી", "Mandvi") },
       { name: t("માંગરોળ", "Mangrol") },
       { name: t("ઉમરપાડા", "Umarpada") },
+      { name: t("અરેઠ", "Areth"), line: t("2025માં માંડવીમાંથી બનેલો નવો તાલુકો", "A new taluka carved out of Mandvi in 2025") },
+      { name: t("અંબિકા", "Ambika"), line: t("2025માં મહુવામાંથી બનેલો નવો તાલુકો; મથક વાલવડા", "A new taluka carved out of Mahuva in 2025; HQ Valvada") },
     ],
     quiz: [
       { q: t("સુરત દુનિયામાં શેના માટે જાણીતું છે?", "What is Surat known for around the world?"), options: [t("ચા", "Tea"), t("હીરા ઘસવા અને પોલિશ", "Cutting and polishing diamonds"), t("કાજુ", "Cashews"), t("ચોખા", "Rice")], answer: 1, why: t("સુરત હીરા ઘસવા-પોલિશ કરવાનું દુનિયાનું મોટું કેન્દ્ર છે.", "Surat is one of the world's great diamond-cutting and polishing centres.") },
@@ -205,3 +211,5 @@ export const districtPages: Record<string, DistrictPage> = {
     neighbours: ["bharuch", "narmada", "tapi", "navsari"],
   },
 };
+
+export const districtPages: Record<string, DistrictPage> = { ...pilotPages, ...northPages, ...centralPages, ...saurashtraPages, ...southPages };
