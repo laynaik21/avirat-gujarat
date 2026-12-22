@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CATEGORY_CARDS, OG_CARD, PLACES, bingoLines, type BingoCard } from "@/content/places";
+import { CATEGORY_CARDS, OG_CARD, PLACES, bingoLines, iconOf, photoOf, type BingoCard } from "@/content/places";
 import { getDistrict } from "@/content/districts";
 import type { Lang } from "@/lib/i18n";
 import { toggleTick, useTicked } from "@/lib/bingo";
@@ -10,11 +10,36 @@ import { drawBingoCard } from "@/lib/shareCard";
 import RegisterSheet from "./RegisterSheet";
 import ShareModal from "./ShareModal";
 
+const CONFETTI_COLORS = ["#E8900C", "#B23A1E", "#1E5E52", "#5B1F2B", "#F2B65A", "#2F7FA8"];
+
+/** A short burst of paper confetti; skipped for people who prefer reduced motion. */
+function Confetti() {
+  const [pieces] = useState(() =>
+    Array.from({ length: 70 }, (_, i) => ({
+      left: Math.random() * 100,
+      delay: Math.random() * 0.25,
+      dur: 1.4 + Math.random() * 1.1,
+      drift: (Math.random() - 0.5) * 160,
+      rot: Math.random() * 720,
+      color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+      w: 6 + Math.random() * 6,
+    })),
+  );
+  return (
+    <div className="confetti" aria-hidden="true">
+      {pieces.map((p, i) => (
+        <i key={i} style={{ left: `${p.left}%`, width: p.w, height: p.w * 1.6, background: p.color, animationDelay: `${p.delay}s`, animationDuration: `${p.dur}s`, ["--drift" as string]: `${p.drift}px`, ["--rot" as string]: `${p.rot}deg` }} />
+      ))}
+    </div>
+  );
+}
+
 function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero?: boolean }) {
   const gu = lang === "gu";
   const ticked = useTicked();
   const profile = useProfile();
   const [toast, setToast] = useState("");
+  const [burst, setBurst] = useState(0);
   const [sheet, setSheet] = useState(false);
   const [blob, setBlob] = useState<Blob | null>(null);
 
@@ -31,6 +56,7 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
     toggleTick(id);
     if (newLines > lines.length) {
       setToast(newLines === 2 * card.size + 2 ? (gu ? "આખું કાર્ડ! તમે સાચા ગુજરાતી પ્રવાસી છો 🎉" : "Full card! A true Gujarat traveller 🎉") : (gu ? "બિંગો! 🎉" : "Bingo! 🎉"));
+      setBurst((b) => b + 1);
       window.setTimeout(() => setToast(""), 2200);
     }
   }
@@ -47,7 +73,7 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
       count: `${count}/${total}`,
       countLabel: gu ? "જગ્યાઓ મેં ફરી લીધી. તમે?" : "places I've been to. You?",
       size: card.size,
-      cells: card.cells.map((c) => ({ label: c.label[lang], ticked: ticked.has(c.id) })),
+      cells: card.cells.map((c) => ({ label: c.label[lang], ticked: ticked.has(c.id), image: photoOf(c.id) ?? undefined })),
       lines,
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
@@ -88,14 +114,17 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
         {card.cells.map((c, i) => {
           const on = ticked.has(c.id);
           return (
-            <button key={c.id} type="button" aria-pressed={on} className={`bingo-cell ${on ? "on" : ""} ${inLine.has(i) ? "line" : ""}`} onClick={() => onTick(i)}>
-              <span>{c.label[lang]}</span>
-              {on && <b aria-hidden="true" className="bingo-tick">✓</b>}
+            <button key={c.id} type="button" aria-pressed={on} aria-label={c.label[lang]} className={`bingo-cell ${on ? "on" : ""} ${inLine.has(i) ? "line" : ""}`} onClick={() => onTick(i)}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- small local tiles */}
+              {photoOf(c.id) ? <img src={photoOf(c.id)!} alt="" loading="lazy" decoding="async" /> : <span className="bingo-art" aria-hidden="true">{iconOf(c.id)}</span>}
+              <span className="bingo-name">{c.label[lang]}</span>
+              {on && <span className="bingo-stamp" aria-hidden="true">{gu ? "ફર્યા ✓" : "Been ✓"}</span>}
             </button>
           );
         })}
       </div>
       {toast && <div className="bingo-toast" role="status">{toast}</div>}
+      {burst > 0 && <Confetti key={burst} />}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <button className="btn btn-red" disabled={count === 0} onClick={onShare}>{gu ? "મારા નામ સાથે શેર કરો" : "Share with my name"}</button>
       </div>

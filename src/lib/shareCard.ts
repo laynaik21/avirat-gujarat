@@ -151,7 +151,7 @@ type BingoCardInput = {
   count: string;
   countLabel: string;
   size: number;
-  cells: { label: string; ticked: boolean }[];
+  cells: { label: string; ticked: boolean; image?: string }[];
   lines: number[][];
   name: string;
   district: string;
@@ -224,26 +224,73 @@ export async function drawBingoCard(c: BingoCardInput): Promise<Blob> {
   ctx.font = `500 38px ${body}`;
   centeredLines(ctx, c.countLabel, 900 - countW - 40, 2).forEach((l, i) => ctx.fillText(l, 90 + countW + 34, 462 + i * 50));
 
-  // grid: ticked squares saffron, squares in a completed bingo line terracotta
+  // grid: photo tiles; unticked ones in grey, ticked ones in colour with a stamp, bingo lines in terracotta
   const gx = 110, gy = 580, gw = 860, gap = 10;
   const cell = (gw - gap * (c.size - 1)) / c.size;
-  const fs = c.size === 5 ? 27 : c.size === 4 ? 32 : 40;
+  const fs = c.size === 5 ? 22 : c.size === 4 ? 27 : 34;
   const inLine = new Set(c.lines.flat());
+  const imgs = await Promise.all(
+    c.cells.map(
+      (cl) =>
+        new Promise<HTMLImageElement | null>((res) => {
+          if (!cl.image) return res(null);
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = () => res(null);
+          im.src = cl.image;
+        }),
+    ),
+  );
   c.cells.forEach((cl, i) => {
     const x = gx + (i % c.size) * (cell + gap);
     const y = gy + Math.floor(i / c.size) * (cell + gap);
     const line = cl.ticked && inLine.has(i);
-    ctx.fillStyle = line ? "#B23A1E" : cl.ticked ? "#E8900C" : "rgba(255,255,255,0.08)";
+    ctx.save();
     ctx.beginPath();
-    ctx.roundRect(x, y, cell, cell, 16);
-    ctx.fill();
-    ctx.fillStyle = line ? "#FFFFFF" : cl.ticked ? "#2A1B12" : "#D9C9B4";
-    ctx.font = `${cl.ticked ? 800 : 600} ${fs}px ${head}`;
-    ctx.textAlign = "center";
-    const ls = centeredLines(ctx, cl.label, cell - 20, 3);
-    const lh = fs * 1.25;
-    ls.forEach((l, k) => ctx.fillText(l, x + cell / 2, y + cell / 2 - ((ls.length - 1) * lh) / 2 + k * lh + fs * 0.35));
-    ctx.textAlign = "left";
+    ctx.roundRect(x, y, cell, cell, 14);
+    ctx.clip();
+    const im = imgs[i];
+    if (im) {
+      ctx.filter = cl.ticked ? "none" : "grayscale(1) brightness(0.55)";
+      ctx.drawImage(im, x, y, cell, cell);
+      ctx.filter = "none";
+    } else {
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(x, y, cell, cell);
+    }
+    const g = ctx.createLinearGradient(0, y + cell * 0.45, 0, y + cell);
+    g.addColorStop(0, "rgba(26,15,8,0)");
+    g.addColorStop(1, "rgba(26,15,8,0.9)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, cell, cell);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 ${fs}px ${head}`;
+    const ls = centeredLines(ctx, cl.label, cell - 16, 2);
+    const lh = fs * 1.15;
+    ls.forEach((l, k) => ctx.fillText(l, x + 8, y + cell - 10 - (ls.length - 1 - k) * lh));
+    ctx.restore();
+    if (cl.ticked) {
+      ctx.strokeStyle = line ? "#B23A1E" : "#E8900C";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.roundRect(x + 3.5, y + 3.5, cell - 7, cell - 7, 12);
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(x + cell - 34, y + 28);
+      ctx.rotate(-0.2);
+      ctx.fillStyle = line ? "#B23A1E" : "#E8900C";
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(-26, -16, 52, 32, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = line ? "#FFFFFF" : "#2A1B12";
+      ctx.font = `800 24px ${head}`;
+      ctx.textAlign = "center";
+      ctx.fillText("✓", 0, 9);
+      ctx.restore();
+    }
   });
 
   const gridBottom = gy + gw;
