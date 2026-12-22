@@ -24,7 +24,7 @@ export default async function PassportPage({ params }: { params: Promise<{ lang:
         <div className="wrap stack" style={{ gap: 12 }}>
           <a href={`/${lang}/play`} className="breadcrumb">← {gu ? "ગમ્મત સાથે ગુજરાત" : "Gujarat, with fun"}</a>
           <h1 className="h1" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>{gu ? "ગુજરાત યાત્રા પાસપોર્ટ" : "Gujarat Yatra Passport"}</h1>
-          <p className="hero-sub">{gu ? "34 જિલ્લા, 34 સ્ટેમ્પ. જિલ્લાને ઓળખો, 3 સવાલની ક્વિઝ જીતો અને સ્ટેમ્પ તમારો." : "34 districts, 34 stamps. Get to know a district, win its 3-question quiz and the stamp is yours."}</p>
+          <p className="hero-sub">{gu ? "34 જિલ્લા, 34 સ્ટેમ્પ. જિલ્લાને ઓળખો, 5 સવાલની ક્વિઝ જીતો અને સ્ટેમ્પ તમારો." : "34 districts, 34 stamps. Get to know a district, win its 5-question quiz and the stamp is yours."}</p>
         </div>
       </section>
       <section className="section-tight">

@@ -422,3 +422,7 @@ button { font: inherit; }
   .fact-body, .hero-place { animation: none; }
   .scroll-bar { display: none; }
 }
+
+.quiz-level { display: inline-block; margin-left: 10px; vertical-align: middle; font: 700 12px var(--font-body); padding: 3px 9px; border-radius: 99px; }
+.quiz-level.medium { background: #fdecc8; color: #8a5300; }
+.quiz-level.hard { background: #f6d6cc; color: var(--terracotta); }

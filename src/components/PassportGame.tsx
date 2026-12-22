@@ -55,7 +55,7 @@ function DistrictSheet({ slug, lang, onClose }: { slug: string; lang: Lang; onCl
         ) : (
           <p style={{ margin: 0, textAlign: "center" }}>
             {pg
-              ? gu ? `${d.name.gu}નું પાનું વાંચો અને નીચેની 3 સવાલની ક્વિઝમાં 2 સાચા કરો: સ્ટેમ્પ તમારો.` : `Read the ${d.name.en} page and get 2 of 3 right in the quiz at the bottom: the stamp is yours.`
+              ? gu ? `${d.name.gu}નું પાનું વાંચો અને નીચેની 5 સવાલની ક્વિઝમાં 3 સાચા કરો: સ્ટેમ્પ તમારો.` : `Read the ${d.name.en} page and get 3 of 5 right in the quiz at the bottom: the stamp is yours.`
               : gu ? `${d.name.gu}ની ક્વિઝ જલદી આવે છે. ત્યાં સુધી જિલ્લાને ઓળખો.` : `The ${d.name.en} quiz is coming soon. Meanwhile, get to know the district.`}
           </p>
         )}
@@ -182,7 +182,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
     await makeCard(p);
   }
 
-  const pilots = Object.keys(districtPages).filter((s) => !stamps.has(s));
+  const pilots = [home, "ahmedabad", "kutch", "surat", "narmada", "gir-somnath", "vadodara"].filter((s, i, a) => s && districtPages[s] && a.indexOf(s) === i && !stamps.has(s)).slice(0, 6);
 
   return (
     <div className="stack" style={{ gap: 28 }}>
@@ -218,7 +218,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
       {count === 0 && (
         <div className="card pad stack" style={{ gap: 10 }}>
           <b className="h3" style={{ fontSize: 22 }}>{gu ? "પહેલો સ્ટેમ્પ કેવી રીતે મળે?" : "How do I get my first stamp?"}</b>
-          <span>{gu ? "કોઈ પણ જિલ્લાનું પાનું ખોલો, વાંચો, અને નીચેની 3 સવાલની ક્વિઝમાં 2 સાચા કરો. આ જિલ્લાની ક્વિઝ તૈયાર છે:" : "Open a district page, read it, and get 2 of 3 right in the quiz at the bottom. These districts have their quiz ready:"}</span>
+          <span>{gu ? "કોઈ પણ જિલ્લાનું પાનું ખોલો, વાંચો, અને નીચેની 5 સવાલની ક્વિઝમાં 3 સાચા કરો. અહીંથી શરૂ કરો:" : "Open a district page, read it, and get 3 of 5 right in the quiz at the bottom. Start here:"}</span>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {pilots.map((s) => <Link key={s} href={`/${lang}/districts/${s}#quiz`} className="btn btn-red" style={{ padding: "8px 14px", fontSize: 15 }}>{getDistrict(s)?.name[lang]} →</Link>)}
           </div>

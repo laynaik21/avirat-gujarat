@@ -8,6 +8,7 @@ import { KIND_LABEL, STATE_SOURCE, STATE_STRIP, districtPages } from "@/content/
 import { CATEGORIES, PLACES, photoOf } from "@/content/places";
 import { HomeButton, DistrictQuiz } from "@/components/DistrictBits";
 import { JJM_SOURCE, jjm } from "@/content/jjm";
+import { quizHard } from "@/content/quizHard";
 
 const lakh = (n: number, gu: boolean) => (n >= 100000 ? `${(n / 100000).toFixed(2)} ${gu ? "લાખ" : "lakh"}` : n.toLocaleString("en-IN"));
 
@@ -264,8 +265,8 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
       {pg && (
         <section id="quiz" className="section" style={{ background: "var(--sand)" }}>
           <div className="wrap stack-lg" style={{ maxWidth: 820 }}>
-            <div className="stack"><span className="eyebrow">{gu ? "તમારા જિલ્લાને ઓળખો" : "Know your district"}</span><h2 className="h2">{gu ? `3 સવાલ, ${d.name.gu}નો પાસપોર્ટ સ્ટેમ્પ` : `3 questions, one ${d.name.en} passport stamp`}</h2></div>
-            <DistrictQuiz slug={d.slug} lang={L} name={name} quiz={pg.quiz} neighbours={pg.neighbours} />
+            <div className="stack"><span className="eyebrow">{gu ? "તમારા જિલ્લાને ઓળખો" : "Know your district"}</span><h2 className="h2">{gu ? `5 સવાલ, ${d.name.gu}નો પાસપોર્ટ સ્ટેમ્પ` : `5 questions, one ${d.name.en} passport stamp`}</h2></div>
+            <DistrictQuiz slug={d.slug} lang={L} name={name} quiz={pg.quiz} extra={quizHard[d.slug]} neighbours={pg.neighbours} />
           </div>
         </section>
       )}
