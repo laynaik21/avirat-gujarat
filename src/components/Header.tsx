@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { type Lang, ui } from "@/lib/i18n";
 
 export default function Header({ lang }: { lang: Lang }) {
   const pathname = usePathname() || `/${lang}`;
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const isHome = /^\/(gu|en)\/?$/.test(pathname);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  const clear = isHome && !scrolled && !open;
   const swap = (to: Lang) => pathname.replace(/^\/(gu|en)(?=\/|$)/, `/${to}`);
   const links = [
     { href: `/${lang}#pillars`, label: ui.navPillars[lang] },
@@ -17,8 +26,8 @@ export default function Header({ lang }: { lang: Lang }) {
     { href: `/${lang}/pledge`, label: ui.navJoin[lang] },
   ];
   return (
-    <header className="site-header">
-      <div className="wrap bar">
+    <header className={`site-header${clear ? " is-clear" : ""}`}>
+      <div className="wrap header-bar">
         <Link href={`/${lang}`} className="logo" aria-label={ui.siteName[lang]}>
           <span className="logo-mark" aria-hidden="true">અ</span>
           <span className="logo-text">

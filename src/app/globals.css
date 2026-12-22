@@ -98,8 +98,10 @@ button { font: inherit; }
 .error { color: var(--terracotta); font-size: 14px; font-weight: 600; }
 
 /* header */
-.site-header { position: sticky; top: 0; z-index: 40; background: rgba(250, 243, 230, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.site-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 72px; }
+.site-header { position: sticky; top: 0; z-index: 40; background: var(--cream); border-bottom: 1px solid var(--line); transition: background-color 0.4s var(--ease, ease), border-color 0.4s var(--ease, ease), backdrop-filter 0.4s; }
+/* on the home page, over the photos: a light, see-through bar that turns solid once you scroll */
+.site-header.is-clear { background: rgba(250, 243, 230, 0.55); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: rgba(255, 255, 255, 0.25); }
+.site-header .header-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 72px; }
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .logo-mark { width: 40px; height: 40px; border-radius: 10px; background: var(--saffron); display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 22px; color: var(--ink); }
 .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
@@ -353,7 +355,8 @@ button { font: inherit; }
 
 /* ---------- Motion language: calm and soft (one easing curve, 0.4s base unit, 80ms stagger, travel <= 24px, no overshoot) ---------- */
 :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-.hero-fx { min-height: min(92vh, 860px); }
+.hero-fx { min-height: min(92vh, 860px); margin-top: -73px; }
+.hero-fx .hero-inner { padding-top: 150px; }
 .hero-slides { position: absolute; inset: -6% 0 0 0; will-change: transform; }
 .hero-slide { position: absolute; inset: 0; opacity: 0; overflow: hidden; transition: opacity 0.9s var(--ease); }
 .hero-slide.on { opacity: 1; z-index: 2; }
