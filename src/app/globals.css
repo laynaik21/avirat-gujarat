@@ -693,8 +693,8 @@ main .eyebrow::before { content: ""; display: inline-block; width: 0.85em; heigh
 /* ornament cluster hanging over the pledge doorway */
 .has-cluster { position: relative; overflow: hidden; padding-top: 300px !important; }
 .has-cluster > .wrap { position: relative; z-index: 1; }
-.cluster-wrap { position: absolute; top: 8px; left: 0; right: 0; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; height: 290px; pointer-events: none; }
-.cluster { position: relative; margin-left: auto; width: min(560px, 60%); height: 100%; }
+.cluster-wrap { position: absolute; top: 8px; left: 0; right: 0; height: 290px; pointer-events: none; }
+.cluster { position: relative; width: 100%; height: 100%; }
 .cluster-orn { position: absolute; transform-origin: 50% 0; transform: translateX(-50%) rotate(var(--r, 0deg)); will-change: transform; }
 .cluster-orn img { display: block; height: var(--h); width: auto; filter: drop-shadow(0 8px 10px rgba(42, 27, 18, 0.2)); animation: breeze 8s ease-in-out infinite; transform-origin: 50% 0; }
 .cluster-orn:nth-child(even) img { animation-duration: 6.6s; animation-delay: -3s; }
@@ -702,8 +702,8 @@ main .eyebrow::before { content: ""; display: inline-block; width: 0.85em; heigh
 @keyframes glow { 0%, 100% { filter: drop-shadow(0 8px 10px rgba(42, 27, 18, 0.2)) brightness(1); } 50% { filter: drop-shadow(0 0 18px rgba(255, 170, 60, 0.55)) brightness(1.08); } }
 @media (max-width: 900px) {
   .has-cluster { padding-top: 220px !important; }
-  .cluster-wrap { height: 210px; padding: 0 12px; }
-  .cluster { width: 100%; }
+  .cluster-wrap { height: 210px; }
+  .cluster-orn:nth-child(even) { display: none; }
   .cluster-orn img { height: calc(var(--h) * 0.68); }
 }
 @media (prefers-reduced-motion: reduce) { .cluster-orn img, .cluster-orn.is-kandil img { animation: none; } }

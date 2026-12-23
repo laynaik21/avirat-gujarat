@@ -67,14 +67,22 @@ function pick(s: string) {
 }
 
 const ORN = { m: "/images/craft/orn-medallion.webp", t: "/images/craft/orn-teardrop.webp" } as const;
+// spread along the whole rail: varied sizes and cord lengths, never a regular row
 const CLUSTER: { o: keyof typeof ORN; x: number; h: number; t: number }[] = [
-  { o: "m", x: 4, h: 250, t: -40 },
-  { o: "t", x: 18, h: 230, t: -110 },
-  { o: "t", x: 33, h: 195, t: -35 },
-  { o: "m", x: 48, h: 175, t: -120 },
-  { o: "t", x: 62, h: 260, t: -20 },
-  { o: "m", x: 78, h: 160, t: -95 },
-  { o: "m", x: 93, h: 215, t: -60 },
+  { o: "m", x: 3, h: 190, t: -70 },
+  { o: "t", x: 10, h: 240, t: -20 },
+  { o: "m", x: 17.5, h: 160, t: -120 },
+  { o: "t", x: 24, h: 205, t: -55 },
+  { o: "m", x: 31.5, h: 235, t: -15 },
+  { o: "t", x: 38.5, h: 170, t: -110 },
+  { o: "m", x: 45.5, h: 210, t: -60 },
+  { o: "t", x: 52.5, h: 250, t: -10 },
+  { o: "m", x: 59.5, h: 165, t: -115 },
+  { o: "t", x: 66.5, h: 225, t: -40 },
+  { o: "m", x: 73.5, h: 245, t: -25 },
+  { o: "t", x: 80.5, h: 175, t: -100 },
+  { o: "m", x: 88, h: 200, t: -50 },
+  { o: "t", x: 95.5, h: 230, t: -30 },
 ];
 
 /** A cluster of Gujarati ornaments at different heights, hanging from a section's top edge. */
