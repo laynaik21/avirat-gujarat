@@ -12,8 +12,8 @@ export const leaders: Leader[] = [
     id: "pm",
     role: { gu: "પ્રધાનમંત્રી", en: "Prime Minister" },
     name: { gu: "નરેન્દ્ર મોદી", en: "Narendra Modi" },
-    photo: "/images/leaders/pm.jpg",
-    focus: "center 30%",
+    photo: "/images/leaders/pm-speech.jpg",
+    focus: "62% 45%",
     // Original Gujarati and the official English rendering, both on pmindia.gov.in (address at Vav-Tharad, 31 March 2026)
     quote: {
       gu: "ગુજરાતની સૌથી મોટી તાકાત છે કે તેણે સતત 25 વર્ષથી વિકાસના મહાઅભિયાનને અટકવા દીધું નથી.",
