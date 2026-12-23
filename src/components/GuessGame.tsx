@@ -63,7 +63,7 @@ export default function GuessGame({ lang, compact = false }: { lang: Lang; compa
       bigLabel: gu ? "મારો અંદાજ આટલો સાચો પડ્યો. તમારો?" : "That's how close my guess was. Yours?",
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમે અંદાજ લગાવો →" : "Take a guess →",
+      cta: gu ? "તમે પણ અહીં અંદાજ લગાવો" : "Take a guess at",
       url: link.replace(/^https?:\/\//, ""),
     });
     setCard(blob);

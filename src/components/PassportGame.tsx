@@ -165,7 +165,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
       stamps: ordered.map((d) => ({ name: d.name[lang], ink: REGION_INK[d.region], earned: stamps.has(d.slug), image: stampImage(d.slug) })),
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમારો પાસપોર્ટ ભરો →" : "Fill your passport →",
+      cta: gu ? "તમારો પાસપોર્ટ અહીં ભરો" : "Fill your own passport at",
       url: linkFor(p).replace(/^https?:\/\//, ""),
     });
     const home2 = home || p.district;
@@ -191,7 +191,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
       legend: REGION_ORDER.map((r) => ({ label: REGION_SET[r][lang], ink: REGION_INK[r] })),
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમારો પાસપોર્ટ ભરો →" : "Fill your passport →",
+      cta: gu ? "તમારો પાસપોર્ટ અહીં ભરો" : "Fill your own passport at",
       url: linkFor(p).replace(/^https?:\/\//, ""),
     });
     setBlob(b);

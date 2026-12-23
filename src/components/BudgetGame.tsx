@@ -87,7 +87,7 @@ export default function BudgetGame({ lang }: { lang: Lang }) {
       bigLabel: gu ? "મારું બજેટ સરકારના બજેટ સાથે આટલું મળે છે. તમારું?" : "That's how close my budget is to the government's. Yours?",
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમે ગુજરાત ચલાવો →" : "Run Gujarat yourself →",
+      cta: gu ? "તમે પણ અહીં બજેટ બનાવો" : "Make your own budget at",
       url: shareLink(p).replace(/^https?:\/\//, ""),
       donut: HEADS.map((h) => ({ color: h.color, value: shares[h.id] })),
     });

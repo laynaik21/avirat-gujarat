@@ -93,6 +93,34 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, x: number, y: number,
   return y + lh;
 }
 
+/** The invite at the foot of a card. A picture can't be tapped, so no button: an ornamental rule, the invitation, and the address to type. */
+function drawInvite(ctx: CanvasRenderingContext2D, cta: string, url: string, W: number, H: number, head: string, body: string) {
+  const y = H - 250;
+  ctx.strokeStyle = "rgba(242,182,90,0.6)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(160, y);
+  ctx.lineTo(W / 2 - 22, y);
+  ctx.moveTo(W / 2 + 22, y);
+  ctx.lineTo(W - 160, y);
+  ctx.stroke();
+  ctx.fillStyle = "#F2B65A";
+  ctx.beginPath();
+  ctx.moveTo(W / 2, y - 11);
+  ctx.lineTo(W / 2 + 11, y);
+  ctx.lineTo(W / 2, y + 11);
+  ctx.lineTo(W / 2 - 11, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#F2B65A";
+  ctx.font = `700 46px ${head}`;
+  ctx.fillText(cta.replace(/\s*[→➜>]+\s*$/, ""), W / 2, y + 85);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `600 40px ${body}`;
+  ctx.fillText(url.split("?")[0], W / 2, y + 148);
+}
+
 export async function drawShareCard(c: CardInput): Promise<Blob> {
   await document.fonts.ready;
   const head = fontVar("--font-anek", "sans-serif");
@@ -153,17 +181,8 @@ export async function drawShareCard(c: CardInput): Promise<Blob> {
     ctx.fillStyle = "#D9C9B4";
     ctx.font = `500 38px ${body}`;
     ctx.fillText(c.district, 90, 1612);
-    ctx.fillStyle = "#E8900C";
-    ctx.beginPath();
-    ctx.roundRect(90, H - 270, 900, 130, 65);
-    ctx.fill();
-    ctx.fillStyle = "#2A1B12";
-    ctx.font = `800 52px ${head}`;
-    ctx.textAlign = "center";
-    ctx.fillText(c.cta, W / 2, H - 188);
-    ctx.fillStyle = "#D9C9B4";
-    ctx.font = `500 32px ${body}`;
-    ctx.fillText(c.url, W / 2, H - 78);
+    drawInvite(ctx, c.cta, c.url, W, H, head, body);
+    ctx.textAlign = "left";
     ctx.textAlign = "left";
     return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
   }
@@ -212,17 +231,8 @@ export async function drawShareCard(c: CardInput): Promise<Blob> {
   ctx.fillText(c.district, 90, y + 110);
 
   // CTA
-  ctx.fillStyle = "#E8900C";
-  ctx.beginPath();
-  ctx.roundRect(90, H - 330, 900, 150, 75);
-  ctx.fill();
-  ctx.fillStyle = "#2A1B12";
-  ctx.font = `800 54px ${head}`;
-  ctx.textAlign = "center";
-  ctx.fillText(c.cta, W / 2, H - 237);
-  ctx.fillStyle = "#D9C9B4";
-  ctx.font = `500 34px ${body}`;
-  ctx.fillText(c.url, W / 2, H - 110);
+  drawInvite(ctx, c.cta, c.url, W, H, head, body);
+  ctx.textAlign = "left";
   ctx.textAlign = "left";
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
@@ -399,17 +409,8 @@ export async function drawBingoCard(c: BingoCardInput): Promise<Blob> {
   ctx.font = `500 38px ${body}`;
   ctx.fillText(c.district, 90, gridBottom + 135);
 
-  ctx.fillStyle = "#E8900C";
-  ctx.beginPath();
-  ctx.roundRect(90, H - 290, 900, 140, 70);
-  ctx.fill();
-  ctx.fillStyle = "#2A1B12";
-  ctx.font = `800 52px ${head}`;
-  ctx.textAlign = "center";
-  ctx.fillText(c.cta, W / 2, H - 202);
-  ctx.fillStyle = "#D9C9B4";
-  ctx.font = `500 32px ${body}`;
-  ctx.fillText(c.url, W / 2, H - 80);
+  drawInvite(ctx, c.cta, c.url, W, H, head, body);
+  ctx.textAlign = "left";
   ctx.textAlign = "left";
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
@@ -557,16 +558,8 @@ export async function drawPassportCard(c: PassportCardInput): Promise<Blob> {
   ctx.font = `500 36px ${body}`;
   ctx.fillText(c.district, W / 2, gridBottom + 140);
 
-  ctx.fillStyle = "#E8900C";
-  ctx.beginPath();
-  ctx.roundRect(140, H - 280, W - 280, 128, 64);
-  ctx.fill();
-  ctx.fillStyle = "#2A1B12";
-  ctx.font = `800 48px ${head}`;
-  ctx.fillText(c.cta, W / 2, H - 200);
-  ctx.fillStyle = "#D9C9B4";
-  ctx.font = `500 30px ${body}`;
-  ctx.fillText(c.url, W / 2, H - 92);
+  drawInvite(ctx, c.cta, c.url, W, H, head, body);
+  ctx.textAlign = "left";
   ctx.textAlign = "left";
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
@@ -703,16 +696,8 @@ export async function drawPassportMapCard(c: PassportMapCardInput): Promise<Blob
   ctx.font = `500 38px ${body}`;
   ctx.fillText(c.district, W / 2, py + ph + 138);
 
-  ctx.fillStyle = "#E8900C";
-  ctx.beginPath();
-  ctx.roundRect(90, H - 290, 900, 140, 70);
-  ctx.fill();
-  ctx.fillStyle = "#2A1B12";
-  ctx.font = `800 52px ${head}`;
-  ctx.fillText(c.cta, W / 2, H - 202);
-  ctx.fillStyle = "#D9C9B4";
-  ctx.font = `500 32px ${body}`;
-  ctx.fillText(c.url, W / 2, H - 80);
+  drawInvite(ctx, c.cta, c.url, W, H, head, body);
+  ctx.textAlign = "left";
   ctx.textAlign = "left";
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));

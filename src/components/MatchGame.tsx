@@ -177,7 +177,7 @@ export default function MatchGame({ lang }: { lang: Lang }) {
       bigLabel: gu ? "પહેલા પ્રયાસે સાચા. તમે કેટલા ઓળખી શકો?" : "right on the first try. How many can you get?",
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમે રમો →" : "Play now →",
+      cta: gu ? "તમે પણ અહીં રમો" : "Can you beat me? Play at",
       url: `${window.location.host}/${lang}/play?ref=${refCode(p)}`,
       accent: "#9cc5a1",
       map: {

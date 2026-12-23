@@ -54,7 +54,7 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
       lines,
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમારું બિંગો ભરો →" : "Fill your bingo →",
+      cta: gu ? "તમારું બિંગો અહીં ભરો" : "Fill your own bingo at",
       url: linkFor(p).replace(/^https?:\/\//, ""),
     });
     setBlob(b);

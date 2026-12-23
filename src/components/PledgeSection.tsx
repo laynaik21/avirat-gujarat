@@ -32,7 +32,7 @@ export default function PledgeSection({ lang }: { lang: Lang }) {
       bigLabel: pledgeText[lang],
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
-      cta: gu ? "તમે પણ સંકલ્પ લો →" : "Take the pledge too →",
+      cta: gu ? "તમે પણ અહીં સંકલ્પ લો" : "Take the pledge too at",
       url: `${window.location.host}/${lang}/pledge?ref=${refCode(p)}`,
       accent: "#F2B65A",
     });
