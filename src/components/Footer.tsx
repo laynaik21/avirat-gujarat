@@ -6,6 +6,8 @@ export default function Footer({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   return (
     <footer className="site-footer">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/craft/jali.webp" alt="" aria-hidden="true" className="footer-jali" loading="lazy" />
       <div className="band" style={{ height: 8 }} aria-hidden="true" />
       <div className="wrap footer-grid">
         <div className="stack" style={{ maxWidth: 380 }}>

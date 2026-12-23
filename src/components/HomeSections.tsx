@@ -4,6 +4,10 @@ import { type Lang, tr } from "@/lib/i18n";
 import { budgetGrowth, getPillar, gsdp, pillars, pulse } from "@/content/pillars";
 import { leaders } from "@/content/leaders";
 
+export function Paint({ src, w, h, className = "sec-art drift", alt = "" }: { src: string; w: number; h: number; className?: string; alt?: string }) {
+  return <Image src={src} width={w} height={h} alt={alt} aria-hidden={alt ? undefined : true} sizes="(max-width: 900px) 92vw, 540px" className={`paint ${className}`} />;
+}
+
 export function Hero({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   return (
@@ -34,7 +38,7 @@ export function Hero({ lang }: { lang: Lang }) {
 
 export function Pulse({ lang }: { lang: Lang }) {
   return (
-    <section className="pulse" aria-label={lang === "gu" ? "મુખ્ય આંકડા" : "Key numbers"}>
+    <section className="pulse weave" aria-label={lang === "gu" ? "મુખ્ય આંકડા" : "Key numbers"}>
       <div className="wrap pulse-grid">
         {pulse.map((s) => (
           <div key={s.label.en} className="pulse-item">
@@ -50,7 +54,8 @@ export function Pulse({ lang }: { lang: Lang }) {
 export function PillarCards({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   return (
-    <section id="pillars" className="section">
+    <section id="pillars" className="section has-art">
+      <Paint src="/images/craft/mahatma-mandir.webp" w={1200} h={600} />
       <div className="wrap stack-lg">
         <div className="row-between">
           <div className="stack" style={{ maxWidth: 640 }}>
@@ -80,19 +85,23 @@ export function PillarCards({ lang }: { lang: Lang }) {
   );
 }
 
-function PillarHead({ lang, slug, eyebrowColor }: { lang: Lang; slug: string; eyebrowColor?: string }) {
+function PillarHead({ lang, slug, eyebrowColor, linkBelow }: { lang: Lang; slug: string; eyebrowColor?: string; linkBelow?: boolean }) {
   const p = getPillar(slug)!;
   const gu = lang === "gu";
+  const link = (
+    <Link href={`/${lang}/pillars/${p.slug}`} style={{ fontWeight: 700, color: eyebrowColor ?? p.colorText }}>
+      {gu ? `${tr(p.short, lang)}નાં બધાં ક્ષેત્રો જુઓ →` : `All ${tr(p.short, lang).toLowerCase()} sectors →`}
+    </Link>
+  );
   return (
     <div className="row-between">
       <div className="stack" style={{ maxWidth: 680 }}>
         <span className="eyebrow" style={{ color: eyebrowColor ?? p.colorText }}>{gu ? "સ્તંભ" : "Pillar"} {p.number}</span>
         <h2 className="h2">{tr(p.title, lang)}</h2>
         <p className="lead">{tr(p.tagline, lang)}</p>
+        {linkBelow && link}
       </div>
-      <Link href={`/${lang}/pillars/${p.slug}`} style={{ fontWeight: 700, color: eyebrowColor ?? p.colorText }}>
-        {gu ? `${tr(p.short, lang)}નાં બધાં ક્ષેત્રો જુઓ →` : `All ${tr(p.short, lang).toLowerCase()} sectors →`}
-      </Link>
+      {!linkBelow && link}
     </div>
   );
 }
@@ -156,9 +165,11 @@ export function GrowthSection({ lang }: { lang: Lang }) {
     [gu ? "ઔદ્યોગિક ઉત્પાદન" : "Industrial output", "+129%", gu ? "મૂલ્યવર્ધન: દર વર્ષે રાજ્યોમાં સૌથી વધુ" : "Value-added growth: highest of all states each year"],
   ];
   return (
-    <section id="growth" className="section" style={{ background: "var(--card)", borderTop: "6px solid var(--saffron)" }}>
+    <section id="growth" className="section has-art" style={{ background: "var(--card)", borderTop: "6px solid var(--saffron)" }}>
+      <Paint src="/images/craft/atal-bridge.webp" w={1200} h={600} />
+      <Image src="/images/craft/dupatta.webp" width={1200} height={800} alt="" aria-hidden sizes="380px" className="dupatta" />
       <div className="wrap stack-lg" style={{ gap: 48 }}>
-        <PillarHead lang={lang} slug="growth" />
+        <PillarHead lang={lang} slug="growth" linkBelow />
         <div style={{ display: "flex", flexWrap: "wrap", gap: 32 }}>
           <div style={{ flex: "1 1 460px", minWidth: 0 }}><GsdpChart lang={lang} /></div>
           <div className="grid" style={{ flex: "1 1 420px", minWidth: 0, gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 14 }}>
@@ -176,11 +187,12 @@ export function GrowthSection({ lang }: { lang: Lang }) {
 export function WelfareSection({ lang }: { lang: Lang }) {
   const p = getPillar("welfare")!;
   return (
-    <section id="welfare" className="section" style={{ background: "var(--sand)", borderTop: "6px solid var(--terracotta)" }}>
+    <section id="welfare" className="section has-art with-warli" style={{ background: "var(--sand)", borderTop: "6px solid var(--terracotta)" }}>
       <div className="wrap stack-lg">
         <PillarHead lang={lang} slug="welfare" />
         <GroupCards lang={lang} groups={p.groups} />
       </div>
+      <div className="warli-strip" role="img" aria-label={lang === "gu" ? "વારલી ચિત્ર: ખેતી, નળથી પાણી, શાળા, સૌર ઊર્જા, દૂધ મંડળી અને ગરબો" : "Warli painting: farming, tap water, school, solar power, milk co-operative and a dance circle"} />
     </section>
   );
 }
@@ -238,7 +250,7 @@ export function FutureSection({ lang }: { lang: Lang }) {
 export function GovernanceSection({ lang }: { lang: Lang }) {
   const p = getPillar("governance")!;
   return (
-    <section id="governance" className="section maroon">
+    <section id="governance" className="section maroon weave">
       <div className="wrap stack-lg">
         <PillarHead lang={lang} slug="governance" eyebrowColor="#ffd08a" />
         <div className="grid cols-auto-220">
@@ -340,7 +352,8 @@ export function StoryAndProof({ lang }: { lang: Lang }) {
 export function Leadership({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   return (
-    <section className="section" style={{ background: "var(--card)" }}>
+    <section className="section has-art" style={{ background: "var(--card)" }}>
+      <Paint src="/images/craft/statue-of-unity.webp" w={1200} h={509} />
       <div className="wrap stack-lg">
         <div className="stack" style={{ maxWidth: 680 }}>
           <span className="eyebrow">{gu ? "નેતૃત્વનો સંદેશ" : "Message from the leadership"}</span>

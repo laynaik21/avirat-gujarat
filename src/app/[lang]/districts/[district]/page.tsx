@@ -49,6 +49,13 @@ const STATUS = {
   planned: { gu: "આયોજનમાં", en: "Planned", bg: "var(--maroon)" },
 };
 
+/** Painted headers on paper for districts with a craft artwork; the rest keep their photo. */
+const CRAFT_HERO: Record<string, { scene?: string; medallion?: string; art?: string; h?: number; alt: { gu: string; en: string } }> = {
+  kutch: { scene: "/images/craft/kutch.webp", medallion: "/images/craft/kutch-medallion.webp", alt: { gu: "કચ્છનું ચિત્ર: ભૂંગા, શણગારેલું ઊંટ અને સફેદ રણ", en: "Painting of Kutch: a bhunga, a decorated camel and the white Rann" } },
+  patan: { art: "/images/craft/rani-ki-vav.webp", alt: { gu: "રાણકી વાવનું જળરંગ ચિત્ર", en: "Watercolour of Rani ki Vav" } },
+  vadodara: { art: "/images/craft/laxmi-vilas.webp", h: 450, alt: { gu: "લક્ષ્મી વિલાસ પેલેસનું જળરંગ ચિત્ર", en: "Watercolour of Laxmi Vilas Palace" } },
+};
+
 export default async function DistrictPage({ params }: { params: Promise<{ lang: string; district: string }> }) {
   const { lang, district } = await params;
   const d = getDistrict(district);
@@ -75,11 +82,24 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
     ...(pg ? [["talukas", gu ? "તાલુકા" : "Talukas"] as [string, string], ["quiz", gu ? "ક્વિઝ" : "Quiz"] as [string, string]] : []),
   ];
 
+  const craft = CRAFT_HERO[d.slug];
+  const ink = craft ? "var(--ink-2)" : "var(--on-dark-2)";
   return (
     <>
-      <section className="hero" style={{ minHeight: 600 }}>
-        <Image src={img} alt={alt} fill priority sizes="100vw" className="hero-img" />
-        <div className="hero-shade" aria-hidden="true" />
+      <section className={`hero${craft ? " craft" : ""}`} style={{ minHeight: 600 }}>
+        {craft?.scene ? (
+          <>
+            <div className="craft-scene" role="img" aria-label={craft.alt[L]} style={{ backgroundImage: `url(${craft.scene})` }} />
+            {craft.medallion && <Image src={craft.medallion} width={240} height={520} alt="" aria-hidden sizes="84px" className="craft-medallion" />}
+          </>
+        ) : craft?.art ? (
+          <Image src={craft.art} width={1200} height={craft.h ?? 600} alt={craft.alt[L]} priority sizes="(max-width: 900px) 90vw, 640px" className="craft-art" />
+        ) : (
+          <>
+            <Image src={img} alt={alt} fill priority sizes="100vw" className="hero-img" />
+            <div className="hero-shade" aria-hidden="true" />
+          </>
+        )}
         <div className="wrap hero-inner">
           <div className="hero-copy">
             <nav aria-label="Breadcrumb" className="breadcrumb">
@@ -90,19 +110,21 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
             {pg && (
               <div style={{ display: "flex", flexWrap: "wrap", rowGap: 16, marginLeft: -22 }}>
                 {pg.facts.map((f) => (
-                  <div key={f.label.en} style={{ display: "flex", flexDirection: "column", gap: 4, padding: "0 22px", borderLeft: "2px solid rgba(255,255,255,0.35)" }}>
+                  <div key={f.label.en} style={{ display: "flex", flexDirection: "column", gap: 4, padding: "0 22px", borderLeft: craft ? "2px solid var(--line-2)" : "2px solid rgba(255,255,255,0.35)" }}>
                     <span className="num" style={{ fontSize: 26, lineHeight: 1.1 }}>{tr(f.value, L)}</span>
-                    <span style={{ fontSize: 13, color: "var(--on-dark-2)" }}>{tr(f.label, L)}</span>
+                    <span style={{ fontSize: 13, color: ink }}>{tr(f.label, L)}</span>
                   </div>
                 ))}
               </div>
             )}
             <div><HomeButton slug={d.slug} lang={L} name={name} /></div>
           </div>
-          <div style={{ flex: "0 0 230px", background: "rgba(250,243,230,0.14)", border: "1px solid rgba(255,255,255,0.25)", borderRadius: 18, padding: 16 }}>
+          {!craft?.art && (
+          <div className={craft ? "craft-loc" : undefined} style={{ flex: "0 0 230px", alignSelf: craft ? "flex-start" : undefined, background: craft ? "rgba(255,252,246,0.7)" : "rgba(250,243,230,0.14)", border: craft ? "1px solid var(--line-2)" : "1px solid rgba(255,255,255,0.25)", borderRadius: 18, padding: 16, position: "relative" }}>
             <Locator slug={d.slug} label={gu ? `ગુજરાતમાં ${d.name.gu}` : `${d.name.en} in Gujarat`} />
-            <p className="small" style={{ textAlign: "center", margin: "8px 0 0", color: "var(--on-dark-2)" }}>{gu ? `ગુજરાતમાં ${d.name.gu}` : `${d.name.en} in Gujarat`}</p>
+            <p className="small" style={{ textAlign: "center", margin: "8px 0 0", color: ink }}>{gu ? `ગુજરાતમાં ${d.name.gu}` : `${d.name.en} in Gujarat`}</p>
           </div>
+          )}
         </div>
       </section>
 

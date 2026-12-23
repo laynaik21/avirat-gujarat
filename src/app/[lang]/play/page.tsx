@@ -19,7 +19,9 @@ export default async function PlayPage({ params }: { params: Promise<{ lang: str
   const gu = lang === "gu";
   return (
     <>
-      <section className="section-tight" style={{ background: "var(--ink)", color: "#fff" }}>
+      <section className="section-tight mela">
+        <div className="mela-canopy" aria-hidden="true" />
+        <div className="mela-glow" aria-hidden="true" />
         <div className="wrap stack" style={{ gap: 14 }}>
           <span className="eyebrow" style={{ color: "var(--gold-soft)" }}>{gu ? "ગમ્મત સાથે ગુજરાત" : "Gujarat, with fun"}</span>
           <h1 className="h1" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>{gu ? "રમો, ઓળખો, શેર કરો" : "Play, learn, share"}</h1>

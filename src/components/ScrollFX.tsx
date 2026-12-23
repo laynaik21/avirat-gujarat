@@ -20,6 +20,7 @@ const TARGETS = [
   "main .pp-page",
   "main .state-strip",
   "main .chip",
+  "main .paint",
 ].join(",");
 
 function countUp(el: HTMLElement) {
@@ -103,6 +104,29 @@ export default function ScrollFX() {
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", on);
     };
+  }, [path]);
+
+  // paintings drift a little slower than the page, so the paper feels layered
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".drift"));
+    if (!els.length) return;
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const vh = window.innerHeight;
+        for (const el of els) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          const off = (r.top + r.height / 2 - vh / 2) * -0.08;
+          el.style.setProperty("--py", `${Math.max(-40, Math.min(40, off)).toFixed(1)}px`);
+        }
+      });
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
   }, [path]);
 
   return <div id="scroll-bar" className="scroll-bar" aria-hidden="true" />;
