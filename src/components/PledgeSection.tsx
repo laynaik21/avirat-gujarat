@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Cluster } from "@/components/Craft";
 import type { Lang } from "@/lib/i18n";
 import { getDistrict } from "@/content/districts";
 import { refCode, useProfile, type Profile } from "@/lib/profile";
@@ -40,7 +41,8 @@ export default function PledgeSection({ lang }: { lang: Lang }) {
   }
 
   return (
-    <section id="pledge" className="section" style={{ background: "var(--sand)" }}>
+    <section id="pledge" className="section has-cluster" style={{ background: "var(--sand)" }}>
+      <div className="cluster-wrap"><Cluster /></div>
       <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 48, alignItems: "center" }}>
         <div className="dark-tile" style={{ flex: "1 1 380px", padding: 36, gap: 14, borderRadius: 22 }}>
           <span style={{ fontSize: 15, color: "var(--on-dark-2)" }}>{gu ? "અત્યાર સુધી સંકલ્પ લીધો" : "Pledges so far"}</span>

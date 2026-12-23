@@ -65,3 +65,27 @@ function pick(s: string) {
   for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
   return (h % 5) + 1;
 }
+
+const ORN = { m: "/images/craft/orn-medallion.webp", t: "/images/craft/orn-teardrop.webp", k: "/images/craft/orn-kandil.webp" } as const;
+const CLUSTER: { o: keyof typeof ORN; x: number; h: number; t: number }[] = [
+  { o: "m", x: 4, h: 250, t: -40 },
+  { o: "t", x: 18, h: 230, t: -110 },
+  { o: "k", x: 33, h: 200, t: -30 },
+  { o: "m", x: 48, h: 175, t: -120 },
+  { o: "t", x: 62, h: 260, t: -20 },
+  { o: "k", x: 78, h: 165, t: -95 },
+  { o: "m", x: 93, h: 215, t: -60 },
+];
+
+/** A cluster of Gujarati ornaments at different heights, hanging from a section's top edge. */
+export function Cluster() {
+  return (
+    <div className="cluster" aria-hidden="true">
+      {CLUSTER.map((c, i) => (
+        <span key={i} className={`cluster-orn${c.o === "k" ? " is-kandil" : ""}`} data-swing data-max="11" style={{ left: `${c.x}%`, top: c.t, ["--h" as string]: `${c.h}px` }}>
+          <img src={ORN[c.o]} alt="" loading="lazy" draggable={false} />
+        </span>
+      ))}
+    </div>
+  );
+}
