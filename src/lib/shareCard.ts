@@ -228,12 +228,13 @@ export async function drawShareCard(c: CardInput): Promise<Blob> {
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
 }
 
-export async function shareBlob(blob: Blob, text: string, filename = "avirat-gujarat.png") {
-  const file = new File([blob], filename, { type: "image/png" });
+export async function shareBlob(blob: Blob | Blob[], text: string, filename = "avirat-gujarat.png") {
+  const list = Array.isArray(blob) ? blob : [blob];
+  const files = list.map((b, i) => new File([b], i ? filename.replace(".png", `-${i + 1}.png`) : filename, { type: "image/png" }));
   const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-  if (nav.canShare?.({ files: [file] })) {
+  if (nav.canShare?.({ files })) {
     try {
-      await nav.share({ files: [file], text });
+      await nav.share({ files, text });
       return "shared";
     } catch {
       return "cancelled";
@@ -566,6 +567,152 @@ export async function drawPassportCard(c: PassportCardInput): Promise<Blob> {
   ctx.fillStyle = "#D9C9B4";
   ctx.font = `500 30px ${body}`;
   ctx.fillText(c.url, W / 2, H - 92);
+  ctx.textAlign = "left";
+
+  return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
+}
+
+type PassportMapCardInput = {
+  eyebrow: string;
+  title: string;
+  count: string;
+  countLabel: string;
+  map: { w: number; h: number; shapes: { d: string; cx: number; cy: number; fill?: string; home?: boolean; label?: string }[]; pins: { x: number; y: number; fill?: string; home?: boolean; ring: string; label?: string }[] };
+  legend: { label: string; ink: string }[];
+  name: string;
+  district: string;
+  cta: string;
+  url: string;
+};
+
+/** Page two of the passport story card: the player's Gujarat map with stamped districts inked in. */
+export async function drawPassportMapCard(c: PassportMapCardInput): Promise<Blob> {
+  await document.fonts.ready;
+  const head = fontVar("--font-anek", "sans-serif");
+  const body = fontVar("--font-hind", "sans-serif");
+  const W = 1080, H = 1920;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+
+  ctx.fillStyle = "#4A1822";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(242,182,90,0.55)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(40, 40, W - 80, H - 80);
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(54, 54, W - 108, H - 108);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#F2B65A";
+  ctx.font = `600 34px ${body}`;
+  ctx.fillText(c.eyebrow, W / 2, 150);
+  ctx.font = `800 70px ${head}`;
+  ctx.fillText(c.title, W / 2, 240);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `800 96px ${head}`;
+  ctx.fillText(c.count, W / 2, 360);
+  ctx.fillStyle = "#F3E7D3";
+  ctx.font = `500 38px ${body}`;
+  ctx.fillText(c.countLabel, W / 2, 420);
+
+  // cream page holding the map
+  const px = 80, py = 470, pw = W - 160, ph = 980;
+  ctx.fillStyle = "#FAF3E6";
+  ctx.beginPath();
+  ctx.roundRect(px, py, pw, ph, 26);
+  ctx.fill();
+  const m = c.map;
+  const bx = px + 16, by = py + 20, bw = pw - 32, bh = ph - 150;
+  const k = Math.min(bw / m.w, bh / m.h);
+  const ox = bx + (bw - m.w * k) / 2, oy = by + (bh - m.h * k) / 2;
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.scale(k, k);
+  ctx.lineJoin = "round";
+  for (const sh of m.shapes) {
+    const path = new Path2D(sh.d);
+    ctx.fillStyle = sh.fill || "#EADFCB";
+    ctx.fill(path);
+    ctx.strokeStyle = "#FAF3E6";
+    ctx.lineWidth = 2.5;
+    ctx.stroke(path);
+  }
+  for (const sh of m.shapes.filter((x) => x.home)) {
+    ctx.strokeStyle = "#E8900C";
+    ctx.lineWidth = 6;
+    ctx.stroke(new Path2D(sh.d));
+  }
+  for (const p of m.pins) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 17, 0, Math.PI * 2);
+    ctx.fillStyle = p.fill || "#FAF3E6";
+    ctx.fill();
+    ctx.strokeStyle = p.home ? "#E8900C" : p.ring;
+    ctx.lineWidth = p.home ? 6 : 3.5;
+    ctx.stroke();
+  }
+  ctx.restore();
+  // ticks and names on stamped districts, drawn at card scale so they stay readable
+  ctx.textAlign = "center";
+  const marks = [...m.shapes.map((sh) => ({ x: sh.cx, y: sh.cy, label: sh.label })), ...m.pins.map((p) => ({ x: p.x, y: p.y, label: p.label }))];
+  for (const mk of marks) {
+    if (!mk.label) continue;
+    const x = ox + mk.x * k, y = oy + mk.y * k;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 30px ${head}`;
+    ctx.fillText("✓", x, y + 4);
+    ctx.font = `700 20px ${body}`;
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "rgba(42,27,18,0.75)";
+    ctx.strokeText(mk.label, x, y + 30);
+    ctx.fillText(mk.label, x, y + 30);
+  }
+  // region legend along the foot of the page
+  ctx.font = `600 26px ${body}`;
+  const items = c.legend.map((l) => ({ ...l, w: ctx.measureText(l.label).width + 44 }));
+  const rows: (typeof items)[] = [[]];
+  let rw = 0;
+  for (const it of items) {
+    if (rw + it.w > pw - 60 && rows[rows.length - 1].length) { rows.push([]); rw = 0; }
+    rows[rows.length - 1].push(it);
+    rw += it.w + 22;
+  }
+  ctx.textAlign = "left";
+  rows.forEach((row, ri) => {
+    const total = row.reduce((a, b) => a + b.w, 0) + (row.length - 1) * 22;
+    let lx = W / 2 - total / 2;
+    const ly = py + ph - 40 - (rows.length - 1 - ri) * 42;
+    for (const it of row) {
+      ctx.fillStyle = it.ink;
+      ctx.beginPath();
+      ctx.arc(lx + 12, ly - 9, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#43271a";
+      ctx.fillText(it.label, lx + 32, ly);
+      lx += it.w + 22;
+    }
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = `800 54px ${head}`;
+  ctx.fillText(c.name, W / 2, py + ph + 85);
+  ctx.fillStyle = "#D9C9B4";
+  ctx.font = `500 38px ${body}`;
+  ctx.fillText(c.district, W / 2, py + ph + 138);
+
+  ctx.fillStyle = "#E8900C";
+  ctx.beginPath();
+  ctx.roundRect(90, H - 290, 900, 140, 70);
+  ctx.fill();
+  ctx.fillStyle = "#2A1B12";
+  ctx.font = `800 52px ${head}`;
+  ctx.fillText(c.cta, W / 2, H - 202);
+  ctx.fillStyle = "#D9C9B4";
+  ctx.font = `500 32px ${body}`;
+  ctx.fillText(c.url, W / 2, H - 80);
   ctx.textAlign = "left";
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));

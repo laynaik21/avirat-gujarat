@@ -7,7 +7,7 @@ import { districts, getDistrict, gujaratMap, mapPins, districtHighlights, type R
 import { districtPages } from "@/content/districtPages";
 import { MILESTONES, REGION_INK, REGION_SET, TOTAL, fmtDate, nextMilestone, stampImage, titleFor, useHome, useStamps } from "@/lib/passport";
 import { getProfile, refCode, submit, useProfile, type Profile } from "@/lib/profile";
-import { drawPassportCard } from "@/lib/shareCard";
+import { drawPassportCard, drawPassportMapCard } from "@/lib/shareCard";
 import Stamp from "./Stamp";
 import Confetti from "./Confetti";
 import RegisterSheet from "./RegisterSheet";
@@ -119,6 +119,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const [blob, setBlob] = useState<Blob | null>(null);
+  const [mapBlob, setMapBlob] = useState<Blob | null>(null);
   const [party, setParty] = useState(false);
 
   const count = stamps.list.length;
@@ -167,7 +168,34 @@ export default function PassportGame({ lang }: { lang: Lang }) {
       cta: gu ? "તમારો પાસપોર્ટ ભરો →" : "Fill your passport →",
       url: linkFor(p).replace(/^https?:\/\//, ""),
     });
+    const home2 = home || p.district;
+    const m = await drawPassportMapCard({
+      eyebrow: gu ? "અવિરત ગુજરાત · પાનું 2" : "Avirat Gujarat · Page 2",
+      title: gu ? "નકશા પર મારો પાસપોર્ટ" : "My passport on the map",
+      count: `${count}/${TOTAL}`,
+      countLabel: gu ? "જિલ્લાના સ્ટેમ્પ" : "district stamps",
+      map: {
+        w: gujaratMap.w,
+        h: gujaratMap.h,
+        shapes: gujaratMap.shapes.map((sh) => {
+          const d = getDistrict(sh.slug);
+          const on = stamps.has(sh.slug) && !!d;
+          return { d: sh.d, cx: sh.cx, cy: sh.cy, fill: on ? REGION_INK[d!.region] : undefined, home: home2 === sh.slug, label: on ? d!.name[lang] : undefined };
+        }),
+        pins: Object.entries(mapPins).map(([slug, pt]) => {
+          const d = getDistrict(slug)!;
+          const on = stamps.has(slug);
+          return { x: pt.x, y: pt.y, fill: on ? REGION_INK[d.region] : undefined, ring: REGION_INK[d.region], home: home2 === slug, label: on ? d.name[lang] : undefined };
+        }),
+      },
+      legend: REGION_ORDER.map((r) => ({ label: REGION_SET[r][lang], ink: REGION_INK[r] })),
+      name: p.name,
+      district: getDistrict(p.district)?.name[lang] ?? "",
+      cta: gu ? "તમારો પાસપોર્ટ ભરો →" : "Fill your passport →",
+      url: linkFor(p).replace(/^https?:\/\//, ""),
+    });
     setBlob(b);
+    setMapBlob(m);
   }
   const data = () => ({ score: count, of: TOTAL, stamps: stamps.list, title: title?.title.en ?? "" });
   async function onShare() {
@@ -275,7 +303,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
           </div>
         </RegisterSheet>
       )}
-      {blob && profile && <ShareModal lang={lang} blob={blob} text={shareText} link={linkFor(profile)} onClose={() => setBlob(null)} />}
+      {blob && profile && <ShareModal lang={lang} blob={blob} extra={mapBlob ?? undefined} text={shareText} link={linkFor(profile)} onClose={() => setBlob(null)} />}
     </div>
   );
 }
