@@ -491,3 +491,11 @@ button { font: inherit; }
 .gp-pill:active, .gp-x:active { transform: scale(0.96); }
 .gp-pill:focus-visible, .gp-x:focus-visible, .gp-link:focus-visible { outline: 2px solid #ffc46b; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .gp-card.is-leaving, .gp-pill-wrap.is-leaving { animation: gpFade 0.18s linear forwards; } @keyframes gpFade { to { opacity: 0; } } }
+.gp-suffix { margin-left: -5px; }
+.gp-bob { animation: gpBob 3.2s ease-in-out infinite; }
+@keyframes gpBob { 50% { transform: translateY(-2px); } }
+.gp-bar { position: relative; height: 18px; margin-top: 2px; }
+.gp-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 2px; background: rgba(255, 248, 236, 0.14); }
+.gp-bar i { position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #f0a020, #ffc46b); transform-origin: left; transition: transform 0.25s linear; }
+.gp-bar span { position: absolute; right: 0; top: 7px; font-size: 11px; color: rgba(255, 248, 236, 0.6); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .gp-bob { animation: none; } }
