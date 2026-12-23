@@ -702,3 +702,48 @@ export async function drawPassportMapCard(c: PassportMapCardInput): Promise<Blob
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
 }
+
+/** Joins two story pages into one open-passport picture: a cover edge, both pages, and a shaded spine between them. */
+export async function mergeSpread(left: Blob, right: Blob): Promise<Blob> {
+  const [a, b] = await Promise.all([left, right].map((bl) => createImageBitmap(bl)));
+  const pad = 46, gap = 0;
+  const W = a.width + b.width + gap + pad * 2, H = Math.max(a.height, b.height) + pad * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+  // the passport cover showing around the open pages
+  ctx.fillStyle = "#2E0E15";
+  ctx.beginPath();
+  ctx.roundRect(0, 0, W, H, 48);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(242,182,90,0.45)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(14, 14, W - 28, H - 28, 38);
+  ctx.stroke();
+  // pages, each lifting slightly off the cover
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.5)";
+  ctx.shadowBlur = 30;
+  ctx.drawImage(a, pad, pad);
+  ctx.drawImage(b, pad + a.width + gap, pad);
+  ctx.restore();
+  // spine: dark in the fold, a soft highlight either side
+  const sx = pad + a.width;
+  const g = ctx.createLinearGradient(sx - 70, 0, sx + 70, 0);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(0.42, "rgba(0,0,0,0.28)");
+  g.addColorStop(0.5, "rgba(0,0,0,0.55)");
+  g.addColorStop(0.58, "rgba(0,0,0,0.28)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(sx - 70, pad, 140, H - pad * 2);
+  ctx.strokeStyle = "rgba(242,182,90,0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(sx, pad);
+  ctx.lineTo(sx, H - pad);
+  ctx.stroke();
+  return new Promise((resolve) => canvas.toBlob((bl) => resolve(bl!), "image/png"));
+}

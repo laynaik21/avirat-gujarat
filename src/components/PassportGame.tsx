@@ -7,7 +7,7 @@ import { districts, getDistrict, gujaratMap, mapPins, districtHighlights, type R
 import { districtPages } from "@/content/districtPages";
 import { MILESTONES, REGION_INK, REGION_SET, TOTAL, fmtDate, nextMilestone, stampImage, titleFor, useHome, useStamps } from "@/lib/passport";
 import { getProfile, refCode, submit, useProfile, type Profile } from "@/lib/profile";
-import { drawPassportCard, drawPassportMapCard } from "@/lib/shareCard";
+import { drawPassportCard, drawPassportMapCard, mergeSpread } from "@/lib/shareCard";
 import Stamp from "./Stamp";
 import Confetti from "./Confetti";
 import RegisterSheet from "./RegisterSheet";
@@ -119,7 +119,6 @@ export default function PassportGame({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const [blob, setBlob] = useState<Blob | null>(null);
-  const [mapBlob, setMapBlob] = useState<Blob | null>(null);
   const [party, setParty] = useState(false);
 
   const count = stamps.list.length;
@@ -194,8 +193,8 @@ export default function PassportGame({ lang }: { lang: Lang }) {
       cta: gu ? "તમારો પાસપોર્ટ અહીં ભરો" : "Fill your own passport at",
       url: linkFor(p).replace(/^https?:\/\//, ""),
     });
-    setBlob(b);
-    setMapBlob(m);
+    // one picture, like an open passport, rather than two separate images
+    setBlob(await mergeSpread(b, m));
   }
   const data = () => ({ score: count, of: TOTAL, stamps: stamps.list, title: title?.title.en ?? "" });
   async function onShare() {
@@ -303,7 +302,7 @@ export default function PassportGame({ lang }: { lang: Lang }) {
           </div>
         </RegisterSheet>
       )}
-      {blob && profile && <ShareModal lang={lang} blob={blob} extra={mapBlob ?? undefined} text={shareText} link={linkFor(profile)} onClose={() => setBlob(null)} />}
+      {blob && profile && <ShareModal lang={lang} blob={blob} text={shareText} link={linkFor(profile)} onClose={() => setBlob(null)} />}
     </div>
   );
 }
