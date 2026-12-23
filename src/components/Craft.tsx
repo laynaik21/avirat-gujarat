@@ -8,8 +8,8 @@ import type { ReactNode } from "react";
  */
 
 const DROPS = {
-  bead: { src: "/images/craft/drop-bead.webp", lens: [1, 0.82, 0.92, 0.76] },
-  patola: { src: "/images/craft/drop-patola.webp", lens: [1, 0.86, 0.94, 0.8] },
+  patola: { srcs: ["/images/craft/drop-patola.webp"], lens: [1, 0.86, 0.94, 0.8] },
+  mirror: { srcs: ["/images/craft/orn-teardrop.webp", "/images/craft/orn-medallion.webp"], lens: [1, 0.84, 0.94, 0.78] },
 } as const;
 
 export function Toran({ kind, count = 13 }: { kind: keyof typeof DROPS; count?: number }) {
@@ -19,7 +19,7 @@ export function Toran({ kind, count = 13 }: { kind: keyof typeof DROPS; count?: 
       <div className="toran-band" />
       {Array.from({ length: count }, (_, i) => (
         <span key={i} className="toran-drop" data-swing style={{ left: `${((i + 0.5) / count) * 100}%`, ["--len" as string]: d.lens[i % d.lens.length] }}>
-          <img src={d.src} alt="" loading="lazy" draggable={false} />
+          <img src={d.srcs[i % d.srcs.length]} alt="" loading="lazy" draggable={false} />
         </span>
       ))}
     </div>

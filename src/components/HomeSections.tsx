@@ -250,7 +250,7 @@ export function GovernanceSection({ lang }: { lang: Lang }) {
   const p = getPillar("governance")!;
   return (
     <section id="governance" className="section maroon weave has-toran">
-      <Toran kind="bead" count={11} />
+      <Toran kind="mirror" count={9} />
       <div className="wrap stack-lg">
         <PillarHead lang={lang} slug="governance" eyebrowColor="#ffd08a" />
         <div className="grid cols-auto-220">
@@ -353,7 +353,7 @@ export function Leadership({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   return (
     <section className="section has-toran" style={{ background: "var(--card)" }}>
-      <Toran kind="bead" />
+      <Toran kind="mirror" count={11} />
       <div className="wrap stack-lg">
         <div className="stack" style={{ maxWidth: 680 }}>
           <span className="eyebrow">{gu ? "નેતૃત્વનો સંદેશ" : "Message from the leadership"}</span>

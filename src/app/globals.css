@@ -631,10 +631,10 @@ main section[style*="var(--sand)"], main section[style*="var(--card)"] { backgro
 .has-toran { position: relative; padding-top: 196px !important; }
 .has-toran > .wrap { position: relative; z-index: 1; }
 .toran { position: absolute; left: 0; right: 0; top: 0; height: var(--band); pointer-events: none; z-index: 2; }
-.toran-bead { --band: 34px; --drop: 150px; }
+.toran-mirror { --band: 22px; --drop: 140px; }
 .toran-patola { --band: 26px; --drop: 120px; }
 .toran-band { position: absolute; inset: 0; background-repeat: repeat-x; background-position: 0 0; background-size: auto 100%; filter: drop-shadow(0 3px 4px rgba(42, 27, 18, 0.15)); }
-.toran-bead .toran-band { background-image: url(/images/craft/band-bead.webp); }
+.toran-mirror .toran-band { background-image: url(/images/craft/band-patola.webp); }
 .toran-patola .toran-band { background-image: url(/images/craft/band-patola.webp); }
 .toran-drop { position: absolute; top: calc(var(--band) - 6px); transform-origin: 50% 0; transform: translateX(-50%) rotate(var(--r, 0deg)); will-change: transform; }
 .toran-drop img { display: block; height: calc(var(--drop) * var(--len, 1)); width: auto; filter: drop-shadow(0 6px 6px rgba(42, 27, 18, 0.18)); }
@@ -644,7 +644,7 @@ main section[style*="var(--sand)"], main section[style*="var(--card)"] { backgro
 @keyframes breeze { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
 @media (max-width: 900px) {
   .has-toran { padding-top: 150px !important; }
-  .toran-bead { --band: 26px; --drop: 96px; }
+  .toran-mirror { --band: 18px; --drop: 96px; }
   .toran-patola { --band: 20px; --drop: 88px; }
   .toran-drop:nth-of-type(even) { display: none; }
 }
