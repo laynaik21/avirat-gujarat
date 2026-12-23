@@ -150,8 +150,8 @@ export const SPECIAL = {
 };
 
 export const SOURCE: T = {
-  gu: "ગુજરાત બજેટ 2026-27, વિભાગવાર જોગવાઈ · 4-વર્ષ પુસ્તિકા · CMO ચાર વર્ષના ડેટા પોઇન્ટ્સ",
-  en: "Gujarat Budget 2026-27, department-wise provisions · 4-year booklet · CMO four-year data points",
+  gu: "ગુજરાત બજેટ 2026-27, વિભાગવાર જોગવાઈ · નાણાં વિભાગ, ગુજરાત સરકાર",
+  en: "Gujarat Budget 2026-27, department-wise provisions · Finance Department, Govt of Gujarat",
 };
 
 /** ₹ crore from a share of the player's money. */

@@ -1,7 +1,7 @@
 import type { T } from "@/lib/i18n";
 
 /**
- * All figures below come from the "4 વર્ષ અગ્રેસર ગુજરાતનાં અવિરત વિકાસનાં" booklet.
+ * Figures below are from official Government of Gujarat and Government of India sources.
  * Text in [square brackets] is a placeholder still to be filled by the content team.
  */
 
@@ -104,7 +104,7 @@ export const pillars: Pillar[] = [
     ],
     sectors: [
       { title: { gu: "ગરીબ કલ્યાણ", en: "The poor" }, desc: { gu: "આવાસ, અનાજ, શ્રમિકો.", en: "Homes, food grain, workers." }, stat: { gu: "75.60 લાખ પરિવારોને મફત અનાજ", en: "Free grain for 75.60 lakh families" }, image: "/images/topics/homes.jpg", alt: "A family outside their new pucca home" },
-      { title: { gu: "અન્નદાતા", en: "Farmers" }, desc: { gu: "ટેકાના ભાવ, સિંચાઈ, બજાર.", en: "MSP, irrigation, markets." }, stat: { gu: "16.88 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.88 lakh farmers on micro-irrigation" }, image: "/images/topics/farmers.jpg", alt: "Farmers in a green field" },
+      { title: { gu: "અન્નદાતા", en: "Farmers" }, desc: { gu: "ટેકાના ભાવ, સિંચાઈ, બજાર.", en: "MSP, irrigation, markets." }, stat: { gu: "16.28 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.28 lakh farmers on micro-irrigation" }, image: "/images/topics/farmers.jpg", alt: "Farmers in a green field" },
       { title: { gu: "સશક્ત નારી", en: "Women" }, desc: { gu: "દીકરીઓ, માતૃશક્તિ, સુરક્ષા.", en: "Daughters, mothers, safety." }, stat: { gu: "19 લાખ+ મહિલાઓને હેલ્પલાઇન સહયોગ", en: "19 lakh+ women helped by the helpline" }, image: "/images/topics/women.jpg", alt: "A mother with her child at home" },
       { title: { gu: "આરોગ્ય", en: "Health" }, desc: { gu: "આયુષ્માન કાર્ડ, હોસ્પિટલ, કવચ.", en: "Ayushman cards, hospitals, cover." }, stat: { gu: "3 કરોડ+ આયુષ્માન કાર્ડ", en: "3 crore+ Ayushman cards" }, image: "/images/topics/health.jpg", alt: "A patient with a nurse at a clinic" },
       { title: { gu: "આદિજાતિ કલ્યાણ", en: "Tribal welfare" }, desc: { gu: "આદિજાતિ વિસ્તારો માટે ખાસ યોજના.", en: "A special plan for tribal areas." }, stat: { gu: "₹2 લાખ કરોડ યોજના, 2026–30", en: "₹2 lakh cr plan, 2026–30" }, image: "/images/topics/tribal.jpg", alt: "A folk artist painting a village wall" },
@@ -124,7 +124,7 @@ export const pillars: Pillar[] = [
         { gu: "₹2 લાખ કરોડની જનજાતીય કલ્યાણ યોજના, 2026–30", en: "₹2 lakh cr tribal welfare plan, 2026–30" },
       ] },
       { title: { gu: "અન્નદાતા", en: "Farmers" }, tone: "#3E7B2E", big: { gu: "₹12,647 કરોડ", en: "₹12,647 cr" }, bigLabel: { gu: "ટેકાના ભાવે 17.41 લાખ મેટ્રિક ટન મગફળીની ખરીદી", en: "17.41 lakh MT of groundnut bought at MSP" }, points: [
-        { gu: "16.88 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર, 25.81 લાખ હેક્ટર", en: "16.88 lakh farmers on micro-irrigation, 25.81 lakh ha" },
+        { gu: "16.28 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર, 25.05 લાખ હેક્ટર", en: "16.28 lakh farmers on micro-irrigation, 25.05 lakh ha" },
         { gu: "ઈ-નામ પર 8,69,922 ખેડૂતો, 144 APMC", en: "8,69,922 farmers and 144 APMCs on e-NAM" },
         { gu: "પાક સંગ્રહ સહાય ₹75,000 થી ₹1,00,000", en: "Crop-storage aid raised from ₹75,000 to ₹1,00,000" },
         { gu: "ડાંગ: 100% પ્રાકૃતિક ખેતીવાળો પ્રથમ જિલ્લો", en: "Dang: the first 100% natural-farming district" },
@@ -151,11 +151,11 @@ export const pillars: Pillar[] = [
     short: { gu: "ભવિષ્ય માટે તૈયાર", en: "Future ready" },
     tagline: { gu: "સફળ યુવા, સમર્થ ગુજરાત.", en: "Successful youth, a capable Gujarat." },
     areas: { gu: "શિક્ષણ, યુવા અને રમતગમત, વન-પર્યાવરણ", en: "Education, youth and sports, forests and environment" },
-    cardStat: { gu: "1.86 કરોડ વિદ્યાર્થીઓને શિષ્યવૃત્તિ", en: "Scholarships for 1.86 crore students" },
+    cardStat: { gu: "96 લાખ+ વિદ્યાર્થીઓ માટે શિષ્યવૃત્તિ", en: "Scholarships for 96 lakh+ students" },
     image: "/images/atal.jpg",
     imageAlt: "Atal footbridge over the Sabarmati riverfront, Ahmedabad",
     heroStats: [
-      { value: { gu: "1.86 કરોડ", en: "1.86 crore" }, label: { gu: "વિદ્યાર્થીઓને ₹1,278 કરોડથી વધુ શિષ્યવૃત્તિ", en: "Students received ₹1,278 cr+ in scholarships" } },
+      { value: { gu: "96 લાખ+", en: "96 lakh+" }, label: { gu: "વિદ્યાર્થીઓ માટે ₹5,967 કરોડની શિષ્યવૃત્તિ, બજેટ 2026-27", en: "Students covered by ₹5,967 cr for scholarships, Budget 2026-27" } },
       { value: { gu: "3,97,415", en: "3,97,415" }, label: { gu: "વિદ્યાર્થીઓને ₹2,068.67 કરોડ — MYSY", en: "Students received ₹2,068.67 cr — MYSY" } },
       { value: { gu: "34", en: "34" }, label: { gu: "જિલ્લા રમત સંકુલ, 29 જિલ્લામાં કાર્યરત", en: "District sports complexes, working in 29 districts" } },
       { value: { gu: "1,100+", en: "1,100+" }, label: { gu: "ખેલાડીઓને રાજ્ય એવોર્ડ", en: "Athletes given state awards" } },

@@ -40,7 +40,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="wrap credits">
         {gu ? "ફોટો: " : "Photos: "}Unsplash — Hardik Joshi, Vivek Doshi, jaikishan patel, Romi Kalathiya, Divam Suthar, Samir Arora, Tanusree Mitra, Isha Ralhan, Salil, Karan Suthar, Kunj Patel, Akhil Pawar, Yash Gundaraniya, Axn photography, Hari Nandakumar, Priyansh Patidar, Kingsley Jebaraj.{" "}
-        {gu ? "બધા આંકડા: 4-વર્ષ પુસ્તિકા અને સત્તાવાર સ્ત્રોતો." : "All figures: the 4-year booklet and official sources."}
+        {gu ? "બધા આંકડા: સરકારી સ્ત્રોતો, દરેક આંકડા સાથે તેનો સ્ત્રોત." : "All figures: official government sources, named beside each number."}
       </div>
     </footer>
     </>

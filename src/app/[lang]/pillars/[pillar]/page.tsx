@@ -130,7 +130,7 @@ export default async function PillarPage({ params }: { params: Promise<{ lang: s
               <div className="stack" style={{ flex: "1 1 420px", gap: 18 }}>
                 <div className="stack" style={{ gap: 8 }}><div className="row-between"><b>1. {gu ? "ગુજરાત" : "Gujarat"}</b><b style={{ color: "var(--gold-soft)" }}>USD 110.6 bn</b></div><div style={{ height: 18, background: "var(--saffron)", borderRadius: 9 }} /></div>
                 <div className="stack" style={{ gap: 8 }}><div className="row-between"><span>2. {gu ? "મહારાષ્ટ્ર" : "Maharashtra"}</span><span>USD 70 bn</span></div><div style={{ height: 18, width: "63%", background: "#6e5c4f", borderRadius: 9 }} /></div>
-                <span className="src" style={{ color: "#bfae98" }}>{gu ? "સ્ત્રોત: 4-વર્ષ પુસ્તિકા" : "Source: 4-year booklet"}</span>
+                <span className="src" style={{ color: "#bfae98" }}>{gu ? "સ્ત્રોત: DGCI&S, વાણિજ્ય અને ઉદ્યોગ મંત્રાલય, FY2025-26" : "Source: DGCI&S, Ministry of Commerce & Industry, FY2025-26"}</span>
               </div>
             </div>
           </section>

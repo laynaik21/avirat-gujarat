@@ -13,7 +13,7 @@ type Slide = { src: string; place: T; line: T; href: string; move: Move };
 /** An edit, not a gallery: places of Gujarat cut with the people its schemes reach. */
 const SLIDES: Slide[] = [
   { src: "/images/hero.jpg", place: { gu: "મોઢેરા, મહેસાણા", en: "Modhera, Mehsana" }, line: { gu: "દેશનું પહેલું 24x7 સૌર ગામ", en: "India's first 24x7 solar village" }, href: "districts/mehsana", move: "push" },
-  { src: "/images/hero/farmers.jpg", place: { gu: "અન્નદાતા", en: "Our farmers" }, line: { gu: "16.88 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.88 lakh farmers on micro-irrigation" }, href: "pillars/welfare", move: "panR" },
+  { src: "/images/hero/farmers.jpg", place: { gu: "અન્નદાતા", en: "Our farmers" }, line: { gu: "16.28 લાખ ખેડૂતો માઇક્રો ઇરિગેશન પર", en: "16.28 lakh farmers on micro-irrigation" }, href: "pillars/welfare", move: "panR" },
   { src: "/images/d_narmada.jpg", place: { gu: "સ્ટેચ્યુ ઓફ યુનિટી, નર્મદા", en: "Statue of Unity, Narmada" }, line: { gu: "દુનિયાની સૌથી ઊંચી પ્રતિમા, 182 મીટર", en: "The world's tallest statue, 182 m" }, href: "districts/narmada", move: "rise" },
   { src: "/images/hero/meal.jpg", place: { gu: "શાળાએ જતાં બાળકો", en: "Children at school" }, line: { gu: "ભણતર અને પોષણ, સાથે સાથે", en: "Learning and nutrition, together" }, href: "pillars/future", move: "pull" },
   { src: "/images/rann.jpg", place: { gu: "સફેદ રણ, કચ્છ", en: "The White Rann, Kutch" }, line: { gu: "રણોત્સવની ધરતી", en: "Home of Rann Utsav" }, href: "districts/kutch", move: "panL" },
@@ -30,14 +30,14 @@ const SLIDES: Slide[] = [
 
 type Fact = { value: T; label: T; src: string };
 const FACTS: Fact[] = [
-  { value: { gu: "0.9%", en: "0.9%" }, label: { gu: "બેરોજગારી દર, 2025: દેશનાં રાજ્યોમાં સૌથી નીચો", en: "Unemployment rate, 2025: the lowest of all states" }, src: "4-year booklet · PLFS" },
-  { value: { gu: "25.6%", en: "25.6%" }, label: { gu: "ભારતની નિકાસમાં ગુજરાતનો હિસ્સો, FY26", en: "Gujarat's share of India's exports, FY26" }, src: "4-year booklet" },
+  { value: { gu: "0.9%", en: "0.9%" }, label: { gu: "બેરોજગારી દર, 2025: દેશનાં રાજ્યોમાં સૌથી નીચો", en: "Unemployment rate, 2025: the lowest of all states" }, src: "PLFS 2025 · MoSPI" },
+  { value: { gu: "25.6%", en: "25.6%" }, label: { gu: "ભારતની નિકાસમાં ગુજરાતનો હિસ્સો, FY26", en: "Gujarat's share of India's exports, FY26" }, src: "DGCI&S · Ministry of Commerce" },
   { value: { gu: "100%", en: "100%" }, label: { gu: "ગામડાંનાં ઘરોમાં નળથી પાણી, તમામ જિલ્લામાં", en: "Rural homes with tap water, in every district" }, src: "Jal Jeevan Mission dashboard" },
   { value: { gu: "₹4.08 લાખ કરોડ", en: "₹4.08 lakh cr" }, label: { gu: "રાજ્ય બજેટ 2026-27, કોઈ નવો કર નહીં", en: "State budget 2026-27, with no new taxes" }, src: "Gujarat Budget 2026-27" },
-  { value: { gu: "19,000+", en: "19,000+" }, label: { gu: "DPIIT સ્ટાર્ટઅપ્સ, જૂન 2026", en: "DPIIT start-ups, June 2026" }, src: "4-year booklet" },
+  { value: { gu: "19,000+", en: "19,000+" }, label: { gu: "DPIIT માન્ય સ્ટાર્ટઅપ્સ, 31 માર્ચ 2026", en: "DPIIT start-ups, 31 March 2026" }, src: "DPIIT · PIB" },
   { value: { gu: "8.39 લાખ", en: "8.39 lakh" }, label: { gu: "લખપતિ દીદી", en: "Lakhpati Didis" }, src: "CMO Gujarat" },
   { value: { gu: "891", en: "891" }, label: { gu: "એશિયાઈ સિંહ, 2025ની ગણતરી", en: "Asiatic lions, 2025 count" }, src: "Lion census 2025" },
-  { value: { gu: "30 લાખ+", en: "30 lakh+" }, label: { gu: "ઉદ્યમ પર નોંધાયેલા MSME, એપ્રિલ 2026", en: "MSMEs registered on Udyam, April 2026" }, src: "4-year booklet" },
+  { value: { gu: "30 લાખ+", en: "30 lakh+" }, label: { gu: "ઉદ્યમ પર નોંધાયેલા MSME, એપ્રિલ 2026", en: "MSMEs registered on Udyam, April 2026" }, src: "Udyam portal · Govt of Gujarat" },
   { value: { gu: "2,649", en: "2,649" }, label: { gu: "અમૃત સરોવર પૂર્ણ", en: "Amrit Sarovars completed" }, src: "CMO Gujarat" },
 ];
 

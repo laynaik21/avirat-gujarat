@@ -29,7 +29,7 @@ export function Hero({ lang }: { lang: Lang }) {
           <span className="eyebrow" style={{ fontSize: 12 }}>{gu ? "આજનો આંકડો" : "Fact of the day"}</span>
           <span className="num" style={{ fontSize: 52, lineHeight: 1.1 }}>0.9%</span>
           <span style={{ fontSize: 15 }}>{gu ? "બેરોજગારી દર, 2025 — દેશનાં તમામ રાજ્યોમાં સૌથી નીચો" : "Unemployment rate, 2025 — the lowest of all states"}</span>
-          <span className="src">{gu ? "સ્ત્રોત: 4-વર્ષ પુસ્તિકા · PLFS" : "Source: 4-year booklet · PLFS"}</span>
+          <span className="src">{gu ? "સ્ત્રોત: PLFS 2025, આંકડા મંત્રાલય (MoSPI)" : "Source: PLFS 2025, MoSPI"}</span>
         </div>
       </div>
       <div className="band" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 8 }} aria-hidden="true" />
