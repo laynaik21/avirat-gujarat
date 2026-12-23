@@ -483,3 +483,11 @@ button { font: inherit; }
   .gp-card, .gp-pill-wrap { animation: none; }
   .gp-ring, .gp-sun, .gp-dot { animation: none; }
 }
+/* exit: faster than the entrance, ease-in */
+.gp-card.is-leaving, .gp-pill-wrap.is-leaving { animation: gpOut 0.18s cubic-bezier(0.4, 0, 1, 1) forwards; }
+@keyframes gpOut { to { opacity: 0; transform: translateY(12px) scale(0.98); } }
+/* instant press feedback */
+.gp-pill, .gp-x, .gp-link { transition: transform 0.12s var(--ease), background 0.15s; }
+.gp-pill:active, .gp-x:active { transform: scale(0.96); }
+.gp-pill:focus-visible, .gp-x:focus-visible, .gp-link:focus-visible { outline: 2px solid #ffc46b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .gp-card.is-leaving, .gp-pill-wrap.is-leaving { animation: gpFade 0.18s linear forwards; } @keyframes gpFade { to { opacity: 0; } } }

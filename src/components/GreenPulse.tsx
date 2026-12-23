@@ -35,6 +35,7 @@ export default function GreenPulse({ lang }: { lang: Lang }) {
   const [phase, setPhase] = useState<Phase>("wait");
   const [now, setNow] = useState(0);
   const [start, setStart] = useState(0);
+  const [leaving, setLeaving] = useState(false);
   const hold = useRef(false);
 
   // When the visit started, and whether the card was already seen or closed in this visit
@@ -70,12 +71,25 @@ export default function GreenPulse({ lang }: { lang: Lang }) {
     if (phase !== "open") return;
     const id = setInterval(() => {
       if (!hold.current) {
-        setPhase("pill");
+        setLeaving(true);
+        setTimeout(() => {
+          setLeaving(false);
+          setPhase("pill");
+        }, 180);
         clearInterval(id);
       }
     }, COLLAPSE_AFTER);
     return () => clearInterval(id);
   }, [phase]);
+
+  // Leave quickly (ease-in, 180ms) before switching, so nothing jump-cuts
+  const leaveTo = (next: Phase) => {
+    setLeaving(true);
+    setTimeout(() => {
+      setLeaving(false);
+      setPhase(next);
+    }, 180);
+  };
 
   if (phase === "wait" || phase === "gone" || !now) return null;
 
@@ -85,13 +99,13 @@ export default function GreenPulse({ lang }: { lang: Lang }) {
   const fmt = (n: number) => Math.round(n).toLocaleString("en-IN");
   const close = () => {
     ss(K_STATE, "closed");
-    setPhase("gone");
+    leaveTo("gone");
   };
 
   if (phase === "pill") {
     return (
-      <div className="gp-pill-wrap" role="status">
-        <button type="button" className="gp-pill" onClick={() => setPhase("open")} aria-label={gu ? "ગ્રીન વીજળીનો આંકડો ખોલો" : "Open green power counter"}>
+      <div className={`gp-pill-wrap${leaving ? " is-leaving" : ""}`} role="status">
+        <button type="button" className="gp-pill" onClick={() => leaveTo("open")} aria-label={gu ? "ગ્રીન વીજળીનો આંકડો ખોલો" : "Open green power counter"}>
           <span className="gp-dot" aria-hidden />
           <b className="gp-num-sm">{fmt(units)}</b>
           <span>{gu ? "ગ્રીન યુનિટ, તમે આવ્યા ત્યારથી" : "green units since you arrived"}</span>
@@ -103,7 +117,7 @@ export default function GreenPulse({ lang }: { lang: Lang }) {
 
   return (
     <aside
-      className="gp-card"
+      className={`gp-card${leaving ? " is-leaving" : ""}`}
       role="status"
       aria-live="off"
       onMouseEnter={() => (hold.current = true)}
