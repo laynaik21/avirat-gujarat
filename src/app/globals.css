@@ -499,3 +499,11 @@ button { font: inherit; }
 .gp-bar i { position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #f0a020, #ffc46b); transform-origin: left; transition: transform 0.25s linear; }
 .gp-bar span { position: absolute; right: 0; top: 7px; font-size: 11px; color: rgba(255, 248, 236, 0.6); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .gp-bob { animation: none; } }
+/* dock: open card on top, minimised pills stacked below it */
+.gp-dock { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; max-height: calc(100vh - 100px); }
+.gp-dock > * { pointer-events: auto; }
+.gp-dock .gp-card, .gp-dock .gp-pill-wrap { position: relative; right: auto; bottom: auto; left: auto; }
+@media (max-width: 560px) {
+  .gp-dock { left: 12px; right: 12px; bottom: 12px; gap: 6px; }
+  .gp-dock .gp-card { width: 100%; }
+}
