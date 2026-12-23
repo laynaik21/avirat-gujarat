@@ -40,9 +40,16 @@ export default function MatchGame({ lang }: { lang: Lang }) {
   const profile = useProfile();
 
   /* ---- Pointer drag: the sticker itself follows the finger or mouse, leaning into the move ---- */
-  type Drag = { id: string; x: number; y: number; ox: number; oy: number; w: number; h: number; tilt: number; home: DOMRect; phase: "move" | "back" | "land"; tx?: number; ty?: number };
+  type Drag = { id: string; x: number; y: number; ox: number; oy: number; w: number; h: number; tilt: number; home: DOMRect; phase: "move" | "back" | "land"; tx?: number; ty?: number; onMap?: boolean };
   const [drag, setDrag] = useState<Drag | null>(null);
   const [hot, setHot] = useState<string | null>(null);
+  const [morph, setMorph] = useState(false);
+  const mapBox = useRef<HTMLDivElement>(null);
+  const wasOnMap = useRef(false);
+  const overMap = (x: number, y: number) => {
+    const r = mapBox.current?.getBoundingClientRect();
+    return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  };
   const press = useRef<{ id: string; x: number; y: number; el: HTMLElement; started: boolean; lastX: number } | null>(null);
 
   const slugAt = (x: number, y: number) => {
@@ -70,12 +77,15 @@ export default function MatchGame({ lang }: { lang: Lang }) {
     const box = (img ?? p.el).getBoundingClientRect();
     if (!p.started) {
       p.started = true;
+      wasOnMap.current = false;
       setActive(p.id);
       setDrag({ id: p.id, x: e.clientX, y: e.clientY, ox: e.clientX - box.left, oy: e.clientY - box.top, w: box.width, h: box.height, tilt: 0, home: box, phase: "move" });
     }
     const vx = e.clientX - p.lastX;
     p.lastX = e.clientX;
-    setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY, tilt: Math.max(-16, Math.min(16, d.tilt * 0.75 + vx * 0.9)) } : d));
+    const onMap = overMap(e.clientX, e.clientY);
+    if (wasOnMap.current !== onMap) { wasOnMap.current = onMap; setMorph(true); setTimeout(() => setMorph(false), 220); }
+    setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY, onMap, tilt: Math.max(-16, Math.min(16, d.tilt * 0.75 + vx * 0.9)) } : d));
     const s = slugAt(e.clientX, e.clientY);
     setHot((h) => (h === s ? h : s));
   }
@@ -234,7 +244,7 @@ export default function MatchGame({ lang }: { lang: Lang }) {
             );
           })}
         </ol>
-        <div style={{ flex: "1.3 1 380px", minWidth: 0, position: "relative" }}>
+        <div ref={mapBox} style={{ flex: "1.3 1 380px", minWidth: 0, position: "relative" }}>
           <GujaratMap
             lang={lang}
             label={gu ? "જિલ્લા પર કાર્ડ મૂકો" : "Drop cards on districts"}
@@ -253,13 +263,16 @@ export default function MatchGame({ lang }: { lang: Lang }) {
       </div>
       {drag && (
         <div
-          className={`sticker-ghost is-${drag.phase}`}
+          className={`sticker-ghost is-${drag.phase}${morph ? " is-morph" : ""}`}
           aria-hidden
           style={{
             width: drag.w,
             height: drag.h,
             transform:
-              drag.phase === "move"
+              drag.phase === "move" && drag.onMap
+                ? /* over the map: shrink to a small chip floating just above the pointer, so the district stays visible */
+                  `translate(${drag.x - drag.w / 2}px, ${drag.y - 46 - drag.h / 2}px) rotate(${drag.tilt * 0.5}deg) scale(${56 / Math.max(drag.w, drag.h)})`
+                : drag.phase === "move"
                 ? `translate(${drag.x - drag.ox}px, ${drag.y - drag.oy}px) rotate(${drag.tilt}deg) scale(1.12)`
                 : drag.phase === "land"
                   ? `translate(${(drag.tx ?? 0) - drag.w * 0.2}px, ${(drag.ty ?? 0) - drag.h * 0.2}px) scale(0.4)`
@@ -269,6 +282,9 @@ export default function MatchGame({ lang }: { lang: Lang }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={img(drag.id)} alt="" />
         </div>
+      )}
+      {drag && drag.phase === "move" && drag.onMap && (
+        <div className="drag-pin" aria-hidden style={{ transform: `translate(${drag.x}px, ${drag.y}px)` }} />
       )}
       {finished && (
         <div style={{ background: "var(--ink)", color: "#fff", borderRadius: 16, padding: 22, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
