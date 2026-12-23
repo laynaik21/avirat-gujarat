@@ -674,15 +674,6 @@ main section[style*="var(--sand)"], main section[style*="var(--card)"] { backgro
 /* headlines: sepia ink, calmer weight, one painted word */
 .h1, .h2 { font-weight: 700; }
 main .section:not(.maroon):not(.dark) .h2, .hero.craft .h1 { color: #43271a; }
-.brush { background-repeat: no-repeat; background-position: 0 92%; background-size: 100% 0.42em; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.06em; }
-.brush.b1 { background-image: url(/images/craft/brush-1.webp); }
-.brush.b2 { background-image: url(/images/craft/brush-2.webp); }
-.brush.b3 { background-image: url(/images/craft/brush-3.webp); }
-.brush.b4 { background-image: url(/images/craft/brush-4.webp); }
-.brush.b5 { background-image: url(/images/craft/brush-5.webp); }
-.maroon .brush, .dark .brush { opacity: 1; filter: brightness(1.05); }
-.fx .h2[data-fx="1"] .brush { background-size: 0% 0.42em; transition: background-size 0.9s var(--ease) 0.35s; }
-.fx .h2[data-fx="1"].fx-in .brush { background-size: 100% 0.42em; }
 
 /* a small mirror-work disc before each eyebrow label */
 main .eyebrow::before { content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.55em; vertical-align: -0.1em; border-radius: 50%; background: radial-gradient(circle, #f7f4ec 0 24%, #aeb8bd 25% 31%, #e8900c 32% 56%, #b23a1e 57% 70%, transparent 71%); }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { type Lang, tr } from "@/lib/i18n";
 import { budgetGrowth, getPillar, gsdp, pillars, pulse } from "@/content/pillars";
 import { leaders } from "@/content/leaders";
-import { Toran, brush } from "@/components/Craft";
+import { Toran } from "@/components/Craft";
 
 export function Paint({ src, w, h, className = "sec-art drift", alt = "" }: { src: string; w: number; h: number; className?: string; alt?: string }) {
   return <Image src={src} width={w} height={h} alt={alt} aria-hidden={alt ? undefined : true} sizes="(max-width: 900px) 92vw, 540px" className={`paint ${className}`} />;
@@ -60,7 +60,7 @@ export function PillarCards({ lang }: { lang: Lang }) {
         <div className="row-between">
           <div className="stack" style={{ maxWidth: 640 }}>
             <span className="eyebrow">{gu ? "વિકાસના ચાર સ્તંભ" : "Four pillars of growth"}</span>
-            <h2 className="h2">{brush(gu ? "ચાર વર્ષ, ચાર સ્તંભ" : "Four years, four pillars")}</h2>
+            <h2 className="h2">{gu ? "ચાર વર્ષ, ચાર સ્તંભ" : "Four years, four pillars"}</h2>
             <p className="lead">{gu ? "વિકાસ, જનકલ્યાણ, ભવિષ્યની તૈયારી અને સુશાસન. દરેક સ્તંભમાં તેનાં ક્ષેત્રો, આંકડા, યોજનાઓ અને લોકોની વાતો." : "Growth, welfare, future readiness and good governance — each with its sectors, numbers, schemes and people's stories."}</p>
           </div>
         </div>
@@ -97,7 +97,7 @@ function PillarHead({ lang, slug, eyebrowColor, linkBelow }: { lang: Lang; slug:
     <div className="row-between">
       <div className="stack" style={{ maxWidth: 680 }}>
         <span className="eyebrow" style={{ color: eyebrowColor ?? p.colorText }}>{gu ? "સ્તંભ" : "Pillar"} {p.number}</span>
-        <h2 className="h2">{brush(tr(p.title, lang))}</h2>
+        <h2 className="h2">{tr(p.title, lang)}</h2>
         <p className="lead">{tr(p.tagline, lang)}</p>
         {linkBelow && link}
       </div>
@@ -224,7 +224,7 @@ export function FutureSection({ lang }: { lang: Lang }) {
         </div>
         <div style={{ flex: "1 1 520px", padding: "80px 48px", display: "flex", flexDirection: "column", gap: 20, justifyContent: "center" }}>
           <span className="eyebrow" style={{ color: "var(--green)" }}>{gu ? "સ્તંભ" : "Pillar"} 03</span>
-          <h2 className="h2">{brush(tr(p.title, lang))}</h2>
+          <h2 className="h2">{tr(p.title, lang)}</h2>
           <p className="lead">{tr(p.tagline, lang)}</p>
           <div className="grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 14 }}>
             {p.heroStats.map((s) => (
@@ -282,7 +282,7 @@ export function Heritage({ lang }: { lang: Lang }) {
         <div className="row-between">
           <div className="stack">
             <span className="eyebrow">{gu ? "વારસો અને વિકાસ" : "Heritage and growth"}</span>
-            <h2 className="h2">{brush(gu ? "વારસો અને પ્રવાસન" : "Heritage and tourism", 1)}</h2>
+            <h2 className="h2">{gu ? "વારસો અને પ્રવાસન" : "Heritage and tourism"}</h2>
           </div>
           <Link href={`/${lang}/districts`} style={{ fontWeight: 700 }}>{gu ? "જિલ્લા પ્રમાણે જુઓ →" : "Explore by district →"}</Link>
         </div>
@@ -357,7 +357,7 @@ export function Leadership({ lang }: { lang: Lang }) {
       <div className="wrap stack-lg">
         <div className="stack" style={{ maxWidth: 680 }}>
           <span className="eyebrow">{gu ? "નેતૃત્વનો સંદેશ" : "Message from the leadership"}</span>
-          <h2 className="h2">{brush(gu ? "વિકાસનું વિઝન" : "The vision for growth", gu ? 1 : 2)}</h2>
+          <h2 className="h2">{gu ? "વિકાસનું વિઝન" : "The vision for growth"}</h2>
         </div>
         <div className="grid cols-auto-300">
           {leaders.map((l) => (

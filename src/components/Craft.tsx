@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import type { ReactNode } from "react";
 
 /**
  * Hand-made pieces that hang from or stand on an edge of the page:
@@ -45,25 +44,6 @@ export function Skyline({ label }: { label: string }) {
       <img src="/images/craft/skyline.webp" alt="" loading="lazy" draggable={false} />
     </div>
   );
-}
-
-/** Paints a saffron brush stroke under the last `n` words of a headline. */
-export function brush(text: string, n = 2): ReactNode {
-  const words = text.trim().split(/\s+/);
-  if (words.length <= n) return <span className={`brush b${pick(text)}`}>{text}</span>;
-  const head = words.slice(0, -n).join(" ");
-  const tail = words.slice(-n).join(" ");
-  return (
-    <>
-      {head} <span className={`brush b${pick(text)}`}>{tail}</span>
-    </>
-  );
-}
-
-function pick(s: string) {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return (h % 5) + 1;
 }
 
 const ORN = { m: "/images/craft/orn-medallion.webp", t: "/images/craft/orn-teardrop.webp" } as const;
