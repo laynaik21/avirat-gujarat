@@ -14,7 +14,62 @@ type CardInput = {
   accent?: string;
   /** optional ring chart drawn beside the name, e.g. a budget split */
   donut?: { color: string; value: number }[];
+  /** optional map of Gujarat with the player's placed stickers, e.g. the match game */
+  map?: { w: number; h: number; shapes: { d: string; fill?: string }[]; stickers: { x: number; y: number; image: string }[] };
 };
+
+const loadImg = (src: string) =>
+  new Promise<HTMLImageElement | null>((res) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = src;
+  });
+
+/** Draws the Gujarat outline with coloured districts and round sticker chips on them, fitted into the box. */
+async function drawMap(ctx: CanvasRenderingContext2D, m: NonNullable<CardInput["map"]>, bx: number, by: number, bw: number, bh: number) {
+  const k = Math.min(bw / m.w, bh / m.h);
+  const ox = bx + (bw - m.w * k) / 2, oy = by + (bh - m.h * k) / 2;
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.scale(k, k);
+  ctx.lineJoin = "round";
+  for (const sh of m.shapes) {
+    const path = new Path2D(sh.d);
+    ctx.fillStyle = sh.fill || "#EBD9BB";
+    ctx.fill(path);
+    ctx.strokeStyle = "#2A1B12";
+    ctx.lineWidth = 1.2 / k;
+    ctx.stroke(path);
+  }
+  ctx.restore();
+  const imgs = await Promise.all(m.stickers.map((s) => loadImg(s.image)));
+  const r = 44;
+  m.stickers.forEach((s, i) => {
+    const cx = ox + s.x * k, cy = oy + s.y * k;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.45)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    const im = imgs[i];
+    if (im) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = "#FAF3E6";
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+      const sc = Math.min((r * 2) / im.width, (r * 2) / im.height) * 1.05;
+      ctx.drawImage(im, cx - (im.width * sc) / 2, cy - (im.height * sc) / 2, im.width * sc, im.height * sc);
+      ctx.restore();
+    }
+  });
+}
 
 function fontVar(name: string, fallback: string) {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -70,6 +125,48 @@ export async function drawShareCard(c: CardInput): Promise<Blob> {
   ctx.fillStyle = "#FFFFFF";
   ctx.font = `800 50px ${head}`;
   ctx.fillText("અવિરત ગુજરાત", 212, 172);
+
+  if (c.map) {
+    // compact layout: headline, a slim score strip, then the player's own map
+    ctx.fillStyle = "#F2B65A";
+    ctx.font = `600 36px ${body}`;
+    ctx.fillText(c.eyebrow.toUpperCase(), 90, 320);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 66px ${head}`;
+    wrap(ctx, c.headline, 90, 405, 900, 84, 2);
+    const sy = 540;
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.roundRect(90, sy, 900, 200, 32);
+    ctx.fill();
+    ctx.fillStyle = accent;
+    ctx.font = `800 140px ${head}`;
+    ctx.fillText(c.big, 130, sy + 150);
+    const bw = ctx.measureText(c.big).width;
+    ctx.fillStyle = "#F3E7D3";
+    ctx.font = `500 40px ${body}`;
+    wrap(ctx, c.bigLabel, 130 + bw + 40, sy + 88, 900 - bw - 110, 52, 3);
+    await drawMap(ctx, c.map, 70, 770, 940, 730);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = `800 56px ${head}`;
+    ctx.fillText(c.name, 90, 1560);
+    ctx.fillStyle = "#D9C9B4";
+    ctx.font = `500 38px ${body}`;
+    ctx.fillText(c.district, 90, 1612);
+    ctx.fillStyle = "#E8900C";
+    ctx.beginPath();
+    ctx.roundRect(90, H - 270, 900, 130, 65);
+    ctx.fill();
+    ctx.fillStyle = "#2A1B12";
+    ctx.font = `800 52px ${head}`;
+    ctx.textAlign = "center";
+    ctx.fillText(c.cta, W / 2, H - 188);
+    ctx.fillStyle = "#D9C9B4";
+    ctx.font = `500 32px ${body}`;
+    ctx.fillText(c.url, W / 2, H - 78);
+    ctx.textAlign = "left";
+    return new Promise((resolve) => canvas.toBlob((b) => resolve(b!), "image/png"));
+  }
 
   ctx.fillStyle = "#F2B65A";
   ctx.font = `600 38px ${body}`;

@@ -5,7 +5,7 @@ import GujaratMap from "./GujaratMap";
 import RegisterSheet from "./RegisterSheet";
 import ShareModal from "./ShareModal";
 import { matchItems, ROUND_SIZE, type MatchItem } from "@/content/match";
-import { getDistrict } from "@/content/districts";
+import { getDistrict, gujaratMap, mapPins } from "@/content/districts";
 import type { Lang } from "@/lib/i18n";
 import { addResult, getProfile, refCode, submit, useClientValue, useProfile, type Profile } from "@/lib/profile";
 import { drawShareCard } from "@/lib/shareCard";
@@ -180,6 +180,17 @@ export default function MatchGame({ lang }: { lang: Lang }) {
       cta: gu ? "તમે રમો →" : "Play now →",
       url: `${window.location.host}/${lang}/play?ref=${refCode(p)}`,
       accent: "#9cc5a1",
+      map: {
+        w: gujaratMap.w,
+        h: gujaratMap.h,
+        shapes: gujaratMap.shapes.map((sh) => ({ d: sh.d, fill: fills[sh.slug] })),
+        stickers: Object.entries(stickers).flatMap(([slug, imgs]) => {
+          const sh = gujaratMap.shapes.find((x) => x.slug === slug);
+          const pt = sh ? { x: sh.cx, y: sh.cy } : mapPins[slug];
+          // two stickers in one district sit side by side
+          return pt ? imgs.map((image, i) => ({ x: pt.x + (i - (imgs.length - 1) / 2) * 96, y: pt.y, image })) : [];
+        }),
+      },
     });
     setCard(blob);
   }
