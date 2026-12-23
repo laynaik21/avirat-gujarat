@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { type Lang, ui } from "@/lib/i18n";
 import { pillars } from "@/content/pillars";
+import { Skyline } from "@/components/Craft";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   return (
+    <>
+    <Skyline label={gu ? "જળરંગમાં ગુજરાતની ક્ષિતિજ: લક્ષ્મી વિલાસ, રાણકી વાવ, મહાત્મા મંદિર, અટલ બ્રિજ અને નર્મદા પર સ્ટેચ્યુ ઓફ યુનિટી" : "Gujarat's skyline in watercolour: Laxmi Vilas, Rani ki Vav, Mahatma Mandir, Atal Bridge and the Statue of Unity on the Narmada"} />
     <footer className="site-footer">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/craft/jali.webp" alt="" aria-hidden="true" className="footer-jali" loading="lazy" />
+
       <div className="band" style={{ height: 8 }} aria-hidden="true" />
       <div className="wrap footer-grid">
         <div className="stack" style={{ maxWidth: 380 }}>
@@ -41,5 +43,6 @@ export default function Footer({ lang }: { lang: Lang }) {
         {gu ? "બધા આંકડા: 4-વર્ષ પુસ્તિકા અને સત્તાવાર સ્ત્રોતો." : "All figures: the 4-year booklet and official sources."}
       </div>
     </footer>
+    </>
   );
 }

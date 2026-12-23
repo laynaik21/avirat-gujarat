@@ -200,7 +200,8 @@ button { font: inherit; }
 /* footer */
 .site-footer { background: var(--ink); color: var(--on-dark); }
 .site-footer a { color: var(--on-dark); }
-.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding: 48px 0 24px; }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding: 48px 32px 24px; }
+@media (max-width: 720px) { .footer-grid { padding: 40px 18px 20px; } }
 .footer-cols { display: flex; gap: 48px; flex-wrap: wrap; font-size: 15px; }
 .footer-cols div { display: flex; flex-direction: column; gap: 8px; }
 .credits { font-size: 12px; color: #a8957f; padding-bottom: 32px; }
@@ -621,4 +622,70 @@ main section[style*="var(--sand)"], main section[style*="var(--card)"] { backgro
 @media (prefers-reduced-motion: reduce) {
   .dupatta, .warli-strip, .mela-canopy, .mela-glow, .kite, .craft-medallion { animation: none; }
   .mela-glow { opacity: 0; }
+}
+
+/* ---------- Round 2: things hang from or stand on an edge ---------- */
+.sec-art, .dupatta, .footer-jali { display: none; }
+
+/* toran over a section doorway */
+.has-toran { position: relative; padding-top: 196px !important; }
+.has-toran > .wrap { position: relative; z-index: 1; }
+.toran { position: absolute; left: 0; right: 0; top: 0; height: var(--band); pointer-events: none; z-index: 2; }
+.toran-bead { --band: 34px; --drop: 150px; }
+.toran-patola { --band: 26px; --drop: 120px; }
+.toran-band { position: absolute; inset: 0; background-repeat: repeat-x; background-position: 0 0; background-size: auto 100%; filter: drop-shadow(0 3px 4px rgba(42, 27, 18, 0.15)); }
+.toran-bead .toran-band { background-image: url(/images/craft/band-bead.webp); }
+.toran-patola .toran-band { background-image: url(/images/craft/band-patola.webp); }
+.toran-drop { position: absolute; top: calc(var(--band) - 6px); transform-origin: 50% 0; transform: translateX(-50%) rotate(var(--r, 0deg)); will-change: transform; }
+.toran-drop img { display: block; height: calc(var(--drop) * var(--len, 1)); width: auto; filter: drop-shadow(0 6px 6px rgba(42, 27, 18, 0.18)); }
+.toran-drop img { animation: breeze 7s ease-in-out infinite; transform-origin: 50% 0; }
+.toran-drop:nth-of-type(3n) img { animation-duration: 8.5s; animation-delay: -2s; }
+.toran-drop:nth-of-type(3n + 1) img { animation-duration: 6.2s; animation-delay: -4s; }
+@keyframes breeze { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+@media (max-width: 900px) {
+  .has-toran { padding-top: 150px !important; }
+  .toran-bead { --band: 26px; --drop: 96px; }
+  .toran-patola { --band: 20px; --drop: 88px; }
+  .toran-drop:nth-of-type(even) { display: none; }
+}
+
+/* latkans hanging down the empty side margins, from the header */
+.latkans { display: none; }
+@media (min-width: 1440px) {
+  .latkans { display: block; }
+  .latkan { position: fixed; top: 64px; z-index: 35; transform-origin: 50% 0; transform: translateX(-50%) rotate(var(--r, 0deg)); pointer-events: none; will-change: transform; }
+  .latkan img { display: block; width: auto; filter: drop-shadow(0 8px 10px rgba(42, 27, 18, 0.22)); animation: breeze 9s ease-in-out infinite; transform-origin: 50% 0; }
+  .latkan-l { left: calc((100vw - var(--wrap)) / 4); }
+  .latkan-r { left: calc(100vw - (100vw - var(--wrap)) / 4); }
+  .latkan-l img { height: 300px; }
+  .latkan-r img { height: 250px; animation-delay: -4s; }
+}
+
+/* the painted skyline standing on the footer */
+.skyline { display: flex; justify-content: center; margin-top: 40px; line-height: 0; overflow: hidden; }
+.skyline img { width: min(100%, 1500px); height: auto; margin-bottom: -6px; }
+
+/* headlines: sepia ink, calmer weight, one painted word */
+.h1, .h2 { font-weight: 700; }
+main .section:not(.maroon):not(.dark) .h2, .hero.craft .h1 { color: #43271a; }
+.brush { background-repeat: no-repeat; background-position: 0 92%; background-size: 100% 0.42em; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.06em; }
+.brush.b1 { background-image: url(/images/craft/brush-1.webp); }
+.brush.b2 { background-image: url(/images/craft/brush-2.webp); }
+.brush.b3 { background-image: url(/images/craft/brush-3.webp); }
+.brush.b4 { background-image: url(/images/craft/brush-4.webp); }
+.brush.b5 { background-image: url(/images/craft/brush-5.webp); }
+.maroon .brush, .dark .brush { opacity: 1; filter: brightness(1.05); }
+.fx .h2[data-fx="1"] .brush { background-size: 0% 0.42em; transition: background-size 0.9s var(--ease) 0.35s; }
+.fx .h2[data-fx="1"].fx-in .brush { background-size: 100% 0.42em; }
+
+/* a small mirror-work disc before each eyebrow label */
+main .eyebrow::before { content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.55em; vertical-align: -0.1em; border-radius: 50%; background: radial-gradient(circle, #f7f4ec 0 24%, #aeb8bd 25% 31%, #e8900c 32% 56%, #b23a1e 57% 70%, transparent 71%); }
+
+/* the header: paper, with a woven patola ribbon instead of a hard line */
+.site-header { background: var(--cream) url(/images/craft/paper.jpg); background-size: 512px; border-bottom: 0; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px; background: url(/images/craft/band-patola.webp) repeat-x 0 50% / auto 7px; pointer-events: none; }
+.site-header.is-clear::after { opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toran-drop img, .latkan img { animation: none; }
 }
