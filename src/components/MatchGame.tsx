@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import GujaratMap from "./GujaratMap";
 import RegisterSheet from "./RegisterSheet";
 import ShareModal from "./ShareModal";
@@ -25,6 +25,8 @@ function shuffle<T>(a: T[]) {
   return b;
 }
 
+const img = (id: string) => `/images/match/${id}.webp`;
+
 export default function MatchGame({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
   const initial = useClientValue(firstRound, serverRound);
@@ -36,6 +38,75 @@ export default function MatchGame({ lang }: { lang: Lang }) {
   const [sheet, setSheet] = useState(false);
   const [card, setCard] = useState<Blob | null>(null);
   const profile = useProfile();
+
+  /* ---- Pointer drag: the sticker itself follows the finger or mouse, leaning into the move ---- */
+  type Drag = { id: string; x: number; y: number; ox: number; oy: number; w: number; h: number; tilt: number; home: DOMRect; phase: "move" | "back" | "land"; tx?: number; ty?: number };
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const [hot, setHot] = useState<string | null>(null);
+  const press = useRef<{ id: string; x: number; y: number; el: HTMLElement; started: boolean; lastX: number } | null>(null);
+
+  const slugAt = (x: number, y: number) => {
+    const el = document.elementFromPoint(x, y) as Element | null;
+    return el?.closest("[data-slug]")?.getAttribute("data-slug") ?? null;
+  };
+
+  function onStickerDown(e: React.PointerEvent<HTMLButtonElement>, id: string) {
+    if (e.button !== 0) return;
+    press.current = { id, x: e.clientX, y: e.clientY, el: e.currentTarget, started: false, lastX: e.clientX };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function onStickerMove(e: React.PointerEvent<HTMLButtonElement>) {
+    const p = press.current;
+    if (!p) {
+      // resting hover: a gentle 3D lean towards the pointer
+      const r = e.currentTarget.getBoundingClientRect();
+      e.currentTarget.style.setProperty("--rx", `${(((e.clientY - r.top) / r.height) - 0.5) * -14}deg`);
+      e.currentTarget.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width) - 0.5) * 16}deg`);
+      return;
+    }
+    if (!p.started && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 6) return;
+    const img = p.el.querySelector("img") as HTMLImageElement | null;
+    const box = (img ?? p.el).getBoundingClientRect();
+    if (!p.started) {
+      p.started = true;
+      setActive(p.id);
+      setDrag({ id: p.id, x: e.clientX, y: e.clientY, ox: e.clientX - box.left, oy: e.clientY - box.top, w: box.width, h: box.height, tilt: 0, home: box, phase: "move" });
+    }
+    const vx = e.clientX - p.lastX;
+    p.lastX = e.clientX;
+    setDrag((d) => (d ? { ...d, x: e.clientX, y: e.clientY, tilt: Math.max(-16, Math.min(16, d.tilt * 0.75 + vx * 0.9)) } : d));
+    const s = slugAt(e.clientX, e.clientY);
+    setHot((h) => (h === s ? h : s));
+  }
+
+  function onStickerUp(e: React.PointerEvent<HTMLButtonElement>) {
+    const p = press.current;
+    press.current = null;
+    if (!p) return;
+    if (!p.started) {
+      // a tap: select, then tap a district
+      setActive(active === p.id ? null : p.id);
+      return;
+    }
+    const slug = slugAt(e.clientX, e.clientY);
+    setHot(null);
+    const ok = slug ? place(slug, p.id) : false;
+    if (ok && slug) {
+      // fly into the district
+      const path = document.querySelector(`[data-slug="${slug}"]`);
+      const r = path?.getBoundingClientRect();
+      setDrag((d) => (d ? { ...d, phase: "land", tx: r ? r.left + r.width / 2 : d.x, ty: r ? r.top + r.height / 2 : d.y } : d));
+    } else {
+      setDrag((d) => (d ? { ...d, phase: "back" } : d));
+    }
+    setTimeout(() => setDrag(null), 420);
+  }
+
+  function resetLean(e: React.PointerEvent<HTMLButtonElement>) {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  }
 
   const newRound = () => {
     setOverride(shuffle(matchItems).slice(0, ROUND_SIZE));
@@ -52,35 +123,39 @@ export default function MatchGame({ lang }: { lang: Lang }) {
     if (finished) addResult({ game: "match", id: round.map((r) => r.id).join(","), guess: 0, score, at: new Date().toISOString() });
   }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function place(slug: string, itemId: string) {
+  /** Returns true when the item ends up placed (right answer, or revealed after a second miss) */
+  function place(slug: string, itemId: string): boolean {
     const item = round.find((r) => r.id === itemId);
-    if (!item) return;
+    if (!item) return false;
     const prev = state[itemId];
-    if (prev && "slug" in prev) return;
+    if (prev && "slug" in prev) return false;
     const wrong = prev && "wrong" in prev ? prev.wrong : 0;
     const name = getDistrict(slug)?.name[lang] ?? slug;
     if (item.answers.includes(slug)) {
       setState({ ...state, [itemId]: { slug, firstTry: wrong === 0 } });
       setToast({ ok: true, text: gu ? `સાચું! ${item.title.gu} → ${name}` : `Correct! ${item.title.en} → ${name}` });
       setActive(null);
+      return true;
     } else if (wrong >= 1) {
       const right = item.answers[0];
       setState({ ...state, [itemId]: { slug: right, firstTry: false } });
       setToast({ ok: false, text: gu ? `જવાબ: ${getDistrict(right)?.name.gu}` : `The answer: ${getDistrict(right)?.name.en}` });
       setActive(null);
+      return false;
     } else {
       setState({ ...state, [itemId]: { wrong: wrong + 1 } });
       setToast({ ok: false, text: gu ? `${name} નહીં. એક વધુ પ્રયાસ!` : `Not ${name}. One more try!` });
+      return false;
     }
   }
 
   const fills: Record<string, string> = {};
-  const marks: Record<string, string> = {};
-  round.forEach((it, i) => {
+  const stickers: Record<string, string[]> = {};
+  round.forEach((it) => {
     const s = state[it.id];
-    if (s && "slug" in s) {
+    if (s && "slug" in s && !(drag && drag.id === it.id)) {
       fills[s.slug] = s.firstTry ? "#9cc5a1" : "#e9c3b0";
-      marks[s.slug] = marks[s.slug] ? "+" : String(i + 1);
+      (stickers[s.slug] ??= []).push(img(it.id));
     }
   });
 
@@ -107,7 +182,7 @@ export default function MatchGame({ lang }: { lang: Lang }) {
   }
 
   return (
-    <div className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 20 }}>
+    <div className="card" data-live style={{ padding: 28, display: "flex", flexDirection: "column", gap: 20 }}>
       <div className="row-between" style={{ alignItems: "center" }}>
         <div className="stack" style={{ gap: 4 }}>
           <span className="eyebrow">{gu ? "જિલ્લો ઓળખો" : "Match the district"}</span>
@@ -116,38 +191,45 @@ export default function MatchGame({ lang }: { lang: Lang }) {
         <span className="num" style={{ fontSize: 28 }}>{done.length}/{round.length}</span>
       </div>
       <p className="small muted" style={{ margin: 0 }}>
-        {gu ? "કાર્ડને નકશા પર સાચા જિલ્લામાં ખેંચીને મૂકો. ફોન પર: પહેલાં કાર્ડ દબાવો, પછી જિલ્લો." : "Drag each card onto the right district. On a phone: tap a card, then tap the district."}
+        {gu ? "દરેક સ્ટિકર ઉપાડો અને નકશા પર સાચા જિલ્લામાં મૂકો. અથવા સ્ટિકર દબાવો, પછી જિલ્લો." : "Pick up each sticker and drop it on the right district. Or tap a sticker, then tap the district."}
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-        <ol style={{ flex: "1 1 300px", listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10, alignContent: "start" }}>
+        <ol className="sticker-tray">
           {round.map((it, i) => {
             const s = state[it.id];
             const placed = s && "slug" in s;
             const isActive = active === it.id;
+            const tries = s && "wrong" in s ? s.wrong : 0;
+            const lifted = drag?.id === it.id;
             return (
-              <li key={it.id}>
-                <button
-                  type="button"
-                  draggable={!placed}
-                  disabled={placed}
-                  aria-pressed={isActive}
-                  onDragStart={(e) => { e.dataTransfer.setData("text/plain", it.id); setActive(it.id); }}
-                  onClick={() => setActive(isActive ? null : it.id)}
-                  style={{
-                    width: "100%", textAlign: "left", cursor: placed ? "default" : "grab", borderRadius: 14, padding: "12px 14px",
-                    border: isActive ? "2px solid var(--saffron)" : "1.5px solid var(--line-2)",
-                    background: placed ? ((s as { firstTry: boolean }).firstTry ? "#e4eee6" : "#f7e3d8") : isActive ? "#fdf0dc" : "var(--card)",
-                    color: "var(--ink)", display: "flex", gap: 10, alignItems: "flex-start",
-                  }}
-                >
-                  <span className="num" style={{ width: 26, height: 26, borderRadius: "50%", background: placed ? "var(--green)" : "var(--ink)", color: "#fff", display: "grid", placeItems: "center", fontSize: 13, flex: "none" }}>{i + 1}</span>
-                  <span style={{ display: "flex", flexDirection: "column" }}>
-                    <b style={{ fontSize: 15 }}>{it.title[lang]}</b>
-                    <span style={{ fontSize: 12.5 }} className="muted">
-                      {placed ? `→ ${getDistrict((s as { slug: string }).slug)?.name[lang]}` : it.hint[lang]}
+              <li key={it.id} style={{ ["--tilt" as string]: `${[-4, 3, -2, 5, -5, 2, 4, -3][i % 8]}deg` }}>
+                {placed ? (
+                  <div className={`sticker-slot ${(s as { firstTry: boolean }).firstTry ? "ok" : "late"}`}>
+                    <span className="slot-check" aria-hidden>✓</span>
+                    <b>{it.title[lang]}</b>
+                    <span>{getDistrict((s as { slug: string }).slug)?.name[lang]}</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className={`sticker${isActive ? " is-active" : ""}${lifted ? " is-lifted" : ""}${tries ? " is-missed" : ""}`}
+                    aria-pressed={isActive}
+                    aria-label={`${it.title[lang]}. ${it.hint[lang]}`}
+                    onPointerDown={(e) => onStickerDown(e, it.id)}
+                    onPointerMove={onStickerMove}
+                    onPointerUp={onStickerUp}
+                    onPointerCancel={() => { press.current = null; setDrag(null); setHot(null); }}
+                    onPointerLeave={resetLean}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActive(isActive ? null : it.id); } }}
+                  >
+                    <span className="sticker-art">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={img(it.id)} alt="" draggable={false} />
                     </span>
-                  </span>
-                </button>
+                    <b className="sticker-name">{it.title[lang]}</b>
+                    <span className="sticker-hint">{it.hint[lang]}</span>
+                  </button>
+                )}
               </li>
             );
           })}
@@ -157,18 +239,37 @@ export default function MatchGame({ lang }: { lang: Lang }) {
             lang={lang}
             label={gu ? "જિલ્લા પર કાર્ડ મૂકો" : "Drop cards on districts"}
             fills={fills}
-            marks={marks}
+            stickers={stickers}
+            hot={hot}
             showSelectedLabel={false}
             onSelect={(slug) => active && place(slug, active)}
-            onDropItem={place}
           />
           {toast && (
-            <div role="status" style={{ position: "absolute", left: 12, top: 12, background: toast.ok ? "var(--green)" : "var(--terracotta)", color: "#fff", padding: "8px 14px", borderRadius: 10, fontWeight: 700, fontSize: 14 }}>
+            <div role="status" style={{ position: "absolute", left: 12, bottom: 4, background: toast.ok ? "var(--green)" : "var(--terracotta)", color: "#fff", padding: "8px 14px", borderRadius: 10, fontWeight: 700, fontSize: 14 }}>
               {toast.text}
             </div>
           )}
         </div>
       </div>
+      {drag && (
+        <div
+          className={`sticker-ghost is-${drag.phase}`}
+          aria-hidden
+          style={{
+            width: drag.w,
+            height: drag.h,
+            transform:
+              drag.phase === "move"
+                ? `translate(${drag.x - drag.ox}px, ${drag.y - drag.oy}px) rotate(${drag.tilt}deg) scale(1.12)`
+                : drag.phase === "land"
+                  ? `translate(${(drag.tx ?? 0) - drag.w * 0.2}px, ${(drag.ty ?? 0) - drag.h * 0.2}px) scale(0.4)`
+                  : `translate(${drag.home.left}px, ${drag.home.top}px) rotate(0deg) scale(1)`,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img(drag.id)} alt="" />
+        </div>
+      )}
       {finished && (
         <div style={{ background: "var(--ink)", color: "#fff", borderRadius: 16, padding: 22, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
           <div className="stack" style={{ gap: 4 }}>

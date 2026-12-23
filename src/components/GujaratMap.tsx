@@ -16,12 +16,16 @@ type Props = {
   onDropItem?: (slug: string, itemId: string) => void;
   /** small labels drawn on districts, e.g. matched items */
   marks?: Record<string, string>;
+  /** district lit up by a drag that the parent tracks itself (pointer drag) */
+  hot?: string | null;
+  /** sticker images pinned on districts */
+  stickers?: Record<string, string[]>;
 };
 
-export default function GujaratMap({ lang, selected, onSelect, label, fills, showSelectedLabel = true, onDropItem, marks }: Props) {
+export default function GujaratMap({ lang, selected, onSelect, label, fills, showSelectedLabel = true, onDropItem, marks, hot, stickers }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<string | null>(null);
-  const hoverSlug = dragOver ?? hover;
+  const hoverSlug = hot ?? dragOver ?? hover;
   const hovered = hoverSlug ? gujaratMap.shapes.find((s) => s.slug === hoverSlug) : null;
   const sel = selected ? gujaratMap.shapes.find((s) => s.slug === selected) : null;
   return (
@@ -33,8 +37,9 @@ export default function GujaratMap({ lang, selected, onSelect, label, fills, sho
             <path
               key={s.slug}
               d={s.d}
+              data-slug={s.slug}
               className={s.slug === selected ? "sel" : undefined}
-              style={dragOver === s.slug ? { fill: "#E8900C" } : fills?.[s.slug] && s.slug !== selected ? { fill: fills[s.slug] } : undefined}
+              style={dragOver === s.slug || hot === s.slug ? { fill: "#E8900C" } : fills?.[s.slug] && s.slug !== selected ? { fill: fills[s.slug] } : undefined}
               onDragOver={onDropItem ? (e) => { e.preventDefault(); if (dragOver !== s.slug) setDragOver(s.slug); } : undefined}
               onDragLeave={onDropItem ? () => setDragOver(null) : undefined}
               onDrop={onDropItem ? (e) => { e.preventDefault(); setDragOver(null); const id = e.dataTransfer.getData("text/plain"); if (id) onDropItem(s.slug, id); } : undefined}
@@ -62,6 +67,15 @@ export default function GujaratMap({ lang, selected, onSelect, label, fills, sho
             <text x={s.cx} y={s.cy + 7} textAnchor="middle" style={{ font: "800 20px var(--font-head)", fill: "#fff" }}>{marks[s.slug]}</text>
           </g>
         ))}
+        {stickers && gujaratMap.shapes.filter((s) => stickers[s.slug]?.length).map((s) =>
+          stickers[s.slug].map((src, i, all) => {
+            const size = 92;
+            const dx = (i - (all.length - 1) / 2) * 46;
+            return (
+              <image key={`st-${s.slug}-${i}`} href={src} x={s.cx - size / 2 + dx} y={s.cy - size / 2 - 6} width={size} height={size} className="map-sticker" style={{ pointerEvents: "none" }} />
+            );
+          }),
+        )}
         {showSelectedLabel && sel && (
           <text x={sel.cx} y={sel.cy} textAnchor="middle" style={{ font: "800 30px var(--font-head)", fill: "#fff", pointerEvents: "none" }}>
             {getDistrict(sel.slug)?.name[lang]}

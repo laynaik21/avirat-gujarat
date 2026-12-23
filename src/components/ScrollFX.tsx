@@ -65,6 +65,8 @@ export default function ScrollFX() {
           const el = e.target as HTMLElement;
           el.classList.add("fx-in");
           el.querySelectorAll<HTMLElement>(".num").forEach((n) => {
+            // live numbers in games and counters belong to React: leave them alone
+            if (n.closest("[data-live]") || el.querySelector("button")) return;
             if (el.matches(".pulse-item, .state-strip, .card")) countUp(n);
           });
           io.unobserve(el);
