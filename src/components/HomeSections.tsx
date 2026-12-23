@@ -351,7 +351,7 @@ export function Leadership({ lang }: { lang: Lang }) {
             <figure key={l.id} className="card" style={{ margin: 0, overflow: "hidden", display: "flex", flexWrap: "wrap", background: "var(--sand)" }}>
               <div style={{ flex: "1 1 200px", minHeight: 280, position: "relative", background: "#e6d8c0", display: "grid", placeItems: "center" }}>
                 {l.photo ? (
-                  <Image src={l.photo} alt={`${l.role.en}`} fill sizes="(max-width: 700px) 100vw, 300px" style={{ objectFit: "cover" }} />
+                  <Image src={l.photo} alt={`${l.role.en}`} fill sizes="(max-width: 700px) 100vw, 300px" style={{ objectFit: "cover", objectPosition: l.focus ?? "center top" }} />
                 ) : (
                   <span className="small muted" style={{ padding: 16, textAlign: "center" }}>{gu ? `[${l.role.gu}નો ફોટો]` : `[${l.role.en} photo]`}</span>
                 )}
