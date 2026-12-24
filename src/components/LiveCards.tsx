@@ -21,7 +21,8 @@ import {
  *  - green power: 10 s into the visit
  *  - exports: 30 s into the visit
  *  - milk: on the 3rd page
- * After 15 s an open card folds into a small pill (not while the visitor hovers it).
+ * After 15 s an open card folds into a small pill (not while the visitor hovers it); its × folds it too.
+ * Only the pill's own × closes it for good.
  * Pills stack in the corner and keep counting. Site-wide pills stay on every page of the visit
  * until the visitor closes them one by one; a district pill lives only on its own district page.
  */
@@ -285,15 +286,6 @@ export default function LiveCards({ lang }: { lang: Lang }) {
     });
   }
 
-  function closeCard(card: LiveCard) {
-    freeAt.current = Date.now() + GAP_MS;
-    out(card.id, () => {
-      openRef.current = null;
-      setOpen(null);
-      setPills((ps) => ps.filter((x) => x !== card.id));
-    });
-  }
-
   function closePill(id: string) {
     out(`pill-${id}`, () => setPills((ps) => ps.filter((x) => x !== id)));
   }
@@ -389,8 +381,9 @@ export default function LiveCards({ lang }: { lang: Lang }) {
         <button
           type="button"
           className="gp-x"
-          onClick={() => closeCard(card)}
-          aria-label={gu ? "બંધ કરો" : "Close"}
+          onClick={() => fold(card)}
+          aria-label={gu ? "નાનું કરો" : "Minimise"}
+          title={gu ? "નાનું કરો" : "Minimise"}
         >
           ×
         </button>
