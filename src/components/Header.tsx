@@ -19,7 +19,7 @@ export default function Header({ lang }: { lang: Lang }) {
   const clear = isHome && !scrolled && !open;
   const swap = (to: Lang) => pathname.replace(/^\/(gu|en)(?=\/|$)/, `/${to}`);
   const links = [
-    { href: `/${lang}#pillars`, label: ui.navPillars[lang] },
+    { href: `/${lang}/departments`, label: ui.navDepartments[lang] },
     { href: `/${lang}/districts`, label: ui.navDistricts[lang] },
     { href: `/${lang}/play`, label: ui.navPlay[lang] },
     { href: `/${lang}#stories`, label: ui.navStories[lang] },

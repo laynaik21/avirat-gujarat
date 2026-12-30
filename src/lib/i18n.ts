@@ -20,6 +20,7 @@ export const ui = {
     en: "Gujarat's growth, governance and policy — with sources.",
   },
   navPillars: { gu: "ચાર સ્તંભ", en: "Four pillars" },
+  navDepartments: { gu: "વિભાગો", en: "Departments" },
   navDistricts: { gu: "મારો જિલ્લો", en: "My district" },
   navPlay: { gu: "રમો", en: "Play" },
   navStories: { gu: "લોકોની વાત", en: "Stories" },

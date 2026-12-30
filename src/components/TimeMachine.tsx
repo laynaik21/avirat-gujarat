@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
+import { DEPT_NAMES } from "@/content/deptNames";
 import { COUNTERS, MILESTONES, SOURCES, TM_FIRST, TM_LAST, WINDOWS, type Counter, type Point } from "@/content/timeMachine";
 
 /**
@@ -223,7 +224,7 @@ export default function TimeMachine({ lang }: { lang: Lang }) {
               >
                 <span className="tm-when">{m.when[lang]}</span>
                 <p className="tm-title">{m.title[lang]}</p>
-                <span className="tm-dept">{m.dept[lang]}</span>
+                <span className="tm-dept">{DEPT_NAMES[m.dept]?.short[lang]}</span>
                 <span className="src">
                   {m.src.map((code, i) => {
                     const s = SOURCES[code];
