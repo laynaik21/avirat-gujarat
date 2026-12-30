@@ -705,3 +705,79 @@ main .eyebrow::before { content: ""; display: inline-block; width: 0.85em; heigh
 }
 @media (prefers-reduced-motion: reduce) { .cluster-orn img, .cluster-orn.is-kandil img { animation: none; } }
 .has-cluster::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; z-index: 2; background: url(/images/craft/band-patola.webp) repeat-x 0 50% / auto 12px; filter: drop-shadow(0 2px 3px rgba(42, 27, 18, 0.2)); }
+
+/* ---------- the Gujarat time machine (home) ---------- */
+.tm { background: var(--sand); position: relative; }
+.tm::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; background: url(/images/craft/band-patola.webp) repeat-x 0 50% / auto 7px; opacity: 0.9; }
+.tm-windows { display: flex; flex-wrap: wrap; gap: 8px; }
+.tm-win { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 9px 16px; border-radius: 14px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; line-height: 1.25; transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease); }
+.tm-win b { font-family: var(--font-head); font-size: 18px; }
+.tm-win span { font-size: 12.5px; color: var(--ink-3); }
+.tm-win:hover { border-color: var(--saffron); }
+.tm-win:active { transform: scale(0.97); }
+.tm-win[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tm-win[aria-pressed="true"] span { color: var(--on-dark-2); }
+
+.tm-dial { background: var(--card); border-radius: var(--radius); padding: 22px 26px 34px; }
+.tm-year-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-bottom: 8px; }
+.tm-year { font-size: clamp(52px, 8vw, 88px); line-height: 1; color: var(--saffron-text); font-variant-numeric: tabular-nums; }
+.tm-track { position: relative; height: 44px; }
+/* the stitched line: a dashed thread, saffron up to the chosen year */
+.tm-stitch { position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%); background: repeating-linear-gradient(90deg, var(--line-2) 0 10px, transparent 10px 16px); }
+.tm-stitch::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--tm-pct); background: repeating-linear-gradient(90deg, var(--saffron) 0 10px, transparent 10px 16px); transition: width 0.25s var(--ease); }
+.tm-knots i { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--card); border: 2px solid var(--line-2); transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease); }
+.tm-knots i.past { border-color: var(--saffron); }
+.tm-knots i.on { background: var(--terracotta); border-color: var(--terracotta); transform: scale(1.15); }
+.tm-range { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tm-range::-webkit-slider-runnable-track { height: 44px; background: transparent; }
+.tm-range::-moz-range-track { height: 44px; background: transparent; }
+.tm-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: 7px; border-radius: 50%; background: radial-gradient(circle, #f7f4ec 0 22%, #aeb8bd 23% 30%, var(--saffron) 31% 100%); border: 3px solid var(--ink); box-shadow: 0 4px 10px rgba(42, 27, 18, 0.25); }
+.tm-range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #f7f4ec 0 22%, #aeb8bd 23% 30%, var(--saffron) 31% 100%); border: 3px solid var(--ink); box-shadow: 0 4px 10px rgba(42, 27, 18, 0.25); }
+.tm-range:focus-visible { outline: none; }
+.tm-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--saffron); outline-offset: 2px; }
+.tm-ticks { position: relative; height: 18px; font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.tm-ticks span { position: absolute; transform: translateX(-50%); }
+.tm-ticks span:first-child { transform: none; }
+.tm-ticks span:last-child { transform: translateX(-100%); }
+
+.tm-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.tm-counter { background: var(--card); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+.tm-label { font-weight: 700; font-size: 15px; color: var(--ink-2); }
+.tm-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.tm-value { font-size: clamp(34px, 4vw, 44px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tm-unit { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.tm-for { font-size: 14px; color: var(--ink-2); }
+.tm-up { color: var(--green); }
+.tm-down { color: var(--green); }
+.tm-note { font-size: 12.5px; color: var(--ink-3); font-style: italic; }
+.tm-counter .src { margin-top: auto; padding-top: 6px; }
+.tm .src { display: block; line-height: 1.45; }
+.tm .src::before { margin-right: 6px; vertical-align: 2px; }
+.tm .src a { color: inherit; }
+.tm-older { color: var(--ink-3); }
+
+.tm-cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.tm-card { background: var(--card); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; border-left: 4px solid var(--saffron); }
+.tm-when { font-family: var(--font-head); font-weight: 800; color: var(--terracotta); font-size: 15px; }
+.tm-title { margin: 0; font-weight: 600; line-height: 1.45; }
+.tm-dept { font-size: 13px; color: var(--ink-3); font-weight: 600; }
+.tm-card .src { margin-top: auto; }
+.tm-drop { animation: tmDrop 0.5s var(--ease) both; }
+@keyframes tmDrop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 720px) {
+  .tm-dial { padding: 18px 18px 30px; }
+  .tm-win { padding: 8px 12px; }
+  .tm-knots i { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .tm-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tm-counter { padding: 14px 14px 16px; gap: 4px; }
+  .tm-label { font-size: 13px; line-height: 1.35; }
+  .tm-value { font-size: 26px; }
+  .tm-unit, .tm-for { font-size: 12.5px; }
+  .tm-note { font-size: 11.5px; }
+  .tm .src { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-drop { animation: none; }
+  .tm-stitch::after, .tm-knots i, .tm-win { transition: none; }
+}

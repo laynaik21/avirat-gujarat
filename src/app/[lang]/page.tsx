@@ -7,6 +7,7 @@ import DistrictExplorer from "@/components/DistrictExplorer";
 import GuessGame from "@/components/GuessGame";
 import PledgeSection from "@/components/PledgeSection";
 import HeroCarousel from "@/components/HeroCarousel";
+import TimeMachine from "@/components/TimeMachine";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -16,6 +17,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     <>
       <SeasonLayer lang={lang} />
       <HeroCarousel lang={lang} />
+      <TimeMachine lang={lang} />
       <Pulse lang={lang} />
       <Leadership lang={lang} />
       <PillarCards lang={lang} />
