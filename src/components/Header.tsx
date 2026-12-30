@@ -22,7 +22,7 @@ export default function Header({ lang }: { lang: Lang }) {
     { href: `/${lang}/departments`, label: ui.navDepartments[lang] },
     { href: `/${lang}/districts`, label: ui.navDistricts[lang] },
     { href: `/${lang}/play`, label: ui.navPlay[lang] },
-    { href: `/${lang}#stories`, label: ui.navStories[lang] },
+    { href: `/${lang}/stories`, label: ui.navStories[lang] },
     { href: `/${lang}/pledge`, label: ui.navJoin[lang] },
   ];
   return (

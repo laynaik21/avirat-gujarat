@@ -25,7 +25,7 @@ function shuffle<T>(a: T[]) {
   return b;
 }
 
-const img = (id: string) => `/images/match/${id}.webp`;
+const img = (id: string) => `/images/match/${id}.svg`;
 
 export default function MatchGame({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
@@ -172,7 +172,7 @@ export default function MatchGame({ lang }: { lang: Lang }) {
   async function makeCard(p: Profile) {
     const blob = await drawShareCard({
       eyebrow: gu ? "જિલ્લો ઓળખો" : "Match the district",
-      headline: gu ? "ગુજરાતની ઓળખ: કયું ક્યાં છે?" : "Gujarat's landmarks: what is where?",
+      headline: gu ? "ગુજરાતનો વિકાસ: કયો પ્રોજેક્ટ ક્યાં?" : "Gujarat's development: which project is where?",
       big: `${score}/${round.length}`,
       bigLabel: gu ? "પહેલા પ્રયાસે સાચા. તમે કેટલા ઓળખી શકો?" : "right on the first try. How many can you get?",
       name: p.name,
@@ -207,12 +207,12 @@ export default function MatchGame({ lang }: { lang: Lang }) {
       <div className="row-between" style={{ alignItems: "center" }}>
         <div className="stack" style={{ gap: 4 }}>
           <span className="eyebrow">{gu ? "જિલ્લો ઓળખો" : "Match the district"}</span>
-          <h3 className="h2" style={{ fontSize: 32 }}>{gu ? "કયું ક્યાં છે?" : "What is where?"}</h3>
+          <h3 className="h2" style={{ fontSize: 32 }}>{gu ? "કયો પ્રોજેક્ટ ક્યાં?" : "Which project is where?"}</h3>
         </div>
         <span className="num" style={{ fontSize: 28 }}>{done.length}/{round.length}</span>
       </div>
       <p className="small muted" style={{ margin: 0 }}>
-        {gu ? "દરેક સ્ટિકર ઉપાડો અને નકશા પર સાચા જિલ્લામાં મૂકો. અથવા સ્ટિકર દબાવો, પછી જિલ્લો." : "Pick up each sticker and drop it on the right district. Or tap a sticker, then tap the district."}
+        {gu ? "દરેક વિકાસ પ્રોજેક્ટનું સ્ટિકર ઉપાડો અને નકશા પર સાચા જિલ્લામાં મૂકો. અથવા સ્ટિકર દબાવો, પછી જિલ્લો." : "Pick up each development project and drop it on the right district. Or tap a sticker, then tap the district."}
       </p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
         <ol className="sticker-tray">

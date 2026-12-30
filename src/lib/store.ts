@@ -11,7 +11,7 @@ import { getDistrict } from "@/content/districts";
  * With neither, submissions are only logged on the server.
  */
 export type Submission = {
-  type: "register" | "pledge" | "guess" | "match" | "budget" | "budget-guest" | "bingo" | "passport";
+  type: "register" | "pledge" | "guess" | "match" | "budget" | "budget-guest" | "bingo" | "passport" | "thennow" | "order";
   name: string;
   phone: string;
   email?: string;

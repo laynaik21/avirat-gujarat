@@ -10,8 +10,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   return lang === "en"
-    ? { title: "My Gujarat: travel bingo", description: "Tick the places of Gujarat you've been to and share how much of Gujarat you have seen." }
-    : { title: "મેં ફરેલું ગુજરાત: બિંગો", description: "ગુજરાતમાં જ્યાં ફર્યા હો ત્યાં ટિક કરો અને શેર કરો કે તમે કેટલું ગુજરાત ફર્યા." };
+    ? { title: "Development bingo", description: "Tick the Gujarat schemes and projects you have used or seen, and share your card." }
+    : { title: "વિકાસ બિંગો", description: "તમે વાપરેલી કે જોયેલી ગુજરાતની યોજનાઓ અને પ્રોજેક્ટ પર ટિક કરો અને શેર કરો." };
 }
 
 export default async function BingoPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -23,8 +23,8 @@ export default async function BingoPage({ params }: { params: Promise<{ lang: st
       <section className="section-tight" style={{ background: "var(--ink)", color: "#fff" }}>
         <div className="wrap stack" style={{ gap: 12 }}>
           <a href={`/${lang}/play`} className="breadcrumb">← {gu ? "ગમ્મત સાથે ગુજરાત" : "Gujarat, with fun"}</a>
-          <h1 className="h1" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>{gu ? "મેં ફરેલું ગુજરાત" : "My Gujarat"}</h1>
-          <p className="hero-sub">{gu ? "ગુજરાતની ટોપ 25 જગ્યાઓનું બિંગો. જ્યાં ગયા હો ત્યાં ટિક કરો અને મિત્રોને પૂછો: તમે કેટલું ફર્યા?" : "A bingo of Gujarat's top 25 places. Tick where you've been and ask your friends: how much have you seen?"}</p>
+          <h1 className="h1" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>{gu ? "વિકાસ બિંગો" : "Development bingo"}</h1>
+          <p className="hero-sub">{gu ? "25 યોજનાઓ અને પ્રોજેક્ટ. તમે કેટલાં વાપર્યાં કે જોયાં? ટિક કરો અને મિત્રોને પૂછો." : "25 schemes and projects. How many have you used or seen? Tick them and ask your friends."}</p>
         </div>
       </section>
       <section className="section-tight">

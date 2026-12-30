@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CATEGORY_CARDS, OG_CARD, PLACES, bingoLines, iconOf, photoOf, type BingoCard } from "@/content/places";
+import { bingoLines } from "@/content/places";
+import { DEV_SIZE, DEV_SQUARES } from "@/content/devBingo";
 import { getDistrict } from "@/content/districts";
 import type { Lang } from "@/lib/i18n";
 import { toggleTick, useTicked } from "@/lib/bingo";
@@ -11,7 +12,10 @@ import RegisterSheet from "./RegisterSheet";
 import ShareModal from "./ShareModal";
 import Confetti from "./Confetti";
 
-function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero?: boolean }) {
+type BingoCard = { id: string; title: { gu: string; en: string }; size: number; cells: { id: string; icon: string; label: { gu: string; en: string } }[] };
+const DEV_CARD: BingoCard = { id: "dev", title: { gu: "મારા ગુજરાતનો વિકાસ", en: "My Gujarat's development" }, size: DEV_SIZE, cells: DEV_SQUARES };
+
+function Board({ card, lang }: { card: BingoCard; lang: Lang }) {
   const gu = lang === "gu";
   const ticked = useTicked();
   const profile = useProfile();
@@ -32,25 +36,25 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
     const newLines = bingoLines(card.size, after).length;
     toggleTick(id);
     if (newLines > lines.length) {
-      setToast(newLines === 2 * card.size + 2 ? (gu ? "આખું કાર્ડ! તમે સાચા ગુજરાતી પ્રવાસી છો 🎉" : "Full card! A true Gujarat traveller 🎉") : (gu ? "બિંગો! 🎉" : "Bingo! 🎉"));
+      setToast(newLines === 2 * card.size + 2 ? (gu ? "આખું કાર્ડ! તમે ગુજરાતના વિકાસના સાક્ષી છો 🎉" : "Full card! You've seen Gujarat's growth up close 🎉") : (gu ? "બિંગો! 🎉" : "Bingo! 🎉"));
       setBurst((b) => b + 1);
       window.setTimeout(() => setToast(""), 2200);
     }
   }
 
   const shareText = gu
-    ? `મેં ${card.title.gu}માંથી ${count}/${total} જગ્યાઓ ફરી લીધી! તમે કેટલું ફર્યા?`
-    : `I've been to ${count} of ${total} places on the ${card.title.en} card! How many have you seen?`;
+    ? `ગુજરાતના વિકાસની ${total}માંથી ${count} યોજનાઓ અને પ્રોજેક્ટ મેં જોયાં કે વાપર્યાં! તમે?`
+    : `I've used or seen ${count} of ${total} of Gujarat's development schemes and projects! How many have you?`;
   const linkFor = (p: Profile) => `${window.location.origin}/${lang}/play/bingo?ref=${refCode(p)}`;
 
   async function makeCard(p: Profile) {
     const b = await drawBingoCard({
-      eyebrow: gu ? "મેં ફરેલું ગુજરાત" : "My Gujarat",
+      eyebrow: gu ? "વિકાસ બિંગો" : "Development bingo",
       title: card.title[lang],
       count: `${count}/${total}`,
-      countLabel: gu ? "જગ્યાઓ મેં ફરી લીધી. તમે?" : "places I've been to. You?",
+      countLabel: gu ? "યોજનાઓ અને પ્રોજેક્ટ મેં જોયાં કે વાપર્યાં. તમે?" : "schemes and projects I've used or seen. You?",
       size: card.size,
-      cells: card.cells.map((c) => ({ label: c.label[lang], ticked: ticked.has(c.id), image: photoOf(c.id) ?? undefined })),
+      cells: card.cells.map((c) => ({ label: `${c.icon} ${c.label[lang]}`, ticked: ticked.has(c.id) })),
       lines,
       name: p.name,
       district: getDistrict(p.district)?.name[lang] ?? "",
@@ -76,26 +80,25 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
   }
 
   return (
-    <div className={`card bingo ${hero ? "bingo-hero" : ""}`}>
+    <div className="card bingo bingo-hero bingo-dev">
       <div className="row-between" style={{ alignItems: "flex-end", gap: 12, flexWrap: "wrap" }}>
         <div className="stack" style={{ gap: 4 }}>
-          <span className="eyebrow">{card.icon} {hero ? (gu ? "ગુજરાતની ટોપ 25" : "Gujarat's top 25") : (gu ? "કેટેગરી બિંગો" : "Category bingo")}</span>
-          <h2 className="h2" style={{ fontSize: hero ? "clamp(30px, 4.5vw, 44px)" : 30, margin: 0 }}>{card.title[lang]}</h2>
+          <span className="eyebrow">{gu ? "વિકાસ બિંગો" : "Development bingo"}</span>
+          <h2 className="h2" style={{ fontSize: "clamp(30px, 4.5vw, 44px)", margin: 0 }}>{card.title[lang]}</h2>
         </div>
-        <span className="num" style={{ fontSize: hero ? 44 : 34, color: "var(--saffron-text)" }} aria-live="polite">
+        <span className="num" style={{ fontSize: 44, color: "var(--saffron-text)" }} aria-live="polite">
           {count}/{total}{lines.length > 0 && <span className="bingo-badge">{gu ? `${lines.length} બિંગો` : `${lines.length} bingo`}</span>}
         </span>
       </div>
-      <p className="small muted" style={{ margin: 0 }}>{gu ? "જ્યાં ગયા હો ત્યાં ટિક કરો. આડી, ઊભી કે ત્રાંસી લાઇન પૂરી થાય એટલે બિંગો!" : "Tick the places you've been. Complete a row, column or diagonal for a bingo!"}</p>
+      <p className="small muted" style={{ margin: 0 }}>{gu ? "જે યોજના કે પ્રોજેક્ટ તમે વાપર્યો કે જોયો હોય તેના પર ટિક કરો. આડી, ઊભી કે ત્રાંસી લાઇન પૂરી થાય એટલે બિંગો!" : "Tick each scheme or project you have used or seen. Complete a row, column or diagonal for a bingo!"}</p>
       <div className="bingo-grid" style={{ gridTemplateColumns: `repeat(${card.size}, 1fr)` }} role="group" aria-label={card.title[lang]}>
         {card.cells.map((c, i) => {
           const on = ticked.has(c.id);
           return (
             <button key={c.id} type="button" aria-pressed={on} aria-label={c.label[lang]} className={`bingo-cell ${on ? "on" : ""} ${inLine.has(i) ? "line" : ""}`} onClick={() => onTick(i)}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- small local tiles */}
-              {photoOf(c.id) ? <img src={photoOf(c.id)!} alt="" loading="lazy" decoding="async" /> : <span className="bingo-art" aria-hidden="true">{iconOf(c.id)}</span>}
+              <span className="bingo-art" aria-hidden="true">{c.icon}</span>
               <span className="bingo-name">{c.label[lang]}</span>
-              {on && <span className="bingo-stamp" aria-hidden="true">{gu ? "ફર્યા ✓" : "Been ✓"}</span>}
+              {on && <span className="bingo-stamp" aria-hidden="true">{gu ? "હા ✓" : "Yes ✓"}</span>}
             </button>
           );
         })}
@@ -128,26 +131,14 @@ function Board({ card, lang, hero = false }: { card: BingoCard; lang: Lang; hero
 
 export default function BingoGame({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
-  const ticked = useTicked();
-  const [open, setOpen] = useState<string | null>(null);
-  const card = CATEGORY_CARDS.find((c) => c.id === open);
   return (
-    <div className="stack" style={{ gap: 28 }}>
-      <Board card={OG_CARD} lang={lang} hero />
-      <div className="stack" style={{ gap: 14 }}>
-        <div className="row-between" style={{ alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
-          <h2 className="h3" style={{ margin: 0 }}>{gu ? "વધુ ફર્યા છો? કેટેગરી પ્રમાણે બિંગો" : "Been around more? Bingo by category"}</h2>
-          <span className="small muted">{gu ? `કુલ ${ticked.size}/${PLACES.length} જગ્યાઓ` : `${ticked.size} of ${PLACES.length} places in all`}</span>
-        </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {CATEGORY_CARDS.map((c) => (
-            <button key={c.id} type="button" className={`chip chip-btn ${open === c.id ? "chip-on" : ""}`} aria-pressed={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
-              {c.icon} {c.title[lang]}
-            </button>
-          ))}
-        </div>
-        {card && <Board key={card.id} card={card} lang={lang} />}
-      </div>
+    <div className="stack" style={{ gap: 18 }}>
+      <Board card={DEV_CARD} lang={lang} />
+      <p className="small muted" style={{ margin: 0 }}>
+        {gu
+          ? "દરેક ખાનું ગુજરાત સરકાર કે કેન્દ્રની યોજના કે પ્રોજેક્ટ છે; વિગત અને સ્ત્રોત વિભાગોનાં પાનાં પર છે."
+          : "Every square is a government scheme or project; details and sources are on the department pages."}
+      </p>
     </div>
   );
 }

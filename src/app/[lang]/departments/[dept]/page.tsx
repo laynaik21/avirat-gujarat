@@ -7,6 +7,7 @@ import { DEPT_NAMES } from "@/content/deptNames";
 import { MILESTONES } from "@/content/timeMachine";
 import DeptGrowth from "@/components/DeptGrowth";
 import SourceLinks from "@/components/SourceLinks";
+import { STORIES, STORY_TYPES } from "@/content/stories";
 
 export function generateStaticParams() {
   return LANGS.flatMap((lang) => DEPARTMENTS.map((d) => ({ lang, dept: d.slug })));
@@ -33,6 +34,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ lan
   const gu = lang === "gu";
   const name = DEPT_NAMES[d.slug];
   const milestones = MILESTONES.filter((m) => m.dept === d.slug);
+  const stories = STORIES.filter((st) => st.depts.includes(d.slug));
   const idx = DEPARTMENTS.findIndex((x) => x.slug === d.slug);
   const prev = DEPARTMENTS[(idx - 1 + DEPARTMENTS.length) % DEPARTMENTS.length];
   const next = DEPARTMENTS[(idx + 1) % DEPARTMENTS.length];
@@ -156,15 +158,31 @@ export default async function DepartmentPage({ params }: { params: Promise<{ lan
       ) : null}
 
       <section className="section-tight">
-        <div className="wrap">
-          <div className="dept-soon">
-            <span className="dept-step">{gu ? "આવી રહ્યું છે" : "Coming next"}</span>
-            <p className="muted" style={{ margin: 0 }}>
-              {gu
-                ? "જિલ્લાવાર નકશો (જિલ્લાવાર સરકારી આંકડા મળે ત્યારે) અને આ વિભાગ પરના કેસ સ્ટડી અને સંશોધન પત્રો."
-                : "A district map (once district-wise government figures are in) and case studies and papers on this department."}
-            </p>
+        <div className="wrap stack-lg">
+          <div className="stack">
+            <span className="dept-step">{num()} · {gu ? "સફળતાની વાતો" : "Success stories"}</span>
+            <h2 className="h2">{gu ? "ઊંડાણમાં: કેસ સ્ટડી અને સંશોધન" : "In depth: case studies and research"}</h2>
           </div>
+          <div className="hub-grid">
+            {stories.map((st) => (
+              <Link key={st.slug} href={`/${lang}/stories/${st.slug}`} className="hub-card">
+                <span className="scheme-kind">{STORY_TYPES.find((x) => x.id === st.type)?.name[lang]}</span>
+                <b className="hub-title">{st.title[lang]}</b>
+                <span className="small muted">{st.summary[lang]}</span>
+              </Link>
+            ))}
+            <div className="hub-card hub-soon">
+              <span className="scheme-kind">{gu ? "કેસ સ્ટડી અને સંશોધન" : "Case studies and research"}</span>
+              <b className="hub-title">{gu ? "ટૂંક સમયમાં" : "Coming soon"}</b>
+              <span className="small muted">
+                {gu ? `${name.short.gu} પરની વાતો અને અભ્યાસ અહીં આવશે.` : `Stories and studies on ${name.short.en.toLowerCase()} will appear here.`}
+              </span>
+              <Link href={`/${lang}/stories?dept=${d.slug}`} className="small">{gu ? "સફળતાની વાતો જુઓ →" : "See success stories →"}</Link>
+            </div>
+          </div>
+          <p className="small muted" style={{ margin: 0 }}>
+            {gu ? "જિલ્લાવાર નકશો, જિલ્લાવાર સરકારી આંકડા મળે ત્યારે ઉમેરાશે." : "A district map will be added once district-wise government figures are in."}
+          </p>
         </div>
       </section>
 
