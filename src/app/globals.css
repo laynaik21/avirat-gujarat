@@ -257,42 +257,14 @@ button { font: inherit; }
   .budget-hint { display: none; }
 }
 
-/* મેં ફરેલું ગુજરાત: bingo */
-.bingo { padding: 28px; display: flex; flex-direction: column; gap: 16px; position: relative; }
-.bingo-hero { border: 2px solid var(--saffron); }
-.bingo-grid { display: grid; gap: 8px; }
-.bingo-cell { position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; border-radius: 12px; border: 0; background: var(--sand-2); cursor: pointer; transition: transform 0.12s, box-shadow 0.2s; box-shadow: 0 1px 3px rgba(42, 27, 18, 0.18); }
-.bingo-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) brightness(0.92); transition: filter 0.35s ease, transform 0.35s ease; }
-.bingo-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 18%; font-size: 40px; background: radial-gradient(circle at 30% 20%, #f2b65a, #b23a1e); filter: grayscale(0.8); transition: filter 0.35s; }
-.bingo-cell.on .bingo-art { filter: none; }
-.bingo-cell::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26, 15, 8, 0.85) 0%, rgba(26, 15, 8, 0.15) 55%, rgba(26, 15, 8, 0) 70%); }
-.bingo-cell:hover img { filter: grayscale(0.4) brightness(1); transform: scale(1.04); }
-.bingo-cell:active { transform: scale(0.96); }
-.bingo-cell:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
-.bingo-name { position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 1; color: #fff; font: 700 14px/1.15 var(--font-head); text-align: left; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
-.bingo-cell.on img { filter: none; }
-.bingo-cell.on { box-shadow: 0 0 0 3px var(--saffron), 0 6px 16px rgba(232, 144, 12, 0.35); }
-.bingo-cell.line { box-shadow: 0 0 0 3px var(--terracotta), 0 6px 18px rgba(178, 58, 30, 0.45); }
-.bingo-stamp { position: absolute; top: 7px; right: 7px; z-index: 2; padding: 4px 8px; border: 2.5px solid #fff; border-radius: 8px; background: var(--saffron); color: var(--ink); font: 800 13px/1 var(--font-head); transform: rotate(-12deg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); animation: stamp 0.28s cubic-bezier(0.2, 1.6, 0.4, 1); }
-.bingo-cell.line .bingo-stamp { background: var(--terracotta); color: #fff; }
 @keyframes stamp { from { transform: rotate(-12deg) scale(2.2); opacity: 0; } }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
 .confetti i { position: absolute; top: -20px; border-radius: 2px; animation-name: fall; animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); animation-fill-mode: forwards; }
 @keyframes fall { to { transform: translate(var(--drift), 900px) rotate(var(--rot)); opacity: 0.2; } }
-.bingo-badge { display: inline-block; margin-left: 10px; padding: 4px 10px; border-radius: 999px; background: var(--terracotta); color: #fff; font-size: 14px; vertical-align: middle; }
-.bingo-toast { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); background: var(--ink); color: #fff; padding: 16px 26px; border-radius: 16px; font: 800 26px var(--font-head); box-shadow: 0 12px 40px rgba(0,0,0,0.25); pointer-events: none; animation: pop 0.3s ease; text-align: center; }
 @keyframes pop { from { transform: translate(-50%, -50%) scale(0.7); opacity: 0; } }
 .chip-btn { border: 0; cursor: pointer; font-family: inherit; }
 .chip-on { background: var(--ink); color: #fff; }
-@media (max-width: 560px) {
-  .bingo { padding: 16px; }
-  .bingo-grid { gap: 5px; }
-  .bingo-cell { border-radius: 9px; }
-  .bingo-name { font-size: 11px; left: 4px; right: 4px; bottom: 4px; }
-  .bingo-hero .bingo-name { font-size: 9.5px; }
-  .bingo-stamp { font-size: 9px; padding: 2px 4px; border-width: 1.5px; top: 4px; right: 4px; }
-}
-@media (prefers-reduced-motion: reduce) { .bingo-toast, .bingo-stamp { animation: none; } .confetti { display: none; } .bingo-cell img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 
 /* District page */
 .identity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
@@ -909,16 +881,3 @@ a.hub-card:hover { color: var(--ink); box-shadow: 0 12px 28px rgba(42, 27, 18, 0
 .story-body p { margin: 0; font-size: 18px; line-height: 1.75; }
 @media (prefers-reduced-motion: reduce) { .ton-card { animation: none; } .dstamp-btn, .game-link { transition: none; } }
 
-/* development bingo: icon tiles on paper, not photo tiles */
-.bingo-dev .bingo-cell { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line-2); }
-.bingo-dev .bingo-cell::after { display: none; }
-.bingo-dev .bingo-art { background: none; filter: grayscale(0.6) opacity(0.75); padding-bottom: 30%; font-size: 34px; }
-.bingo-dev .bingo-name { color: var(--ink); text-shadow: none; font-size: 13px; text-align: center; }
-.bingo-dev .bingo-cell.on { background: #fdf0d9; }
-.bingo-dev .bingo-cell.on .bingo-art { filter: none; }
-@media (max-width: 720px) { .bingo-dev .bingo-art { font-size: 22px; padding-bottom: 38%; } .bingo-dev .bingo-name { font-size: 9.5px; } }
-@media (max-width: 720px) {
-  .bingo-dev .bingo-art { align-items: flex-start; padding: 6px 0 0; font-size: 18px; }
-  .bingo-dev .bingo-name { bottom: 4px; }
-  .bingo-dev .bingo-stamp { transform: scale(0.75); transform-origin: top right; }
-}

@@ -235,7 +235,6 @@ export default async function DistrictPage({ params }: { params: Promise<{ lang:
           <div className="wrap stack-lg">
             <div className="row-between" style={{ alignItems: "flex-end" }}>
               <div className="stack"><span className="eyebrow">{gu ? "ફરવા જેવું" : "Places to visit"}</span><h2 className="h2">{gu ? `${d.name.gu}માં ${places.length} જોવાલાયક સ્થળો` : `${places.length} places to see in ${d.name.en}`}</h2></div>
-              <Link href={`/${L}/play/bingo`} className="btn btn-saffron">{gu ? "બિંગોમાં ટિક કરો →" : "Tick them in the bingo →"}</Link>
             </div>
             <div className="place-grid">
               {places.map((p) => (

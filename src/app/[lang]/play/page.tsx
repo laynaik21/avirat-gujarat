@@ -22,7 +22,6 @@ export default async function PlayPage({ params }: { params: Promise<{ lang: str
   const gu = lang === "gu";
   const more = [
     { href: `/${lang}/play/passport`, icon: "🛂", title: gu ? "વિભાગ પાસપોર્ટ" : "Department passport", text: gu ? "16 વિભાગની ક્વિઝ, 16 સ્ટેમ્પ" : "16 department quizzes, 16 stamps" },
-    { href: `/${lang}/play/bingo`, icon: "🎯", title: gu ? "વિકાસ બિંગો" : "Development bingo", text: gu ? "તમે વાપરેલી કે જોયેલી 25 યોજનાઓ અને પ્રોજેક્ટ" : "25 schemes and projects you've used or seen" },
     { href: `/${lang}/play/budget`, icon: "💰", title: gu ? "તમે નાણામંત્રી" : "Be the finance minister", text: gu ? "બજેટ વહેંચો, સરકારના બજેટ સાથે સરખાવો" : "Split the budget, compare with the government's" },
   ];
   return (
@@ -40,7 +39,6 @@ export default async function PlayPage({ params }: { params: Promise<{ lang: str
             <a href="#order" className="chip chip-dark">{gu ? "ક્રમમાં ગોઠવો" : "Put it in order"}</a>
             <a href="#match" className="chip chip-dark">{gu ? "પ્રોજેક્ટ ક્યાં?" : "Which project is where?"}</a>
             <a href={`/${lang}/play/passport`} className="chip chip-dark">{gu ? "વિભાગ પાસપોર્ટ" : "Department passport"}</a>
-            <a href={`/${lang}/play/bingo`} className="chip chip-dark">{gu ? "વિકાસ બિંગો" : "Development bingo"}</a>
             <a href={`/${lang}/play/budget`} className="chip chip-dark">{gu ? "તમે નાણામંત્રી" : "Be the finance minister"}</a>
           </div>
         </div>
