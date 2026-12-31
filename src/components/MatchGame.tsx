@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import GujaratMap from "./GujaratMap";
 import RegisterSheet from "./RegisterSheet";
 import ShareModal from "./ShareModal";
-import { matchItems, ROUND_SIZE, type MatchItem } from "@/content/match";
+import { matchItems, ROUND_SIZE, PHOTO_CREDITS, type MatchItem } from "@/content/match";
 import { getDistrict, gujaratMap, mapPins } from "@/content/districts";
 import type { Lang } from "@/lib/i18n";
 import { addResult, getProfile, refCode, submit, useClientValue, useProfile, type Profile } from "@/lib/profile";
@@ -25,7 +25,7 @@ function shuffle<T>(a: T[]) {
   return b;
 }
 
-const img = (id: string) => `/images/match/${id}.svg`;
+const img = (id: string) => `/images/match/${id}.webp`;
 
 export default function MatchGame({ lang }: { lang: Lang }) {
   const gu = lang === "gu";
@@ -272,6 +272,7 @@ export default function MatchGame({ lang }: { lang: Lang }) {
           )}
         </div>
       </div>
+      <p className="small muted" style={{ margin: 0, fontSize: 11.5 }}>{PHOTO_CREDITS[lang]}</p>
       {drag && (
         <div
           className={`sticker-ghost is-${drag.phase}${morph ? " is-morph" : ""}`}
@@ -302,7 +303,7 @@ export default function MatchGame({ lang }: { lang: Lang }) {
           <div className="stack" style={{ gap: 4 }}>
             <span className="num" style={{ fontSize: 44, color: "var(--gold-soft)" }}>{score}/{round.length}</span>
             <span style={{ color: "var(--on-dark)" }}>
-              {score === round.length ? (gu ? "વાહ! તમે તો ચાલતો-ફરતો ગુજરાતનો નકશો છો." : "Wow! You're a walking map of Gujarat.") : score >= round.length / 2 ? (gu ? "સરસ! ગુજરાતને તમે સારી રીતે ઓળખો છો." : "Nice! You know Gujarat well.") : (gu ? "ગુજરાત ફરવાનું શરૂ કરો: હજી ઘણું જોવાનું બાકી છે!" : "Time for a Gujarat trip: there's lots more to see!")}
+              {score === round.length ? (gu ? "વાહ! તમે તો ચાલતો-ફરતો ગુજરાતનો નકશો છો." : "Wow! You're a walking map of Gujarat.") : score >= round.length / 2 ? (gu ? "સરસ! ગુજરાતને તમે સારી રીતે ઓળખો છો." : "Nice! You know Gujarat well.") : (gu ? "ફરી રમો: ગુજરાતના વિકાસ વિશે હજી ઘણું જાણવાનું બાકી છે!" : "Play again: there's lots more of Gujarat's growth to discover!")}
             </span>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
