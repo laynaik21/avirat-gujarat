@@ -851,6 +851,10 @@ main .eyebrow::before { content: ""; display: inline-block; width: 0.85em; heigh
 .order-moves button { width: 38px; height: 32px; border-radius: 9px; border: 1.5px solid var(--line-2); background: var(--card); font-weight: 800; cursor: pointer; }
 .order-moves button:disabled { opacity: 0.3; cursor: default; }
 .order-moves button:active { transform: scale(0.95); }
+/* play page: "Then or now?" and "More games" stack in the left column beside the taller "Put it in order" */
+.game-trio { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-template-areas: "then order" "more order"; align-items: start; }
+.gt-then { grid-area: then; } .gt-order { grid-area: order; } .gt-more { grid-area: more; }
+@media (max-width: 760px) { .game-trio { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "then" "order" "more"; } }
 .game-links { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .game-link { display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: var(--radius); background: var(--card); text-decoration: none; color: var(--ink); transition: transform 0.2s var(--ease); }
 .game-link:hover { color: var(--ink); transform: translateY(-3px); }

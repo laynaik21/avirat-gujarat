@@ -35,9 +35,9 @@ export default async function PlayPage({ params }: { params: Promise<{ lang: str
           <p className="hero-sub">{gu ? "ગુજરાતના વિકાસ પરની રમતો, દરેક જવાબ સરકારી આંકડા પરથી. કોઈ નોંધણી વગર રમો; નામ સાથે શેર કરવું હોય ત્યારે જ 30 સેકન્ડની નોંધણી." : "Games on Gujarat's growth, every answer from government figures. Play without signing up; a 30-second sign-up only when you share with your name."}</p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <a href="#guess" className="chip chip-dark">{gu ? "અંદાજ લગાવો" : "Guess the number"}</a>
+            <a href="#match" className="chip chip-dark">{gu ? "પ્રોજેક્ટ ક્યાં?" : "Which project is where?"}</a>
             <a href="#thennow" className="chip chip-dark">{gu ? "ત્યારે કે આજે?" : "Then or now?"}</a>
             <a href="#order" className="chip chip-dark">{gu ? "ક્રમમાં ગોઠવો" : "Put it in order"}</a>
-            <a href="#match" className="chip chip-dark">{gu ? "પ્રોજેક્ટ ક્યાં?" : "Which project is where?"}</a>
             <a href={`/${lang}/play/passport`} className="chip chip-dark">{gu ? "વિભાગ પાસપોર્ટ" : "Department passport"}</a>
             <a href={`/${lang}/play/budget`} className="chip chip-dark">{gu ? "તમે નાણામંત્રી" : "Be the finance minister"}</a>
           </div>
@@ -46,26 +46,24 @@ export default async function PlayPage({ params }: { params: Promise<{ lang: str
       <section id="guess" className="section-tight">
         <div className="wrap"><GuessGame lang={lang} /></div>
       </section>
-      <section id="thennow" className="section-tight" style={{ paddingTop: 0 }}>
-        <div className="wrap game-pair">
-          <ThenOrNow lang={lang} />
-          <div id="order"><OrderGame lang={lang} /></div>
-        </div>
-      </section>
       <section id="match" className="section-tight" style={{ paddingTop: 0 }}>
         <div className="wrap"><MatchGame lang={lang} /></div>
       </section>
-      <section className="section-tight" style={{ paddingTop: 0 }}>
-        <div className="wrap stack">
-          <h2 className="h3">{gu ? "વધુ રમતો" : "More games"}</h2>
-          <div className="game-links">
-            {more.map((g) => (
-              <Link key={g.href} href={g.href} className="game-link">
-                <span className="game-link-icon" aria-hidden="true">{g.icon}</span>
-                <b>{g.title}</b>
-                <span className="small muted">{g.text}</span>
-              </Link>
-            ))}
+      <section id="thennow" className="section-tight" style={{ paddingTop: 0 }}>
+        <div className="wrap game-trio">
+          <div className="gt-then"><ThenOrNow lang={lang} /></div>
+          <div id="order" className="gt-order"><OrderGame lang={lang} /></div>
+          <div className="gt-more stack">
+            <h2 className="h3">{gu ? "વધુ રમતો" : "More games"}</h2>
+            <div className="game-links">
+              {more.map((g) => (
+                <Link key={g.href} href={g.href} className="game-link">
+                  <span className="game-link-icon" aria-hidden="true">{g.icon}</span>
+                  <b>{g.title}</b>
+                  <span className="small muted">{g.text}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
